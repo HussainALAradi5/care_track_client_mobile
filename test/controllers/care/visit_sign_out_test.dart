@@ -14,6 +14,10 @@ import 'package:care_track_client_mobile/controllers/care/visit_summary_draft_co
 import 'package:care_track_client_mobile/controllers/care/visit_treatments_controller.dart';
 import 'package:care_track_client_mobile/controllers/core/service_providers.dart';
 import 'package:care_track_client_mobile/controllers/documents/visit_documents_controller.dart';
+import 'package:care_track_client_mobile/controllers/pharmacy/medicine_search.dart';
+import 'package:care_track_client_mobile/controllers/pharmacy/my_prescriptions_controller.dart';
+import 'package:care_track_client_mobile/controllers/pharmacy/prescription_draft_controller.dart';
+import 'package:care_track_client_mobile/controllers/pharmacy/visit_prescriptions_controller.dart';
 import 'package:care_track_client_mobile/controllers/workforce/my_rooms_controller.dart';
 import 'package:care_track_client_mobile/models/identity/session_user.dart';
 import 'package:care_track_client_mobile/services/api/api_client.dart';
@@ -23,6 +27,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/api_harness.dart';
+import '../../support/prescription_json.dart';
 import '../../support/visit_server.dart';
 
 /// Holds back changes sent to [slowPaths], and their second pages, until [release] completes.
@@ -78,6 +83,8 @@ void main() {
         '/patients/me/hospitals' => pageOf([
           {'id': 'h1', 'code': 'H1', 'name': 'Dev Hospital', 'timeZone': 'Asia/Baghdad'},
         ]),
+        '/patients/me/prescriptions' => pageOf([prescriptionJson()]),
+        '/patients/me/prescriptions/rx1' => prescriptionJson(),
         medicalPath => pageOf([medicalJson(id: 'm${r.queryParameters['page']}')], hasNext: true),
         _ => visit.answer(r),
       },
@@ -102,6 +109,7 @@ void main() {
   test('every visit controller drops what it held when the person signs out', () async {
     final visit = VisitServer(session: sessionJson())
       ..treatments.add(treatmentJson())
+      ..prescriptions = [prescriptionJson()]
       ..candidates = [
         {'clinicianId': 'u9', 'name': 'Omar Next'},
       ];
@@ -115,7 +123,10 @@ void main() {
       ..listen(myRoomsProvider, (_, _) {})
       ..listen(visitDocumentsProvider('a1'), (_, _) {})
       ..listen(myVisitProvider('a1'), (_, _) {})
-      ..listen(myVisitTreatmentsProvider('s1'), (_, _) {});
+      ..listen(myVisitTreatmentsProvider('s1'), (_, _) {})
+      ..listen(visitPrescriptionsProvider('s1'), (_, _) {})
+      ..listen(myPrescriptionsProvider, (_, _) {})
+      ..listen(myPrescriptionProvider('rx1'), (_, _) {});
     await _until(
       () =>
           c.read(visitProvider('a1')).value != null &&
@@ -124,6 +135,12 @@ void main() {
     );
     await _settle();
     c.read(visitSummaryDraftProvider('a1').notifier).set('Private text');
+    final draft = prescriptionDraftProvider('a1');
+    final key = c.read(draft).requestKey;
+    c.read(draft.notifier).changeItem(c.read(draft).items.single.key, (item) => item.copyWith(dose: 'Private text'));
+    expect(c.read(visitPrescriptionsProvider('s1')).value?.items, hasLength(1));
+    expect(c.read(myPrescriptionsProvider).value?.items, hasLength(1));
+    expect(c.read(myPrescriptionProvider('rx1')).value, isNotNull);
     expect(c.read(visitProvider('a1')).value, isNotNull);
     expect(c.read(visitTreatmentsProvider('s1')).value?.items, hasLength(1));
     expect(c.read(handoverCandidatesProvider('s1')).value, hasLength(1));
@@ -145,8 +162,14 @@ void main() {
     expect(c.read(myVisitProvider('a1')).value, isNull);
     expect(c.read(myVisitTreatmentsProvider('s1')).value?.items, isEmpty);
     expect(c.read(visitSummaryDraftProvider('a1')), isEmpty);
+    expect(c.read(visitPrescriptionsProvider('s1')).value?.items, isEmpty);
+    expect(c.read(myPrescriptionsProvider).value?.items, isEmpty);
+    expect(c.read(myPrescriptionProvider('rx1')).value, isNull);
+    expect(c.read(draft).items.single.dose, isEmpty);
+    expect(c.read(draft).requestKey, isNot(key));
     final calls = server.requests.length;
     expect((await c.read(treatmentTypeSearchProvider)('', 0)).items, isEmpty);
+    expect((await c.read(medicineSearchProvider)('', 0)).items, isEmpty);
     expect(server.requests.length, calls, reason: 'signed out, the picker asks nothing');
   });
 

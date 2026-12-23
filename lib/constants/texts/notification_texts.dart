@@ -31,6 +31,7 @@ class NotificationTexts {
     'BOOKING_REJECTED': 'Booking declined',
     'APPOINTMENT_CANCELLED': 'Appointment cancelled',
     'PRESCRIPTION_READY': 'Prescription ready',
+    'PRESCRIPTION_CANCELLED': 'Prescription cancelled',
     'PAYMENT_RECORDED': 'Payment recorded',
     'REFUND_RECORDED': 'Refund recorded',
     'LEAVE_APPROVED': 'Leave approved',
@@ -45,7 +46,7 @@ class NotificationTexts {
   static const actionLabels = {
     NotificationLinkType.appointment: 'View appointment',
     NotificationLinkType.booking: 'View booking',
-    NotificationLinkType.prescription: 'View visits',
+    NotificationLinkType.prescription: 'View prescription',
     NotificationLinkType.payment: 'View visits',
     NotificationLinkType.refund: 'View visits',
     NotificationLinkType.leaveRequest: 'View leave',

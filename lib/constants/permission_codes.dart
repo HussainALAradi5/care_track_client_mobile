@@ -15,6 +15,7 @@ class PermissionCodes {
   static const sessionComplete = 'SESSION:COMPLETE';
   static const sessionHandover = 'SESSION:HANDOVER';
   static const sessionTreatmentRecord = 'SESSION:TREATMENT_RECORD';
+  static const prescriptionIssue = 'PRESCRIPTION:ISSUE';
   static const accountRead = 'ACCOUNT:READ';
   static const journalRead = 'JOURNAL:READ';
   static const financeReportRead = 'FINANCE_REPORT:READ';

@@ -5,6 +5,7 @@ class VisitActions {
     required this.recordTreatment,
     required this.handOver,
     required this.finish,
+    required this.prescribe,
   });
 
   /// Entering the room and starting the visit.
@@ -12,4 +13,7 @@ class VisitActions {
   final bool recordTreatment;
   final bool handOver;
   final bool finish;
+
+  /// Prescribing starts where the visit ends.
+  final bool prescribe;
 }

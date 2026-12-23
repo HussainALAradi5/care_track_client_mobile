@@ -2,6 +2,7 @@ import 'package:care_track_client_mobile/constants/permission_codes.dart';
 import 'package:dio/dio.dart';
 
 import 'api_harness.dart';
+import 'prescription_json.dart';
 
 const visitPath = '/hospitals/h1/appointments/a1';
 const sessionPath = '$visitPath/session';
@@ -13,6 +14,9 @@ const completePath = '/hospitals/h1/sessions/s1/complete';
 const handoverPath = '/hospitals/h1/sessions/s1/handover';
 const candidatesPath = '/hospitals/h1/sessions/s1/handover-candidates';
 const typesPath = '/hospitals/h1/treatment-types';
+const prescriptionsPath = '/hospitals/h1/sessions/s1/prescriptions';
+const cancelPrescriptionPath = '/hospitals/h1/prescriptions/rx1/cancel';
+const medicinesPath = '/hospitals/h1/medicines';
 const medicalPath = '/hospitals/h1/patients/p1/medical-history';
 const familyPath = '/hospitals/h1/patients/p1/family-history';
 
@@ -26,6 +30,9 @@ const doctorPermissions = {
   PermissionCodes.sessionHandover,
   PermissionCodes.sessionTreatmentRecord,
 };
+
+/// The same doctor where the hospital lets doctors prescribe.
+const prescriberPermissions = {...doctorPermissions, PermissionCodes.prescriptionIssue};
 
 Map<String, dynamic> appointmentJson({String status = 'CHECKED_IN', int version = 3}) => {
   'id': 'a1',
@@ -153,6 +160,7 @@ class VisitServer {
   List<Map<String, dynamic>> rooms;
   List<Map<String, dynamic>> candidates = [];
   final treatments = <Map<String, dynamic>>[];
+  List<Map<String, dynamic>> prescriptions = [];
   final refuse = <String, Failure>{};
   bool offline = false;
 
@@ -178,11 +186,28 @@ class VisitServer {
       handoverPath => session = sessionJson(clinicianId: 'u9', clinicianName: 'Omar Next', version: 1),
       candidatesPath => candidates,
       typesPath => pageOf([treatmentTypeJson()]),
+      prescriptionsPath when posting => _prescribe(r.data as Map<String, dynamic>),
+      prescriptionsPath => pageOf(prescriptions),
+      cancelPrescriptionPath => (prescriptions = [
+        prescriptionJson(status: 'CANCELLED', cancelReason: (r.data as Map<String, dynamic>)['reason'] as String),
+      ]).first,
+      medicinesPath => pageOf([medicineJson(), medicineJson(id: 'med2', name: 'Ibuprofen', strength: '400 mg')]),
       medicalPath when posting => medicalJson(id: 'm2', condition: (r.data as Map)['condition'] as String),
       medicalPath => pageOf([medicalJson()]),
       familyPath => pageOf([familyJson()]),
       _ => pageOf(const []),
     };
+  }
+
+  Map<String, dynamic> _prescribe(Map<String, dynamic> body) {
+    final issued = prescriptionJson(
+      items: [
+        for (final item in body['items'] as List)
+          prescriptionItemJson(id: 'i-${(item as Map)['medicineId']}', quantity: item['quantity'] as num),
+      ],
+    );
+    prescriptions = [issued, ...prescriptions];
+    return issued;
   }
 
   Map<String, dynamic> _record(Map<String, dynamic> body) {

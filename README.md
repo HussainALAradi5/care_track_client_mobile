@@ -8,6 +8,7 @@ Patients get:
 - a four-step booking wizard
 - booking requests (withdraw)
 - appointments (cancel with a reason while the window is open)
+- their prescriptions from every hospital, opened from the overview, a finished visit or a notification: how to take each medicine, and what was collected and is left
 - a visit's page, opened from a started or finished appointment: the doctor's summary and the treatments
 
 Staff (every account type except patient) get the screens their selected hospital grants:
@@ -15,7 +16,7 @@ Staff (every account type except patient) get the screens their selected hospita
 - **Booking queue** (`BOOKING:READ_ALL`): waiting requests, oldest first; confirm or decline with a reason when `BOOKING:CONFIRM` is granted. Confirm sends a retry-safe `Idempotency-Key`.
 - **Appointments desk** (`APPOINTMENT:READ_ALL`): check in with the identity check used, record "did not arrive", close as "not seen". Each button shows only inside the server's time window.
 - **Shifts** (`SHIFT:WRITE`): add a doctor's or nurse's shift (date picker, Morning / Day / Evening / Night quick starts or the time picker, length, live preview), filter by person, remove before it starts.
-- **My visits** (`CLINICAL_HISTORY:WRITE`): the clinician's visits. Each opens the visit screen: check in to the room, start, record treatments, add history, hand over, finish with a summary, and read its documents. Only the doctor responsible for the visit sees the actions. An unsent summary is kept in memory only.
+- **My visits** (`CLINICAL_HISTORY:WRITE`): the clinician's visits. Each opens the visit screen: check in to the room, start, record treatments, add history, hand over, finish with a summary, read its documents, and prescribe once it is finished. Only the doctor responsible for the visit sees the actions, and only the doctor who prescribed can cancel a prescription. An unsent summary or prescription is kept in memory only.
 
 Everywhere: hospital switcher, light and dark theme, pull to refresh and load more.
 

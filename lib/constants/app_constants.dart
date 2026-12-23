@@ -6,6 +6,9 @@ class AppConstants {
   static const tagline = 'Your care, one calm timeline.';
   static const pageSize = 20;
   static const searchPageSize = 20;
+
+  /// The status filter of a picker that offers only what is in use.
+  static const activeStatus = 'ACTIVE';
   static const maxEnrollments = 50;
   static const maxCareTeam = 50;
   static const maxStaffHospitals = 50;

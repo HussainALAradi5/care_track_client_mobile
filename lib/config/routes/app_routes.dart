@@ -19,6 +19,8 @@ import '../../screens/patient/book_screen.dart';
 import '../../screens/patient/bookings_screen.dart';
 import '../../screens/patient/documents_screen.dart';
 import '../../screens/patient/home_screen.dart';
+import '../../screens/patient/prescription_screen.dart';
+import '../../screens/patient/prescriptions_screen.dart';
 import '../../screens/patient/visit_screen.dart';
 import '../../screens/staff/attendance_screen.dart';
 import '../../screens/staff/department_screen.dart';
@@ -57,7 +59,22 @@ List<RouteBase> appRoutes() => [
   StatefulShellRoute.indexedStack(
     builder: (_, _, shell) => PatientShell(shell: shell),
     branches: [
-      StatefulShellBranch(routes: [GoRoute(path: RoutePaths.home, builder: (_, _) => const HomeScreen())]),
+      StatefulShellBranch(
+        routes: [
+          GoRoute(path: RoutePaths.home, builder: (_, _) => const HomeScreen()),
+          // Nested, so a prescription opened from a notification has the list behind it.
+          GoRoute(
+            path: RoutePaths.prescriptions,
+            builder: (_, _) => const PrescriptionsScreen(),
+            routes: [
+              GoRoute(
+                path: ':prescriptionId',
+                builder: (_, state) => PrescriptionScreen(prescriptionId: state.pathParameters['prescriptionId']!),
+              ),
+            ],
+          ),
+        ],
+      ),
       StatefulShellBranch(routes: [GoRoute(path: RoutePaths.book, builder: (_, _) => const BookScreen())]),
       StatefulShellBranch(routes: [GoRoute(path: RoutePaths.requests, builder: (_, _) => const BookingsScreen())]),
       StatefulShellBranch(

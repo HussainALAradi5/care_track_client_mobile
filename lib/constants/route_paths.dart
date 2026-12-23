@@ -10,6 +10,8 @@ class RoutePaths {
   static const visits = '/visits';
   static String visit(String appointmentId) => '/visits/$appointmentId';
   static const documents = '/documents';
+  static const prescriptions = '/prescriptions';
+  static String prescription(String id) => '/prescriptions/$id';
   static const find = '/find';
   static const hospitals = '/hospitals';
   static const profile = '/profile';

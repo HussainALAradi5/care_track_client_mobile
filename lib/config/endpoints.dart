@@ -87,6 +87,8 @@ class Endpoints {
       '/hospitals/$hospitalId/patients/$patientId/medical-history';
   static String familyHistory(String hospitalId, String patientId) =>
       '/hospitals/$hospitalId/patients/$patientId/family-history';
+  static String sessionPrescriptions(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/prescriptions';
   static String myRoomsToday(String hospitalId) => '/hospitals/$hospitalId/clinicians/me/room-coverages/today';
   static String roomCheckIn(String hospitalId, String coverageId) =>
       '/hospitals/$hospitalId/room-coverages/$coverageId/check-in';
@@ -125,6 +127,13 @@ class Endpoints {
       '/hospitals/$hospitalId/appointments/$appointmentId/documents';
   static String visitDocument(String hospitalId, String appointmentId, String documentId) =>
       '/hospitals/$hospitalId/appointments/$appointmentId/documents/$documentId';
+
+  // Pharmacy
+  static String cancelPrescription(String hospitalId, String prescriptionId) =>
+      '/hospitals/$hospitalId/prescriptions/$prescriptionId/cancel';
+  static String medicines(String hospitalId) => '/hospitals/$hospitalId/medicines';
+  static const myPrescriptions = '/patients/me/prescriptions';
+  static String myPrescription(String prescriptionId) => '$myPrescriptions/$prescriptionId';
 
   // Accounting (one Organization's books)
   static String _books(String organizationId) => '/organizations/$organizationId/accounting';

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/app_spacing.dart';
 import '../../../constants/texts/common_texts.dart';
-import '../../../utilities/http/error_message.dart';
 import '../buttons/app_button.dart';
+import 'form_error.dart';
 
 /// Opens a [FormSheet]; true once it was sent. Only Close or Back leaves it, so a slip of the finger never loses
 /// what was typed.
@@ -91,13 +91,7 @@ class _FormSheetState extends State<FormSheet> {
               Text(widget.hint!, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
             const SizedBox(height: AppSpacing.large),
             for (final child in widget.children) ...[child, const SizedBox(height: AppSpacing.medium)],
-            if (_error != null) ...[
-              Semantics(
-                liveRegion: true,
-                child: Text(errorMessageOf(_error), style: theme.textTheme.bodyMedium?.copyWith(color: scheme.error)),
-              ),
-              const SizedBox(height: AppSpacing.medium),
-            ],
+            if (_error != null) ...[FormError(error: _error!), const SizedBox(height: AppSpacing.medium)],
             AppButton(
               label: widget.submitLabel,
               icon: widget.submitIcon,
