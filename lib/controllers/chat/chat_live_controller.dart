@@ -73,7 +73,7 @@ void _receive(Ref ref, Map<String, dynamic> frame) {
   }
   if (conversationId == null) return;
   final threadProvider = chatThreadProvider(conversationId);
-  final thread = ref.exists(threadProvider) ? ref.read(threadProvider.notifier) : null;
+  final thread = ref.read(threadProvider.exists) ? ref.read(threadProvider.notifier) : null;
   final isOpen = thread != null && thread.isOnScreen && ref.read(appForegroundProvider);
   final conversations = ref.read(chatConversationsProvider.notifier);
   switch (type) {
@@ -91,7 +91,7 @@ void _receive(Ref ref, Map<String, dynamic> frame) {
       ]);
     case ChatEventType.typing:
       final typingProvider = chatTypingProvider(conversationId);
-      if (ref.exists(typingProvider)) {
+      if (ref.read(typingProvider.exists)) {
         ref.read(typingProvider.notifier).applyTyping(data['userId'] as String, data['typing'] as bool);
       }
     case ChatEventType.presence:

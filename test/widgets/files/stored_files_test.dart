@@ -189,11 +189,11 @@ void main() {
 
     final container = ProviderScope.containerOf(tester.element(find.byType(StoredFiles)));
     final provider = pictureProvider((userId: patient.userId, path: '/p1'));
-    expect(container.exists(provider), isTrue);
+    expect(container.read(provider.exists), isTrue);
     scroll.jumpTo(0);
     await tester.pumpAndSettle();
     expect(find.byType(Image), findsNothing);
-    expect(container.exists(provider), isFalse);
+    expect(container.read(provider.exists), isFalse);
     expect(imageCache.currentSize, 0);
   });
 
@@ -252,7 +252,7 @@ void main() {
     expect(imageCache.currentSize, 0);
     expect(imageCache.liveImageCount, 0);
     expect(server.requests, hasLength(1));
-    expect(container.exists(pictureProvider((userId: patient.userId, path: '/p1'))), isFalse);
+    expect(container.read(pictureProvider((userId: patient.userId, path: '/p1')).exists), isFalse);
   });
 
   testWidgets("another person's pictures are read again as that person, never shown from before", (tester) async {
