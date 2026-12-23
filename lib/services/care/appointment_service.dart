@@ -26,6 +26,10 @@ class AppointmentService {
     Appointment.fromJson,
   );
 
+  /// One appointment; the server opens it to its patient and its own clinician.
+  Future<Appointment> byId(String hospitalId, String appointmentId) async =>
+      Appointment.fromJson(await _api.get(Endpoints.appointment(hospitalId, appointmentId)));
+
   /// Staff: the hospital's appointments (the desk asks for one status, soonest first).
   Future<PageResult<Appointment>> list(String hospitalId, PageRequest request) async => PageResult.fromJson(
     await _api.get(Endpoints.hospitalAppointments(hospitalId), query: request.toQuery()),

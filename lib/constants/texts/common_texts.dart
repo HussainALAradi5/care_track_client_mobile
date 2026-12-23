@@ -5,7 +5,7 @@ class CommonTexts {
   static const loading = 'Loading…';
   static const retry = 'Try again';
   static const genericError = 'Something went wrong. Please try again.';
-  static const offline = 'You appear to be offline. Check your connection.';
+  static const offline = 'You are offline. Check your connection.';
   static const sessionExpired = 'Your session expired. Please sign in again.';
   static const forbidden = 'You do not have access to this.';
   static const signIn = 'Sign in';
@@ -13,6 +13,7 @@ class CommonTexts {
   static const signInIntro = 'Sign in with your hospital account to see and book your visits.';
   static const signInFailed = 'Sign-in did not complete. Please try again.';
   static const keep = 'Keep it';
+  static const close = 'Close';
   static const toggleTheme = 'Switch light or dark theme';
   static const hospital = 'Hospital';
   static const loadMore = 'Load more';
@@ -70,6 +71,19 @@ class CommonTexts {
     'CHAT_ATTACHMENT_INVALID': 'This attachment cannot be used here.',
     'CHAT_NO_ACTIVE_RECIPIENT': 'Nobody in this conversation can receive messages now.',
     'CHAT_NOT_AT_HOSPITAL': 'You are not part of this hospital.',
+    'STAFF_CLOCK_IN_REQUIRED': 'Clock in to your shift first.',
+    'COVERAGE_WINDOW_CLOSED': 'This room is not yours at this time.',
+    'ROOM_OCCUPIED_BY_STAFF': 'Another clinician is still in this room.',
+    'COVERAGE_STATE_INVALID': 'This room has already been checked in or out.',
+    'ROOM_INACTIVE': 'This room is not in use.',
+    'ROOM_COVERAGE_REQUIRED': 'Check in to your room first.',
+    'ROOM_OCCUPIED_BY_PATIENT': 'Finish the visit already open in this room first.',
+    'SESSION_START_WINDOW_CLOSED': "This visit can't be started now.",
+    'SESSION_ALREADY_EXISTS': 'This visit has already started.',
+    'SESSION_STATE_INVALID': 'This visit is already finished.',
+    'SESSION_HANDOVER_REQUIRED': 'Finish the visit or hand it over before leaving the room.',
+    'SUCCESSOR_ROOM_COVERAGE_REQUIRED': 'The other doctor has to check in to this room first.',
+    'TREATMENT_TYPE_INACTIVE': 'This treatment is no longer offered.',
     'SHIFT_OVERLAP': 'This person already has a shift that overlaps this time.',
     'SHIFT_INTERVAL_INVALID': 'A shift must start in the future and last at most 24 hours.',
     'SHIFT_STARTED': 'This shift has already started, so it stays on record.',

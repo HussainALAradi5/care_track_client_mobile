@@ -10,7 +10,7 @@ import '../../../enums/ui/button_variant.dart';
 import '../feedback/app_snack.dart';
 
 /// The only button for actions that call the server: locks on tap (a second tap is ignored), shows a spinner,
-/// then briefly a tick. An error shows as a snack and unlocks the button.
+/// then briefly a tick. An error unlocks the button and shows as a snack, unless [onError] shows it.
 class AppButton extends StatefulWidget {
   const AppButton({
     super.key,
@@ -20,6 +20,7 @@ class AppButton extends StatefulWidget {
     this.variant = ButtonVariant.filled,
     this.expand = false,
     this.onDone,
+    this.onError,
   });
 
   final String label;
@@ -32,6 +33,10 @@ class AppButton extends StatefulWidget {
 
   /// Runs after a successful action (a snack, navigation).
   final VoidCallback? onDone;
+
+  /// Shows the error itself: where a snack would be hidden (inside a sheet), or where a refusal reloads the page and
+  /// so may remove this button. It is called even then.
+  final ValueChanged<Object>? onError;
 
   @override
   State<AppButton> createState() => _AppButtonState();
@@ -50,6 +55,7 @@ class _AppButtonState extends State<AppButton> {
   Future<void> _run() async {
     final action = widget.onPressed;
     if (action == null || _phase == ButtonPhase.busy) return;
+    final onError = widget.onError;
     setState(() => _phase = ButtonPhase.busy);
     unawaited(HapticFeedback.selectionClick());
     try {
@@ -62,9 +68,12 @@ class _AppButtonState extends State<AppButton> {
         if (mounted) setState(() => _phase = ButtonPhase.idle);
       });
     } catch (error) {
-      if (!mounted) return;
-      setState(() => _phase = ButtonPhase.idle);
-      AppSnack.error(context, error);
+      if (mounted) setState(() => _phase = ButtonPhase.idle);
+      if (onError != null) {
+        onError(error);
+      } else if (mounted) {
+        AppSnack.error(context, error);
+      }
     }
   }
 

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../constants/route_paths.dart';
 import '../../constants/scheduling.dart';
 import '../../constants/texts/appointment_texts.dart';
 import '../../controllers/care/appointments_controller.dart';
 import '../../controllers/care/care_team_controller.dart';
 import '../../controllers/ui/clock_controller.dart';
+import '../../enums/care/appointment_status.dart';
 import '../../models/care/appointment.dart';
 import '../../models/ui/confirm_config.dart';
 import '../../widgets/care/appointment_card.dart';
@@ -14,7 +17,10 @@ import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/common/feedback/reason_sheet.dart';
 import '../../widgets/layout/patient_page.dart';
 
-/// Confirmed visits with the remaining free-cancellation time and cancel-with-reason.
+/// Visits that have something to read: under way or finished.
+const _started = {AppointmentStatus.inProgress, AppointmentStatus.completed};
+
+/// Confirmed visits with the remaining free-cancellation time and cancel-with-reason; a started one opens its page.
 class AppointmentsScreen extends ConsumerWidget {
   const AppointmentsScreen({super.key});
 
@@ -40,6 +46,7 @@ class AppointmentsScreen extends ConsumerWidget {
           clinicianName: names[item.clinicianId] ?? '',
           now: now,
           onCancel: () => _cancel(context, ref, item),
+          onOpen: _started.contains(item.status) ? () => context.push(RoutePaths.visit(item.id)) : null,
         ),
       ),
     );

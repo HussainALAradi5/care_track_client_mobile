@@ -108,6 +108,14 @@ void main() {
       c.listen(chatUploadsProvider('c1'), (_, _) {}),
     ];
     await c.read(authControllerProvider.future);
+    // The first load is slower on a busy machine, so wait for it rather than for a fixed time.
+    bool loaded() =>
+        c.read(myLeaveProvider).value != null &&
+        c.read(attendanceTodayProvider).value != null &&
+        c.read(notificationPreferencesProvider).value != null;
+    for (var i = 0; i < 100 && !loaded(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(c.read(myLeaveProvider).value, isNotNull);
     expect(c.read(attendanceTodayProvider).value?.shiftAttendance, isNotNull);
