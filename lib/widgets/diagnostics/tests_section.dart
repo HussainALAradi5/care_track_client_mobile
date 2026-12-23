@@ -62,7 +62,9 @@ class TestsSection extends ConsumerWidget {
             onReview: canReviewTest(o, hospital: hospital, user: user)
                 ? () => reviewResult(context, (hospitalId: hospital!.hospitalId, orderId: o.id))
                 : null,
-            onCancel: canCancelTest(o, hospital: hospital, user: user) ? () => _cancel(context, o) : null,
+            onCancel: canCancelTest(o, hospital: hospital, user: user, responsibleId: session.responsibleClinicianId)
+                ? () => _cancel(context, o)
+                : null,
           ),
         ),
         if (visitActionsOf(visit, hospital: hospital, userId: user?.userId).orderTests) ...[
