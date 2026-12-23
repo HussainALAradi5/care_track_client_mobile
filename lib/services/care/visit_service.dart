@@ -47,7 +47,7 @@ class VisitService {
 
   Future<List<HandoverCandidate>> handoverCandidates(String hospitalId, String sessionId) async => [
     for (final item in await _api.getList(Endpoints.handoverCandidates(hospitalId, sessionId)))
-      HandoverCandidate.fromJson(item as Map<String, dynamic>),
+      HandoverCandidate.fromJson(item as Map<String, dynamic>, inRoom: true),
   ];
 
   /// Oldest first.

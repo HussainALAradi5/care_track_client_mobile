@@ -6,15 +6,20 @@ import '../../models/notifications/app_notification.dart';
 import '../../utilities/notifications/notification_route.dart';
 import '../auth/auth_controller.dart';
 import '../care/patient_context_controller.dart';
+import '../care/visit_controller.dart';
 import '../diagnostics/my_tests_controller.dart';
 import '../diagnostics/test_order_controller.dart';
 import '../diagnostics/tests_to_review_controller.dart';
 import '../identity/care_mode_controller.dart';
 import '../identity/staff_context_controller.dart';
 import '../pharmacy/my_prescriptions_controller.dart';
+import '../workforce/my_rooms_controller.dart';
 import 'notification_inbox_controller.dart';
 
 const _ownCare = {NotificationLinkType.prescription, NotificationLinkType.testResult};
+
+/// Always work, also for staff who look at their own care.
+const _work = {NotificationLinkType.testOrder, NotificationLinkType.visit};
 
 /// What opening a notification does, from the inbox or a toast: picks its Hospital, marks it read, and says where to go.
 class NotificationOpener {
@@ -25,7 +30,7 @@ class NotificationOpener {
   Future<String?> open(AppNotification notification) async {
     final isStaff = _ref.read(authControllerProvider).value?.userType.isStaff ?? false;
     final ownCare = _ownCare.contains(notification.linkType);
-    final work = notification.linkType == NotificationLinkType.testOrder;
+    final work = _work.contains(notification.linkType);
     final staffSide = isStaff && !ownCare && (work || !_ref.read(careModeProvider));
     final path = notificationRoute(notification.linkType, staff: staffSide, linkId: notification.linkId);
     _selectHospital(notification.hospitalId, staffSide);
@@ -50,6 +55,9 @@ class NotificationOpener {
       case NotificationLinkType.testOrder:
         _ref.invalidate(testsToReviewProvider);
         _ref.invalidate(testOrderProvider);
+      case NotificationLinkType.visit:
+        _ref.invalidate(visitProvider);
+        _ref.invalidate(myRoomsProvider);
       default:
     }
   }

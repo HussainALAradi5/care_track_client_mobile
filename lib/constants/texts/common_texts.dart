@@ -90,6 +90,13 @@ class CommonTexts {
     'SESSION_STATE_INVALID': 'This visit is already finished.',
     'SESSION_HANDOVER_REQUIRED': 'Finish the visit or hand it over before leaving the room.',
     'SUCCESSOR_ROOM_COVERAGE_REQUIRED': 'The other doctor has to check in to this room first.',
+    'SUCCESSOR_NOT_FREE':
+        'This doctor is not free now: in another room or visit, not at work, or not on the care team.',
+    'TAKEOVER_ALREADY_WAITING': 'Another doctor was already asked. Withdraw that request first.',
+    'TAKEOVER_NOT_FOUND': 'This request is no longer waiting.',
+    'TAKEOVER_NOT_NEEDED':
+        'The planned time in this room is over. The next doctor can check in to the room and get the visit.',
+    'TAKEOVER_STATE_INVALID': 'This request is no longer waiting.',
     'TREATMENT_TYPE_INACTIVE': 'This treatment is no longer offered.',
     'SESSION_NOT_COMPLETED': 'Finish the visit before prescribing.',
     'PRESCRIPTION_DUPLICATE_MEDICINE': 'This medicine is already on the prescription.',

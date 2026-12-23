@@ -14,6 +14,7 @@ import '../../models/common/user_facing_error.dart';
 import '../../utilities/http/error_message.dart';
 import '../../utilities/http/refused_change.dart';
 import '../core/service_providers.dart';
+import '../workforce/my_rooms_controller.dart';
 import 'my_visits_controller.dart';
 import 'visit_hospital_provider.dart';
 import 'visit_summary_draft_controller.dart';
@@ -76,6 +77,12 @@ class VisitController extends AsyncNotifier<Visit?> {
     );
     return ref.read(visitServiceProvider).handover(hospitalId, session.id, request);
   });
+
+  /// The doctor asked becomes responsible and has the room from now.
+  Future<void> takeOver(String requestId) async {
+    await _change((hospitalId, _) => ref.read(takeoverServiceProvider).accept(hospitalId, requestId));
+    if (ref.mounted) ref.invalidate(myRoomsProvider);
+  }
 
   Future<void> finish(String summary) async {
     final draft = ref.read(visitSummaryDraftProvider(appointmentId).notifier);

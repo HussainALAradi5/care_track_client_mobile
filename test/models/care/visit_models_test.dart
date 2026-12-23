@@ -48,7 +48,7 @@ void main() {
   });
 
   test('HandoverCandidateDto and TreatmentTypeDto', () {
-    final c = HandoverCandidate.fromJson({'clinicianId': 'u9', 'name': 'Omar Next'});
+    final c = HandoverCandidate.fromJson({'clinicianId': 'u9', 'name': 'Omar Next'}, inRoom: true);
     expect((c.clinicianId, c.name), ('u9', 'Omar Next'));
     final t = TreatmentType.fromJson(treatmentTypeJson());
     expect((t.name, t.code, t.category, t.durationMinutes), ('Wound care', 'WC', TreatmentCategory.procedure, 20));

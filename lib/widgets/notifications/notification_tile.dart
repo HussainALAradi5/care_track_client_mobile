@@ -36,6 +36,7 @@ class NotificationTile extends StatelessWidget {
     NotificationLinkType.booking => Icons.pending_actions_outlined,
     NotificationLinkType.prescription => Icons.medication_outlined,
     NotificationLinkType.testOrder || NotificationLinkType.testResult => Icons.science_outlined,
+    NotificationLinkType.visit => Icons.swap_horiz_rounded,
     NotificationLinkType.payment || NotificationLinkType.refund => Icons.payments_outlined,
     NotificationLinkType.leaveRequest => Icons.beach_access_outlined,
     NotificationLinkType.staffRequest => Icons.assignment_outlined,

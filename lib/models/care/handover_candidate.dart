@@ -1,10 +1,13 @@
-/// Server HandoverCandidateDto: a doctor in the visit's room now, who can take the visit over.
+/// Server HandoverCandidateDto: a doctor who can get the visit now, or once they accept.
 class HandoverCandidate {
-  const HandoverCandidate({required this.clinicianId, required this.name});
+  const HandoverCandidate({required this.clinicianId, required this.name, required this.inRoom});
 
   final String clinicianId;
   final String name;
 
-  factory HandoverCandidate.fromJson(Map<String, dynamic> json) =>
-      HandoverCandidate(clinicianId: json['clinicianId'] as String, name: json['name'] as String);
+  /// Already checked in to the visit's room, so they get it at once; the others are at work and free, and are asked.
+  final bool inRoom;
+
+  factory HandoverCandidate.fromJson(Map<String, dynamic> json, {required bool inRoom}) =>
+      HandoverCandidate(clinicianId: json['clinicianId'] as String, name: json['name'] as String, inRoom: inRoom);
 }

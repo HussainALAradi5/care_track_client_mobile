@@ -38,6 +38,9 @@ class AppToastHost extends ConsumerWidget {
         ..showSnackBar(
           SnackBar(
             duration: NotificationRules.toastSeconds,
+            // With an action it would otherwise stay, over the button of an open form.
+            persist: false,
+            showCloseIcon: true,
             content: Text(toast.message),
             action: toast.notification == null || toast.actionLabel == null
                 ? null

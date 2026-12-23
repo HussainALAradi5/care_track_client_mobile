@@ -80,6 +80,16 @@ class Endpoints {
   static String handoverSession(String hospitalId, String sessionId) => '${_session(hospitalId, sessionId)}/handover';
   static String handoverCandidates(String hospitalId, String sessionId) =>
       '${_session(hospitalId, sessionId)}/handover-candidates';
+  static String takeoverCandidates(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/takeover-candidates';
+  static String takeoverRequest(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/takeover-request';
+  static String askTakeover(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/takeover-requests';
+  static String _takeover(String hospitalId, String requestId) => '/hospitals/$hospitalId/takeover-requests/$requestId';
+  static String acceptTakeover(String hospitalId, String requestId) => '${_takeover(hospitalId, requestId)}/accept';
+  static String declineTakeover(String hospitalId, String requestId) => '${_takeover(hospitalId, requestId)}/decline';
+  static String withdrawTakeover(String hospitalId, String requestId) => '${_takeover(hospitalId, requestId)}/withdraw';
   static String sessionTreatments(String hospitalId, String sessionId) =>
       '${_session(hospitalId, sessionId)}/treatments';
   static String treatmentTypes(String hospitalId) => '/hospitals/$hospitalId/treatment-types';

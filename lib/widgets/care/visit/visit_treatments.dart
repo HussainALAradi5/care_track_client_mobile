@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../constants/app_spacing.dart';
+import '../../../constants/texts/takeover_texts.dart';
 import '../../../constants/texts/visit_texts.dart';
 import '../../../controllers/auth/auth_controller.dart';
+import '../../../controllers/care/takeover_controller.dart';
 import '../../../controllers/care/visit_treatments_controller.dart';
 import '../../../controllers/identity/staff_context_controller.dart';
 import '../../../models/care/clinical_session.dart';
+import '../../../models/care/handover_candidate.dart';
 import '../../../models/care/visit.dart';
 import '../../../utilities/care/visit_actions.dart';
 import '../../common/feedback/app_snack.dart';
@@ -28,16 +31,14 @@ class VisitTreatments extends ConsumerWidget {
     if (sent && context.mounted) AppSnack.success(context, VisitTexts.treatmentAdded);
   }
 
-  /// The sheet says who took over, because the visit's own answer may arrive after the page has moved on.
+  /// The sheet says who was chosen, because the visit's own answer may arrive after the page has moved on.
   Future<void> _handOver(BuildContext context) async {
-    String? takenOverBy;
-    final sheet = HandoverSheet(
-      appointmentId: appointmentId,
-      sessionId: session.id,
-      onHandedOver: (name) => takenOverBy = name,
-    );
+    HandoverCandidate? chosen;
+    final sheet = HandoverSheet(appointmentId: appointmentId, session: session, onSent: (to) => chosen = to);
     final sent = await showFormSheet(context, sheet);
-    if (sent && context.mounted) AppSnack.success(context, VisitTexts.handedOver(takenOverBy ?? ''));
+    if (!sent || !context.mounted || chosen == null) return;
+    final HandoverCandidate(:name, :inRoom) = chosen!;
+    AppSnack.success(context, inRoom ? VisitTexts.handedOver(name) : TakeoverTexts.asked(name));
   }
 
   @override
@@ -48,6 +49,8 @@ class VisitTreatments extends ConsumerWidget {
       hospital: ref.watch(selectedStaffHospitalProvider),
       userId: ref.watch(signedInUserIdProvider),
     );
+    // One colleague at a time: the request that waits is withdrawn first.
+    final canHandOver = actions.handOver && ref.watch(takeoverProvider(appointmentId)).value == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -59,7 +62,7 @@ class VisitTreatments extends ConsumerWidget {
           onRetry: () => ref.invalidate(provider),
           onLoadMore: () => ref.read(provider.notifier).loadMore(),
         ),
-        if (actions.recordTreatment || actions.handOver) ...[
+        if (actions.recordTreatment || canHandOver) ...[
           const SizedBox(height: AppSpacing.medium),
           Wrap(
             spacing: AppSpacing.small,
@@ -71,7 +74,7 @@ class VisitTreatments extends ConsumerWidget {
                   icon: const Icon(Icons.add_rounded),
                   label: const Text(VisitTexts.addTreatment),
                 ),
-              if (actions.handOver)
+              if (canHandOver)
                 OutlinedButton.icon(
                   onPressed: () => _handOver(context),
                   icon: const Icon(Icons.swap_horiz_rounded),

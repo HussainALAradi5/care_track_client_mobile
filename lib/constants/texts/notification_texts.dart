@@ -46,6 +46,9 @@ class NotificationTexts {
     'TEST_RESULT_URGENT': 'Urgent test result',
     'TEST_STOPPED': 'Test could not be done',
     'TEST_RESULT_REVIEWED': 'Your result is ready',
+    'TAKEOVER_ASKED': 'Asked to take over a visit',
+    'TAKEOVER_ACCEPTED': 'Visit taken over',
+    'TAKEOVER_DECLINED': 'Takeover declined',
   };
 
   /// What the action of a toast says, by where it opens.
@@ -55,6 +58,7 @@ class NotificationTexts {
     NotificationLinkType.prescription: 'View prescription',
     NotificationLinkType.testOrder: 'View test',
     NotificationLinkType.testResult: 'View result',
+    NotificationLinkType.visit: 'Open visit',
     NotificationLinkType.payment: 'View visits',
     NotificationLinkType.refund: 'View visits',
     NotificationLinkType.leaveRequest: 'View leave',

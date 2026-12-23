@@ -126,7 +126,7 @@ void main() {
     final server = await pumpVisit(tester, visit);
     await tester.tap(find.text('Hand over'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('The next doctor has to check in'), findsOneWidget);
+    expect(find.textContaining('at work and free'), findsOneWidget);
     visit.candidates = [
       {'clinicianId': 'u9', 'name': 'Omar Next'},
     ];
@@ -144,6 +144,62 @@ void main() {
     expect(find.text('Visit handed over to Omar Next.'), findsOneWidget);
     expect(find.text('Finish visit'), findsNothing);
     expect(find.text('Check out'), findsOneWidget, reason: 'the first doctor still has to leave the room');
+  });
+
+  testWidgets('asks a free colleague, stays responsible, and takes the request back', (tester) async {
+    final visit = openVisit()
+      ..freeDoctors = [
+        {'clinicianId': 'u9', 'name': 'Omar Next'},
+      ];
+    final server = await pumpVisit(tester, visit);
+    await tester.tap(find.text('Hand over'));
+    await tester.pumpAndSettle();
+    expect(find.text('At work and free: is asked first'), findsOneWidget);
+    await tester.tap(find.text('Omar Next'));
+    await tester.enterText(find.byType(TextField), ' I feel ill ');
+    await tester.pumpAndSettle();
+    await tapLast(tester, 'Ask to take over');
+    expect(server.lastTo(askTakeoverPath).data, {'doctorId': 'u9', 'reason': 'I feel ill', 'expectedVersion': 0});
+    expect(find.text('Omar Next was asked to take over.'), findsOneWidget);
+    expect(find.text('Waiting for Omar Next to answer'), findsOneWidget);
+    expect(find.text('Hand over'), findsNothing);
+    expect(filled('Finish visit'), findsOneWidget, reason: 'the first doctor stays responsible until the answer');
+
+    await tapLast(tester, 'Withdraw request');
+    expect(find.text('Request withdrawn.'), findsOneWidget);
+    expect(find.text('Waiting for Omar Next to answer'), findsNothing);
+    expect(find.text('Hand over'), findsOneWidget);
+  });
+
+  testWidgets('the doctor asked takes over the visit and the room', (tester) async {
+    final visit = VisitServer(
+      session: sessionJson(clinicianId: 'u7', clinicianName: 'Sara First'),
+      rooms: [],
+    )..takeover = takeoverJson(doctorId: 'u2', doctorName: 'Dana Doctor');
+    final server = await pumpVisit(tester, visit);
+    expect(find.text('Sara First asks you to take over this visit'), findsOneWidget);
+    expect(find.text('I feel ill'), findsOneWidget);
+    expect(find.text('Finish visit'), findsNothing);
+    await tapLast(tester, 'Take over');
+    expect(server.lastTo('$answerTakeoverPath/accept').method, 'POST');
+    expect(find.text('You are now responsible for this visit.'), findsOneWidget);
+    expect(find.text('Take over'), findsNothing);
+    expect(filled('Finish visit'), findsOneWidget);
+    expect(find.text('Check out'), findsOneWidget, reason: 'the room moved too');
+  });
+
+  testWidgets('an answer to a request taken back meanwhile says so and shows what is true', (tester) async {
+    final visit = VisitServer(
+      session: sessionJson(clinicianId: 'u7', clinicianName: 'Sara First'),
+      rooms: [],
+    )..takeover = takeoverJson(doctorId: 'u2', doctorName: 'Dana Doctor');
+    await pumpVisit(tester, visit);
+    visit
+      ..takeover = null
+      ..refuse['POST $answerTakeoverPath/decline'] = const Failure(409, 'TAKEOVER_STATE_INVALID');
+    await tapLast(tester, "Can't take over");
+    expect(find.text('This request is no longer waiting.'), findsOneWidget);
+    expect(find.text("Can't take over"), findsNothing);
   });
 
   testWidgets('a new history entry appears first', (tester) async {

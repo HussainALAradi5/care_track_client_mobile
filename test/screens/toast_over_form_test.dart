@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:care_track_client_mobile/config/routes/app_router.dart';
 import 'package:care_track_client_mobile/config/routes/app_routes.dart';
 import 'package:care_track_client_mobile/config/theme/app_theme.dart';
+import 'package:care_track_client_mobile/constants/notification_rules.dart';
 import 'package:care_track_client_mobile/constants/permission_codes.dart';
 import 'package:care_track_client_mobile/constants/route_paths.dart';
 import 'package:care_track_client_mobile/controllers/auth/auth_controller.dart';
@@ -57,7 +58,7 @@ void main() {
     return router;
   }
 
-  Future<void> openToast(WidgetTester tester) async {
+  Future<void> showToast(WidgetTester tester) async {
     ProviderScope.containerOf(tester.element(find.byType(AppToastHost)))
         .read(appToastProvider.notifier)
         .show(
@@ -79,6 +80,10 @@ void main() {
     // Long enough to slide in, too short to finish a send that waits.
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 750));
+  }
+
+  Future<void> openToast(WidgetTester tester) async {
+    await showToast(tester);
     await tester.tap(find.text('View test'));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -134,6 +139,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PrescribeForm), findsNothing);
     expect(router.state.matchedLocation, RoutePaths.staffResult('to1'));
+  });
+
+  testWidgets('one nobody opens leaves the form and its button by itself', (tester) async {
+    await pumpVisitPage(tester, VisitServer(session: sessionJson())..tests = [testOrderJson()]);
+    await tapLast(tester, 'Cancel test');
+    await showToast(tester);
+    expect(find.text('View test'), findsOneWidget);
+    await tester.pump(NotificationRules.toastSeconds);
+    await tester.pumpAndSettle();
+    expect(find.text('View test'), findsNothing);
+    expect(find.byType(CancelTestSheet), findsOneWidget);
   });
 
   testWidgets('a sheet closes', (tester) async {

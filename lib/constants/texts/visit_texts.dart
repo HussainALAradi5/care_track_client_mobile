@@ -36,8 +36,12 @@ class VisitTexts {
 
   static const handOver = 'Hand over';
   static const handOverTitle = 'Hand over this visit';
-  static const handOverHint = 'The other doctor continues the visit. You can still read it, but no longer change it.';
-  static const noCandidates = 'No other doctor is in this room yet. The next doctor has to check in to it first.';
+  static const handOverHint =
+      'A doctor in the room gets the visit at once. A doctor who is free elsewhere is asked first, and you stay '
+      'responsible until they accept.';
+  static const noCandidates =
+      "No other doctor of this patient's care team is in the room, or at work and free. An administrator can add a "
+      'doctor to the care team.';
   static const checkAgain = 'Check again';
   static const reason = 'Reason';
   static String handedOver(String name) => 'Visit handed over to $name.';

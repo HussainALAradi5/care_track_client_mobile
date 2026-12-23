@@ -4,11 +4,16 @@ import '../../models/care/handover_candidate.dart';
 import '../core/service_providers.dart';
 import 'visit_hospital_provider.dart';
 
-/// The doctors in the visit's room now who can take it over; asked again each time the sheet opens.
+/// The doctors who can get the visit: those in its room first, then those at work and free. Asked again each time the sheet opens.
 final handoverCandidatesProvider = FutureProvider.autoDispose.family<List<HandoverCandidate>, String>((
   ref,
   sessionId,
 ) async {
   final hospitalId = ref.watch(visitHospitalIdProvider);
-  return hospitalId == null ? const [] : ref.read(visitServiceProvider).handoverCandidates(hospitalId, sessionId);
+  if (hospitalId == null) return const [];
+  final [inRoom, free] = await Future.wait([
+    ref.read(visitServiceProvider).handoverCandidates(hospitalId, sessionId),
+    ref.read(takeoverServiceProvider).candidates(hospitalId, sessionId),
+  ]);
+  return [...inRoom, ...free];
 });
