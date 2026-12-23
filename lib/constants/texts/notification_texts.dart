@@ -11,6 +11,7 @@ class NotificationTexts {
   static const openInbox = 'Open notifications';
   static const unread = 'Unread';
   static const maxBadge = 99;
+  static const stillSending = 'Something is still being saved. Open this from your notifications when it is done.';
 
   static const preferencesTitle = 'Notifications';
   static const preferencesHint = 'Choose how each kind of news reaches you. Your inbox always keeps a copy.';
@@ -19,7 +20,8 @@ class NotificationTexts {
   static const push = 'Push';
   static const email = 'Email';
   static const quietHoursOn = 'Use quiet hours';
-  static const quietHoursHint = 'During quiet hours nothing pops up; your inbox still fills. Times follow the hospital clock.';
+  static const quietHoursHint =
+      'During quiet hours nothing pops up; your inbox still fills. Times follow the hospital clock.';
   static const quietStart = 'From';
   static const quietEnd = 'To';
   static const preferencesSave = 'Save notification settings';
@@ -40,6 +42,10 @@ class NotificationTexts {
     'STAFF_REQUEST_REJECTED': 'HR request declined',
     'PAYSLIP_APPROVED': 'Payslip approved',
     'CHAT_MESSAGE': 'New message',
+    'TEST_RESULT_SENT': 'Test result to review',
+    'TEST_RESULT_URGENT': 'Urgent test result',
+    'TEST_STOPPED': 'Test could not be done',
+    'TEST_RESULT_REVIEWED': 'Your result is ready',
   };
 
   /// What the action of a toast says, by where it opens.
@@ -47,6 +53,8 @@ class NotificationTexts {
     NotificationLinkType.appointment: 'View appointment',
     NotificationLinkType.booking: 'View booking',
     NotificationLinkType.prescription: 'View prescription',
+    NotificationLinkType.testOrder: 'View test',
+    NotificationLinkType.testResult: 'View result',
     NotificationLinkType.payment: 'View visits',
     NotificationLinkType.refund: 'View visits',
     NotificationLinkType.leaveRequest: 'View leave',

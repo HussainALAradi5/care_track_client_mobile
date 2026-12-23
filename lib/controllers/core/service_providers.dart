@@ -18,6 +18,7 @@ import '../../services/care/clinical_history_service.dart';
 import '../../services/care/visit_service.dart';
 import '../../services/identity/enrollment_service.dart';
 import '../../services/identity/session_service.dart';
+import '../../services/diagnostics/test_order_service.dart';
 import '../../services/documents/written_document_service.dart';
 import '../../services/identity/staff_hospital_service.dart';
 import '../../services/identity/staff_organization_service.dart';
@@ -77,4 +78,5 @@ final realtimeChannelProvider = Provider<RealtimeChannel>(
 final staffOrganizationServiceProvider = Provider((ref) => StaffOrganizationService(ref.watch(apiClientProvider)));
 final accountingServiceProvider = Provider((ref) => AccountingService(ref.watch(apiClientProvider)));
 final prescriptionServiceProvider = Provider((ref) => PrescriptionService(ref.watch(apiClientProvider)));
+final testOrderServiceProvider = Provider((ref) => TestOrderService(ref.watch(apiClientProvider)));
 final writtenDocumentServiceProvider = Provider((ref) => WrittenDocumentService(ref.watch(apiClientProvider)));

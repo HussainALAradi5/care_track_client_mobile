@@ -16,10 +16,12 @@ import '../../widgets/common/feedback/empty_state.dart';
 import '../../widgets/common/motion/fade_slide_in.dart';
 import '../../widgets/common/progress/stat_tile.dart';
 import '../../widgets/common/progress/timeline.dart';
+import '../../widgets/diagnostics/my_tests_link.dart';
 import '../../widgets/layout/patient_page.dart';
 import '../../widgets/pharmacy/prescriptions_link.dart';
 
-/// Overview: greeting, counts, the way to the prescriptions, the next visit with its cancellation window, and that visit's journey.
+/// Overview: greeting, counts, the ways to the prescriptions and the results,
+/// the next visit with its cancellation window, and that visit's journey.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -46,7 +48,11 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 Expanded(
                   child: FadeSlideIn(
-                    child: StatTile(label: HomeTexts.openRequests, value: s.openRequests, icon: Icons.hourglass_top_rounded),
+                    child: StatTile(
+                      label: HomeTexts.openRequests,
+                      value: s.openRequests,
+                      icon: Icons.hourglass_top_rounded,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -67,6 +73,8 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             const FadeSlideIn(index: 3, child: PrescriptionsLink()),
+            const SizedBox(height: 12),
+            const FadeSlideIn(index: 4, child: MyTestsLink()),
             const SizedBox(height: 24),
             Text(HomeTexts.nextVisit, style: theme.textTheme.titleMedium),
             const SizedBox(height: 10),
@@ -75,7 +83,10 @@ class HomeScreen extends ConsumerWidget {
                 icon: Icons.upcoming_rounded,
                 title: HomeTexts.noNextVisit,
                 hint: HomeTexts.noNextVisitHint,
-                action: FilledButton.tonal(onPressed: () => context.go(RoutePaths.book), child: const Text(BookingTexts.bookNow)),
+                action: FilledButton.tonal(
+                  onPressed: () => context.go(RoutePaths.book),
+                  child: const Text(BookingTexts.bookNow),
+                ),
               )
             else ...[
               FadeSlideIn(

@@ -64,8 +64,8 @@ class VisitActionBar extends ConsumerWidget {
       userId: ref.watch(signedInUserIdProvider),
     );
     // The next step after finishing; once something is prescribed, the Prescriptions section is enough.
-    final nothingPrescribed =
-        actions.prescribe && (ref.watch(visitPrescriptionsProvider(visit.session!.id)).value?.items.isEmpty ?? false);
+    final prescribed = actions.prescribe ? ref.watch(visitPrescriptionsProvider(visit.session!.id)).value : null;
+    final nothingPrescribed = prescribed != null && prescribed.isLoaded && prescribed.items.isEmpty;
     final children = switch (step) {
       VisitStep.notArrived => const [Text(VisitTexts.patientNotArrived, textAlign: TextAlign.center)],
       VisitStep.enterRoom when actions.start && rooms != null => [

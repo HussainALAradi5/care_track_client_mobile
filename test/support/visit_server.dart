@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'allergy_json.dart';
 import 'api_harness.dart';
 import 'prescription_json.dart';
+import 'test_order_json.dart';
 
 const visitPath = '/hospitals/h1/appointments/a1';
 const sessionPath = '$visitPath/session';
@@ -18,6 +19,12 @@ const typesPath = '/hospitals/h1/treatment-types';
 const prescriptionsPath = '/hospitals/h1/sessions/s1/prescriptions';
 const cancelPrescriptionPath = '/hospitals/h1/prescriptions/rx1/cancel';
 const medicinesPath = '/hospitals/h1/medicines';
+const testsPath = '/hospitals/h1/sessions/s1/test-orders';
+const testPath = '/hospitals/h1/test-orders/to1';
+const cancelTestPath = '$testPath/cancel';
+const reviewTestPath = '$testPath/review';
+const toReviewPath = '/hospitals/h1/test-orders/to-review';
+const testTypesPath = '/hospitals/h1/test-types';
 const medicalPath = '/hospitals/h1/patients/p1/medical-history';
 const familyPath = '/hospitals/h1/patients/p1/family-history';
 const allergiesPath = '/hospitals/h1/patients/p1/allergies';
@@ -40,6 +47,9 @@ const doctorPermissions = {
 
 /// The same doctor where the hospital lets doctors prescribe.
 const prescriberPermissions = {...doctorPermissions, PermissionCodes.prescriptionIssue};
+
+/// The same doctor where the hospital lets doctors order tests.
+const testDoctorPermissions = {...doctorPermissions, PermissionCodes.testOrder};
 
 Map<String, dynamic> appointmentJson({String status = 'CHECKED_IN', int version = 3}) => {
   'id': 'a1',
@@ -170,18 +180,29 @@ class VisitServer {
   List<Map<String, dynamic>> prescriptions = [];
   List<Map<String, dynamic>> allergies = [];
 
+  /// The visit's tests; the first is the one read and changed by its id.
+  List<Map<String, dynamic>> tests = [];
+
   /// Whether somebody confirmed that no allergies are known.
   bool asked = true;
 
   /// The results that are not NO_MATCH, by medicine id.
   final checks = <String, Map<String, dynamic>>{};
 
-  /// The next allergy is saved, but its answer never arrives.
+  /// The next allergy or order of tests is saved, but its answer never arrives.
   bool loseAnswer = false;
+
+  /// Saved orders of tests by their key; a second try gets the first answer.
+  final _orders = <String, List<Map<String, dynamic>>>{};
+
+  /// The next answer to a "METHOD path" waits for this.
+  final hold = <String, Future<void>>{};
   final refuse = <String, Failure>{};
   bool offline = false;
 
   Object? answer(RequestOptions r) {
+    final held = hold.remove('${r.method} ${r.path}');
+    if (held != null) return held.then((_) => answer(r));
     if (offline) throw DioException(requestOptions: r, type: DioExceptionType.connectionError);
     final refused = refuse['${r.method} ${r.path}'];
     if (refused != null) return refused;
@@ -209,6 +230,21 @@ class VisitServer {
         prescriptionJson(status: 'CANCELLED', cancelReason: (r.data as Map<String, dynamic>)['reason'] as String),
       ]).first,
       medicinesPath => pageOf([medicineJson(), medicineJson(id: 'med2', name: 'Ibuprofen', strength: '400 mg')]),
+      testsPath when posting => _order(r),
+      testsPath => pageOf(tests),
+      toReviewPath => pageOf([
+        for (final test in tests)
+          if (const {'WAITING_FOR_REVIEW', 'CORRECTING'}.contains(test['resultState'])) test,
+      ]),
+      testPath => tests.isEmpty ? const Failure(404, 'TEST_ORDER_NOT_FOUND') : tests.first,
+      cancelTestPath => (tests = [
+        testOrderJson(status: 'CANCELLED', closeReason: (r.data as Map<String, dynamic>)['reason'] as String),
+      ]).first,
+      reviewTestPath => (tests = [reviewedTestJson(note: (r.data as Map<String, dynamic>)['note'] as String?)]).first,
+      testTypesPath => pageOf([
+        testTypeJson(),
+        testTypeJson(id: 'type2', name: 'Chest X-ray', kind: 'IMAGING', preparation: null),
+      ]),
       medicalPath when posting => medicalJson(id: 'm2', condition: (r.data as Map)['condition'] as String),
       medicalPath => pageOf([medicalJson()]),
       familyPath => pageOf([familyJson()]),
@@ -261,6 +297,28 @@ class VisitServer {
     );
     prescriptions = [issued, ...prescriptions];
     return issued;
+  }
+
+  List<Map<String, dynamic>> _order(RequestOptions r) {
+    final body = r.data as Map<String, dynamic>;
+    final key = r.headers['Idempotency-Key'] as String;
+    if (_orders[key] case final saved?) return saved;
+    final ordered = [
+      for (final test in body['tests'] as List)
+        testOrderJson(
+          id: 'to-${(test as Map)['testTypeId']}',
+          testName: test['testTypeId'] == 'type1' ? 'Blood sugar' : 'Chest X-ray',
+          priority: test['priority'] as String,
+          question: body['question'] as String,
+        ),
+    ];
+    tests = [...ordered, ...tests];
+    _orders[key] = ordered;
+    if (loseAnswer) {
+      loseAnswer = false;
+      throw DioException(requestOptions: r, type: DioExceptionType.receiveTimeout);
+    }
+    return ordered;
   }
 
   Map<String, dynamic> _record(Map<String, dynamic> body) {
