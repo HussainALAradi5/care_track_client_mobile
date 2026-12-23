@@ -11,6 +11,7 @@ import '../../../enums/care/family_relative_type.dart';
 import '../../../enums/care/history_kind.dart';
 import '../../../enums/care/medical_history_status.dart';
 import '../../../models/ui/filter_option.dart';
+import '../../../utilities/chat/client_key.dart';
 import '../../common/feedback/form_sheet.dart';
 import '../../common/inputs/filter_chips.dart';
 import '../../common/inputs/long_text_field.dart';
@@ -33,6 +34,8 @@ class _AddHistorySheetState extends ConsumerState<AddHistorySheet> {
   var _status = MedicalHistoryStatus.active;
   DateTime? _onset;
   FamilyRelativeType? _relative;
+  var _requestKey = generateClientKey();
+  String? _tried;
 
   @override
   void dispose() {
@@ -41,7 +44,16 @@ class _AddHistorySheetState extends ConsumerState<AddHistorySheet> {
     super.dispose();
   }
 
-  Future<void> _add() => switch (_kind) {
+  /// The key stays for another try of the same content and changes with it. When the patient told it is no part of that:
+  /// it is the moment of each try.
+  Future<void> _add() {
+    final content = '${[_kind, _condition.text, _description.text, _onset, _status, _relative]}';
+    if (_tried != null && _tried != content) _requestKey = generateClientKey();
+    _tried = content;
+    return _send();
+  }
+
+  Future<void> _send() => switch (_kind) {
     HistoryKind.medical =>
       ref
           .read(medicalHistoryProvider(widget.patientId).notifier)
@@ -52,6 +64,7 @@ class _AddHistorySheetState extends ConsumerState<AddHistorySheet> {
               onsetDate: _onset,
               status: _status,
             ),
+            requestKey: _requestKey,
           ),
     HistoryKind.family =>
       ref
@@ -63,6 +76,7 @@ class _AddHistorySheetState extends ConsumerState<AddHistorySheet> {
               description: _description.text,
               reportedAt: DateTime.now().subtract(VisitRules.clockAllowance),
             ),
+            requestKey: _requestKey,
           ),
   };
 

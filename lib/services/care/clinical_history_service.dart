@@ -1,4 +1,5 @@
 import '../../config/endpoints.dart';
+import '../../constants/permission_codes.dart';
 import '../../dtos/care/create_family_history_request.dart';
 import '../../dtos/care/create_medical_history_request.dart';
 import '../../dtos/common/page_request.dart';
@@ -28,16 +29,26 @@ class ClinicalHistoryService {
   Future<MedicalHistoryEntry> recordMedical(
     String hospitalId,
     String patientId,
-    CreateMedicalHistoryRequest request,
-  ) async => MedicalHistoryEntry.fromJson(
-    await _api.post(Endpoints.medicalHistory(hospitalId, patientId), body: request.toJson()),
+    CreateMedicalHistoryRequest request, {
+    required String requestKey,
+  }) async => MedicalHistoryEntry.fromJson(
+    await _api.post(
+      Endpoints.medicalHistory(hospitalId, patientId),
+      body: request.toJson(),
+      headers: {PermissionCodes.idempotencyHeader: requestKey},
+    ),
   );
 
   Future<FamilyHistoryEntry> recordFamily(
     String hospitalId,
     String patientId,
-    CreateFamilyHistoryRequest request,
-  ) async => FamilyHistoryEntry.fromJson(
-    await _api.post(Endpoints.familyHistory(hospitalId, patientId), body: request.toJson()),
+    CreateFamilyHistoryRequest request, {
+    required String requestKey,
+  }) async => FamilyHistoryEntry.fromJson(
+    await _api.post(
+      Endpoints.familyHistory(hospitalId, patientId),
+      body: request.toJson(),
+      headers: {PermissionCodes.idempotencyHeader: requestKey},
+    ),
   );
 }

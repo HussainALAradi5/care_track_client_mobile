@@ -1,3 +1,7 @@
+import 'package:care_track_client_mobile/constants/permission_codes.dart';
+import 'package:care_track_client_mobile/constants/texts/history_texts.dart';
+import 'package:care_track_client_mobile/enums/care/family_relative_type.dart';
+import 'package:care_track_client_mobile/enums/care/history_kind.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -156,6 +160,34 @@ void main() {
       'status': 'ACTIVE',
     });
     expect(tester.getTopLeft(find.text('Hay fever')).dy, lessThan(tester.getTopLeft(find.text('Asthma')).dy));
+  });
+
+  testWidgets('a family entry sent again after a lost answer keeps its key, and other content gets its own', (
+    tester,
+  ) async {
+    final visit = openVisit();
+    final server = await pumpVisit(tester, visit);
+    await tester.tap(find.text('Add to history'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(HistoryTexts.kinds[HistoryKind.family]!).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(HistoryTexts.relatives[FamilyRelativeType.parent]!).last);
+    await tester.enterText(find.widgetWithText(TextField, 'Condition'), 'Asthma');
+    await tester.pumpAndSettle();
+    visit.offline = true;
+    await tapLast(tester, 'Add to history');
+    await tapLast(tester, 'Add to history');
+    await tester.enterText(find.widgetWithText(TextField, 'Condition'), 'Diabetes');
+    await tester.pumpAndSettle();
+    await tapLast(tester, 'Add to history');
+    final keys = [
+      for (final r in server.requests)
+        if (r.method == 'POST' && r.path == familyPath) r.headers[PermissionCodes.idempotencyHeader],
+    ];
+    expect(keys, hasLength(3));
+    expect(keys[0], isNotNull);
+    expect(keys[1], keys[0]);
+    expect(keys[2], isNot(keys[0]));
   });
 
   testWidgets('a double tap finishes once', (tester) async {

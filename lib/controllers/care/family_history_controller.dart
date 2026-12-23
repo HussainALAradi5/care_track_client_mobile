@@ -16,8 +16,14 @@ class FamilyHistoryController extends HistoryController<FamilyHistoryEntry> {
   Future<PageResult<FamilyHistoryEntry>> fetch(String hospitalId, PageRequest request) =>
       ref.read(clinicalHistoryServiceProvider).family(hospitalId, patientId, request);
 
-  Future<void> add(CreateFamilyHistoryRequest request) =>
-      record((hospitalId) => ref.read(clinicalHistoryServiceProvider).recordFamily(hospitalId, patientId, request));
+  @override
+  String idOf(FamilyHistoryEntry entry) => entry.id;
+
+  /// [requestKey] is the same for every try with the same content, so an entry whose answer was lost is saved once.
+  Future<void> add(CreateFamilyHistoryRequest request, {required String requestKey}) => record(
+    (hospitalId) =>
+        ref.read(clinicalHistoryServiceProvider).recordFamily(hospitalId, patientId, request, requestKey: requestKey),
+  );
 }
 
 final familyHistoryProvider = AsyncNotifierProvider.autoDispose

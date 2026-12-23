@@ -57,11 +57,15 @@ void main() {
     expect(canReviewTest(TestOrder.fromJson(reviewedTestJson()), hospital: hospital, user: other), isFalse);
 
     final ordered = TestOrder.fromJson(testOrderJson());
-    expect(canCancelTest(ordered, hospital: hospital, user: doctor), isTrue);
-    expect(canCancelTest(ordered, hospital: hospital, user: other), isFalse);
-    expect(canCancelTest(ordered, hospital: plain, user: doctor), isFalse);
+    expect(canCancelTest(ordered, hospital: hospital, user: doctor, responsibleId: doctor.userId), isTrue);
+    expect(canCancelTest(ordered, hospital: hospital, user: other, responsibleId: doctor.userId), isFalse);
+    expect(canCancelTest(ordered, hospital: plain, user: doctor, responsibleId: doctor.userId), isFalse);
+    // The other doctor took the visit over; who ordered it may still take it back.
+    for (final user in [doctor, other]) {
+      expect(canCancelTest(ordered, hospital: hospital, user: user, responsibleId: other.userId), isTrue);
+    }
     final started = TestOrder.fromJson(testOrderJson(status: 'STARTED'));
-    expect(canCancelTest(started, hospital: hospital, user: doctor), isFalse);
+    expect(canCancelTest(started, hospital: hospital, user: doctor, responsibleId: doctor.userId), isFalse);
   });
 
   test("test links open the doctor's test and the patient's result, on either side of the app", () {

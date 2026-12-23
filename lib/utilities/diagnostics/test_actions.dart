@@ -7,9 +7,16 @@ import '../../models/identity/staff_hospital.dart';
 
 bool _orders(StaffHospital? hospital) => hospital?.can(PermissionCodes.testOrder) ?? false;
 
-/// Only the doctor who ordered it takes it back, and only before anyone starts it.
-bool canCancelTest(TestOrder order, {required StaffHospital? hospital, required SessionUser? user}) =>
-    order.status == TestOrderStatus.ordered && order.orderedById == user?.userId && _orders(hospital);
+/// The doctor who ordered it, or who took the visit over, takes it back, and only before anyone starts it.
+bool canCancelTest(
+  TestOrder order, {
+  required StaffHospital? hospital,
+  required SessionUser? user,
+  required String responsibleId,
+}) =>
+    order.status == TestOrderStatus.ordered &&
+    [order.orderedById, responsibleId].contains(user?.userId) &&
+    _orders(hospital);
 
 /// Any doctor of the care team who may order tests, but never their own result; a nurse only reads.
 bool canReviewTest(TestOrder order, {required StaffHospital? hospital, required SessionUser? user}) =>

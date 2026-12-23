@@ -16,8 +16,14 @@ class MedicalHistoryController extends HistoryController<MedicalHistoryEntry> {
   Future<PageResult<MedicalHistoryEntry>> fetch(String hospitalId, PageRequest request) =>
       ref.read(clinicalHistoryServiceProvider).medical(hospitalId, patientId, request);
 
-  Future<void> add(CreateMedicalHistoryRequest request) =>
-      record((hospitalId) => ref.read(clinicalHistoryServiceProvider).recordMedical(hospitalId, patientId, request));
+  @override
+  String idOf(MedicalHistoryEntry entry) => entry.id;
+
+  /// [requestKey] is the same for every try with the same content, so an entry whose answer was lost is saved once.
+  Future<void> add(CreateMedicalHistoryRequest request, {required String requestKey}) => record(
+    (hospitalId) =>
+        ref.read(clinicalHistoryServiceProvider).recordMedical(hospitalId, patientId, request, requestKey: requestKey),
+  );
 }
 
 final medicalHistoryProvider = AsyncNotifierProvider.autoDispose

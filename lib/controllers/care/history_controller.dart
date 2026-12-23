@@ -15,7 +15,9 @@ abstract class HistoryController<T> extends StaffPagedController<T> {
   @override
   String get permission => PermissionCodes.clinicalHistoryWrite;
 
-  /// Records an entry and shows it first. The last row makes room for it while more pages wait, so the next page
+  String idOf(T entry);
+
+  /// Records an entry and shows it first, unless a reload already shows it. The last row makes room for it while more pages wait, so the next page
   /// neither repeats nor skips one.
   Future<void> record(Future<T> Function(String hospitalId) call) async {
     final hospitalId = readHospitalId();
@@ -24,6 +26,7 @@ abstract class HistoryController<T> extends StaffPagedController<T> {
     if (!ref.mounted || readHospitalId() != hospitalId) return;
     final current = state.value;
     if (current == null) return ref.invalidateSelf();
+    if (current.items.any((entry) => idOf(entry) == idOf(added))) return;
     final kept = current.hasNext ? current.items.take(current.items.length - 1) : current.items;
     state = AsyncData(current.copyWith(items: [added, ...kept]));
   }
