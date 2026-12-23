@@ -35,7 +35,7 @@ void main() {
     sub.close();
     await c.pump();
 
-    expect(c.exists(thread), isTrue);
+    expect(c.read(thread.exists), isTrue);
     expect(c.read(thread).outgoing.single.failed, isTrue);
   });
 
@@ -56,13 +56,13 @@ void main() {
 
     sub.close();
     await c.pump();
-    expect(c.exists(thread), isTrue);
+    expect(c.read(thread.exists), isTrue);
 
     release.complete();
     await sending;
     await c.pump();
 
-    expect(c.exists(thread), isFalse);
+    expect(c.read(thread.exists), isFalse);
   });
 
   test('a thread kept alive off screen sends no read receipts', () async {

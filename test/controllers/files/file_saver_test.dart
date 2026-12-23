@@ -47,9 +47,9 @@ void main() {
     final provider = pictureProvider((userId: 'u1', path: '/p1'));
     final shown = c.listen(provider, (_, _) {});
     expect(await c.read(provider.future), onePixel);
-    expect(c.exists(provider), isTrue);
+    expect(c.read(provider.exists), isTrue);
     shown.close();
     await c.pump();
-    expect(c.exists(provider), isFalse);
+    expect(c.read(provider.exists), isFalse);
   });
 }
