@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../models/common/paged_items.dart';
 import '../motion/fade_slide_in.dart';
+import '../../../utilities/http/settled_value.dart';
 import 'async_body.dart';
 import 'empty_state.dart';
 import 'load_more_footer.dart';
@@ -38,7 +39,7 @@ class PagedList<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AsyncBody(
-    value: value,
+    value: loadedRows(value),
     onRetry: onRetry,
     data: (paged) => paged.items.isEmpty
         ? EmptyState(icon: emptyIcon, title: emptyTitle, hint: emptyHint)

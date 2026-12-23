@@ -53,8 +53,12 @@ class ApiClient {
   }
 
   /// For a POST that answers a JSON array rather than an object.
-  Future<List<dynamic>> postList(String path, {Object? body}) async {
-    final response = await _dio.post<List<dynamic>>(path, data: body);
+  Future<List<dynamic>> postList(String path, {Object? body, Map<String, String>? headers}) async {
+    final response = await _dio.post<List<dynamic>>(
+      path,
+      data: body,
+      options: headers == null ? null : Options(headers: headers),
+    );
     return response.data!;
   }
 

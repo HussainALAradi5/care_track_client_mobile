@@ -8,7 +8,13 @@ enum NotificationLinkType {
   leaveRequest('LEAVE_REQUEST'),
   staffRequest('STAFF_REQUEST'),
   payslips('PAYSLIPS'),
-  chatConversation('CHAT_CONVERSATION');
+  chatConversation('CHAT_CONVERSATION'),
+
+  /// A test, for the doctor who ordered it.
+  testOrder('TEST_ORDER'),
+
+  /// The patient's own result.
+  testResult('TEST_RESULT');
 
   const NotificationLinkType(this.wire);
   final String wire;

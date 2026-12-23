@@ -145,6 +145,18 @@ class Endpoints {
   static const myPrescriptions = '/patients/me/prescriptions';
   static String myPrescription(String prescriptionId) => '$myPrescriptions/$prescriptionId';
 
+  // Tests and results
+  static String sessionTestOrders(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/test-orders';
+  static String _testOrders(String hospitalId) => '/hospitals/$hospitalId/test-orders';
+  static String testsToReview(String hospitalId) => '${_testOrders(hospitalId)}/to-review';
+  static String testOrder(String hospitalId, String orderId) => '${_testOrders(hospitalId)}/$orderId';
+  static String cancelTestOrder(String hospitalId, String orderId) => '${testOrder(hospitalId, orderId)}/cancel';
+  static String reviewTestResult(String hospitalId, String orderId) => '${testOrder(hospitalId, orderId)}/review';
+  static String testTypes(String hospitalId) => '/hospitals/$hospitalId/test-types';
+  static const myTestOrders = '/patients/me/test-orders';
+  static String myTestOrder(String orderId) => '$myTestOrders/$orderId';
+
   // Accounting (one Organization's books)
   static String _books(String organizationId) => '/organizations/$organizationId/accounting';
   static String accountingStatus(String organizationId) => '${_books(organizationId)}/status';

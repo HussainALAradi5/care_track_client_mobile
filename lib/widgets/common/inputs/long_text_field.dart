@@ -28,7 +28,7 @@ class LongTextField extends StatelessWidget {
     maxLines: maxLines,
     maxLength: maxLength,
     textCapitalization: TextCapitalization.sentences,
-    decoration: InputDecoration(labelText: label, helperText: helper, alignLabelWithHint: true),
+    decoration: InputDecoration(labelText: label, helperText: helper, helperMaxLines: 3, alignLabelWithHint: true),
     onChanged: onChanged,
   );
 }

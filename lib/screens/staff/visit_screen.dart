@@ -9,6 +9,7 @@ import '../../controllers/care/medical_history_controller.dart';
 import '../../controllers/care/patient_allergies_controller.dart';
 import '../../controllers/care/visit_controller.dart';
 import '../../controllers/care/visit_treatments_controller.dart';
+import '../../controllers/diagnostics/visit_tests_controller.dart';
 import '../../controllers/documents/visit_documents_controller.dart';
 import '../../controllers/pharmacy/visit_prescriptions_controller.dart';
 import '../../controllers/workforce/my_rooms_controller.dart';
@@ -22,12 +23,13 @@ import '../../widgets/care/visit/visit_header.dart';
 import '../../widgets/care/visit/visit_section.dart';
 import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/feedback/async_body.dart';
+import '../../widgets/diagnostics/tests_section.dart';
 import '../../widgets/layout/staff_page.dart';
 import '../../widgets/pharmacy/prescriptions_section.dart';
 
 const _arrived = {AppointmentStatus.checkedIn, AppointmentStatus.inProgress, AppointmentStatus.completed};
 
-/// One visit from entering the room to the finished summary: header, allergies, Visit, History, Documents and
+/// One visit from entering the room to the finished summary: header, allergies, Visit, History, Documents, Tests and
 /// Prescriptions on one page, and the current step's main action fixed at the bottom.
 class VisitScreen extends ConsumerWidget {
   const VisitScreen({super.key, required this.appointmentId});
@@ -42,6 +44,7 @@ class VisitScreen extends ConsumerWidget {
     ref.invalidate(medicalHistoryProvider);
     ref.invalidate(familyHistoryProvider);
     ref.invalidate(visitDocumentsProvider(appointmentId));
+    ref.invalidate(visitTestsProvider);
     ref.invalidate(visitPrescriptionsProvider);
     ref.invalidate(visitProvider(appointmentId));
     try {
@@ -82,6 +85,8 @@ class VisitScreen extends ConsumerWidget {
                           HistorySection(patientId: v.patientId),
                           const SizedBox(height: AppSpacing.medium),
                           DocumentsSection(appointmentId: appointmentId, arrived: _arrived.contains(v.status)),
+                          const SizedBox(height: AppSpacing.medium),
+                          TestsSection(appointmentId: appointmentId, visit: v),
                           const SizedBox(height: AppSpacing.medium),
                           PrescriptionsSection(appointmentId: appointmentId, visit: v),
                         ],

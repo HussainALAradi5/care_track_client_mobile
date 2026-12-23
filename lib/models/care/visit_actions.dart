@@ -6,6 +6,7 @@ class VisitActions {
     required this.handOver,
     required this.finish,
     required this.prescribe,
+    required this.orderTests,
   });
 
   /// Entering the room and starting the visit.
@@ -16,4 +17,7 @@ class VisitActions {
 
   /// Prescribing starts where the visit ends.
   final bool prescribe;
+
+  /// Tests are ordered during the visit or after it.
+  final bool orderTests;
 }

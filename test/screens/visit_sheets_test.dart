@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../support/api_harness.dart';
+import '../support/test_order_json.dart';
 import '../support/visit_screens.dart';
 import '../support/visit_server.dart';
 
@@ -50,7 +51,8 @@ void main() {
   testWidgets('offline, the visit stays, the action says so, and the summary survives closing the sheet', (
     tester,
   ) async {
-    final visit = openVisit();
+    // With a test, because an empty list that fails to load again says so too.
+    final visit = openVisit()..tests = [testOrderJson()];
     await pumpVisit(tester, visit);
     await writeSummary(tester, 'Rest');
     visit.offline = true;

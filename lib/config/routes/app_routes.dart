@@ -21,6 +21,8 @@ import '../../screens/patient/documents_screen.dart';
 import '../../screens/patient/home_screen.dart';
 import '../../screens/patient/prescription_screen.dart';
 import '../../screens/patient/prescriptions_screen.dart';
+import '../../screens/patient/result_screen.dart';
+import '../../screens/patient/results_screen.dart';
 import '../../screens/patient/visit_screen.dart';
 import '../../screens/staff/attendance_screen.dart';
 import '../../screens/staff/department_screen.dart';
@@ -31,10 +33,12 @@ import '../../screens/staff/my_requests_screen.dart';
 import '../../screens/staff/payslip_detail_screen.dart';
 import '../../screens/staff/payslips_screen.dart';
 import '../../screens/staff/queue_screen.dart';
+import '../../screens/staff/results_to_review_screen.dart';
 import '../../screens/staff/shifts_screen.dart';
 import '../../screens/staff/staff_overview_screen.dart';
 import '../../screens/staff/staff_requests_screen.dart';
 import '../../screens/staff/team_screen.dart';
+import '../../screens/staff/test_order_screen.dart';
 import '../../screens/staff/visit_screen.dart';
 import '../../screens/staff/visits_screen.dart';
 import '../../widgets/layout/books_shell.dart';
@@ -73,10 +77,24 @@ List<RouteBase> appRoutes() => [
               ),
             ],
           ),
+          GoRoute(
+            path: RoutePaths.results,
+            builder: (_, _) => const ResultsScreen(),
+            routes: [
+              GoRoute(
+                path: ':orderId',
+                builder: (_, state) => ResultScreen(orderId: state.pathParameters['orderId']!),
+              ),
+            ],
+          ),
         ],
       ),
-      StatefulShellBranch(routes: [GoRoute(path: RoutePaths.book, builder: (_, _) => const BookScreen())]),
-      StatefulShellBranch(routes: [GoRoute(path: RoutePaths.requests, builder: (_, _) => const BookingsScreen())]),
+      StatefulShellBranch(
+        routes: [GoRoute(path: RoutePaths.book, builder: (_, _) => const BookScreen())],
+      ),
+      StatefulShellBranch(
+        routes: [GoRoute(path: RoutePaths.requests, builder: (_, _) => const BookingsScreen())],
+      ),
       StatefulShellBranch(
         routes: [
           GoRoute(path: RoutePaths.visits, builder: (_, _) => const AppointmentsScreen()),
@@ -86,7 +104,9 @@ List<RouteBase> appRoutes() => [
           ),
         ],
       ),
-      StatefulShellBranch(routes: [GoRoute(path: RoutePaths.documents, builder: (_, _) => const DocumentsScreen())]),
+      StatefulShellBranch(
+        routes: [GoRoute(path: RoutePaths.documents, builder: (_, _) => const DocumentsScreen())],
+      ),
     ],
   ),
   ShellRoute(
@@ -100,6 +120,17 @@ List<RouteBase> appRoutes() => [
       GoRoute(
         path: '${RoutePaths.staffVisits}/:appointmentId',
         builder: (_, state) => VisitScreen(appointmentId: state.pathParameters['appointmentId']!),
+      ),
+      // Nested, so a test opened from a notification has the list behind it.
+      GoRoute(
+        path: RoutePaths.staffResults,
+        builder: (_, _) => const ResultsToReviewScreen(),
+        routes: [
+          GoRoute(
+            path: ':orderId',
+            builder: (_, state) => TestOrderScreen(orderId: state.pathParameters['orderId']!),
+          ),
+        ],
       ),
       GoRoute(path: RoutePaths.staffRequests, builder: (_, _) => const MyRequestsScreen()),
       GoRoute(

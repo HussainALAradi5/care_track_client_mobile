@@ -10,6 +10,7 @@ import 'texts/payslip_texts.dart';
 import 'texts/staff_request_texts.dart';
 import 'texts/staff_texts.dart';
 import 'texts/team_texts.dart';
+import 'texts/test_texts.dart';
 
 /// Staff tabs in order; each shows only when the selected Hospital grants its permission.
 class StaffNav {
@@ -46,6 +47,13 @@ class StaffNav {
       selectedIcon: Icons.medical_services_rounded,
       path: RoutePaths.staffVisits,
       permission: PermissionCodes.clinicalHistoryWrite,
+    ),
+    StaffNavItem(
+      label: TestTexts.navResults,
+      icon: Icons.science_outlined,
+      selectedIcon: Icons.science_rounded,
+      path: RoutePaths.staffResults,
+      permission: PermissionCodes.testOrder,
     ),
     StaffNavItem(
       label: LeaveTexts.navRequests,

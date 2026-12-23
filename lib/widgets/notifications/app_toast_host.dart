@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../config/routes/app_router.dart';
 import '../../constants/notification_rules.dart';
+import '../../constants/texts/notification_texts.dart';
 import '../../controllers/notifications/notification_opener.dart';
 import '../../controllers/ui/app_toast_controller.dart';
 import '../../models/ui/app_toast.dart';
+import '../../utilities/ui/close_overlays.dart';
 
 /// Floats toasts over whatever is on screen; a live notification's toast has an action that opens it.
 class AppToastHost extends ConsumerWidget {
@@ -13,9 +15,18 @@ class AppToastHost extends ConsumerWidget {
 
   final Widget child;
 
+  /// Closes what is over the pages first: a form left there would cover the page that opens.
   Future<void> _open(WidgetRef ref, AppToast toast) async {
-    final path = await ref.read(notificationOpenerProvider).open(toast.notification!);
-    if (path != null) ref.read(appRouterProvider).go(path);
+    final router = ref.read(appRouterProvider);
+    final opener = ref.read(notificationOpenerProvider);
+    final toasts = ref.read(appToastProvider.notifier);
+    final root = router.routerDelegate.navigatorKey.currentState;
+    if (root != null && !await closeOverlays(root)) {
+      toasts.show(const AppToast(message: NotificationTexts.stillSending));
+      return;
+    }
+    final path = await opener.open(toast.notification!);
+    if (path != null) router.go(path);
   }
 
   @override

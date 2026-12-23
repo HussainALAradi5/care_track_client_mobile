@@ -17,9 +17,14 @@ abstract class HospitalPagedController<T> extends AsyncNotifier<PagedItems<T>> {
   /// The same Hospital read once, for loading further pages.
   String? readHospitalId() => ref.read(selectedHospitalProvider)?.id;
 
+  String? _loadedFor;
+
   @override
   Future<PagedItems<T>> build() async {
     final hospitalId = watchHospitalId();
+    // Riverpod keeps the last value through a reload and its failure; another Hospital's rows must not stay.
+    if (hospitalId != _loadedFor && state.hasValue) state = AsyncData(PagedItems<T>.notLoaded());
+    _loadedFor = hospitalId;
     if (hospitalId == null) return PagedItems<T>(items: const [], nextPage: 0, hasNext: false);
     return _toItems(await fetch(hospitalId, const PageRequest(page: 0, pageSize: AppConstants.pageSize)), const []);
   }

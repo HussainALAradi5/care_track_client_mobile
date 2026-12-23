@@ -22,9 +22,12 @@ class StatusChip extends StatelessWidget {
         children: [
           if (live) PulseDot(color: colors.solid) else Icon(status.icon, size: 15, color: colors.foreground),
           const SizedBox(width: 6),
-          Text(
-            status.label,
-            style: TextStyle(color: colors.foreground, fontSize: 12, fontWeight: FontWeight.w600),
+          // Wraps on a small phone with large text.
+          Flexible(
+            child: Text(
+              status.label,
+              style: TextStyle(color: colors.foreground, fontSize: 12, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),

@@ -81,8 +81,8 @@ Map<String, dynamic> pageOf(List<Object?> items, {bool hasNext = false}) => {
   'correlationId': 'c',
 };
 
-StaffHospital staffHospital(Set<String> permissions) => StaffHospital(
-  hospitalId: 'h1',
+StaffHospital staffHospital(Set<String> permissions, {String id = 'h1'}) => StaffHospital(
+  hospitalId: id,
   organizationId: 'o1',
   code: 'H1',
   name: 'Dev Hospital',
@@ -90,14 +90,21 @@ StaffHospital staffHospital(Set<String> permissions) => StaffHospital(
   permissions: permissions,
 );
 
-/// A staff member at Dev Hospital holding [permissions].
+/// A staff member at Dev Hospital holding [permissions], and the same at the hospitals [alsoAt].
 class FixedStaff extends StaffContextController {
-  FixedStaff(this.permissions);
+  FixedStaff(this.permissions, {this.alsoAt = const {}});
 
   final Set<String> permissions;
+  final Set<String> alsoAt;
 
   @override
-  Future<StaffContext> build() async => StaffContext(hospitals: [staffHospital(permissions)], selectedId: 'h1');
+  Future<StaffContext> build() async => StaffContext(
+    hospitals: [
+      staffHospital(permissions),
+      for (final id in alsoAt) staffHospital(permissions, id: id),
+    ],
+    selectedId: 'h1',
+  );
 }
 
 const patient = SessionUser(userId: 'u1', name: 'Rana Patient', userType: UserType.patient, username: 'rana');
@@ -124,13 +131,16 @@ void useTallScreen(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+/// Shows [screen] inside an app of its own, or as it is when it [isApp] already.
 Future<FakeServer> pumpScreen(
   WidgetTester tester,
   Widget screen,
   Object? Function(RequestOptions request) respond, {
   Set<String> permissions = const {},
+  Set<String> alsoWorksAt = const {},
   List<Override> overrides = const [],
   Map<String, Object> preferences = const {},
+  bool isApp = false,
 }) async {
   SharedPreferences.setMockInitialValues(preferences);
   final prefs = await SharedPreferences.getInstance();
@@ -142,13 +152,15 @@ Future<FakeServer> pumpScreen(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         apiClientProvider.overrideWithValue(ApiClient(FakeTokens(), dio: dioFor(server))),
-        staffContextProvider.overrideWith(() => FixedStaff(permissions)),
+        staffContextProvider.overrideWith(() => FixedStaff(permissions, alsoAt: alsoWorksAt)),
         ...overrides,
       ],
-      child: MaterialApp(
-        theme: AppTheme.light(),
-        home: Scaffold(body: screen),
-      ),
+      child: isApp
+          ? screen
+          : MaterialApp(
+              theme: AppTheme.light(),
+              home: Scaffold(body: screen),
+            ),
     ),
   );
   await tester.pumpAndSettle();
