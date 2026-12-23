@@ -19,6 +19,7 @@ import '../../screens/patient/book_screen.dart';
 import '../../screens/patient/bookings_screen.dart';
 import '../../screens/patient/documents_screen.dart';
 import '../../screens/patient/home_screen.dart';
+import '../../screens/patient/visit_screen.dart';
 import '../../screens/staff/attendance_screen.dart';
 import '../../screens/staff/department_screen.dart';
 import '../../screens/staff/desk_screen.dart';
@@ -32,6 +33,7 @@ import '../../screens/staff/shifts_screen.dart';
 import '../../screens/staff/staff_overview_screen.dart';
 import '../../screens/staff/staff_requests_screen.dart';
 import '../../screens/staff/team_screen.dart';
+import '../../screens/staff/visit_screen.dart';
 import '../../screens/staff/visits_screen.dart';
 import '../../widgets/layout/books_shell.dart';
 import '../../widgets/layout/patient_shell.dart';
@@ -58,7 +60,15 @@ List<RouteBase> appRoutes() => [
       StatefulShellBranch(routes: [GoRoute(path: RoutePaths.home, builder: (_, _) => const HomeScreen())]),
       StatefulShellBranch(routes: [GoRoute(path: RoutePaths.book, builder: (_, _) => const BookScreen())]),
       StatefulShellBranch(routes: [GoRoute(path: RoutePaths.requests, builder: (_, _) => const BookingsScreen())]),
-      StatefulShellBranch(routes: [GoRoute(path: RoutePaths.visits, builder: (_, _) => const AppointmentsScreen())]),
+      StatefulShellBranch(
+        routes: [
+          GoRoute(path: RoutePaths.visits, builder: (_, _) => const AppointmentsScreen()),
+          GoRoute(
+            path: '${RoutePaths.visits}/:appointmentId',
+            builder: (_, state) => MyVisitScreen(appointmentId: state.pathParameters['appointmentId']!),
+          ),
+        ],
+      ),
       StatefulShellBranch(routes: [GoRoute(path: RoutePaths.documents, builder: (_, _) => const DocumentsScreen())]),
     ],
   ),
@@ -70,6 +80,10 @@ List<RouteBase> appRoutes() => [
       GoRoute(path: RoutePaths.staffDesk, builder: (_, _) => const DeskScreen()),
       GoRoute(path: RoutePaths.staffShifts, builder: (_, _) => const ShiftsScreen()),
       GoRoute(path: RoutePaths.staffVisits, builder: (_, _) => const VisitsScreen()),
+      GoRoute(
+        path: '${RoutePaths.staffVisits}/:appointmentId',
+        builder: (_, state) => VisitScreen(appointmentId: state.pathParameters['appointmentId']!),
+      ),
       GoRoute(path: RoutePaths.staffRequests, builder: (_, _) => const MyRequestsScreen()),
       GoRoute(
         path: RoutePaths.staffLeave,

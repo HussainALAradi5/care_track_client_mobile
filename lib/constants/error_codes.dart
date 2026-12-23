@@ -6,5 +6,9 @@ class ErrorCodes {
   static const invitationNotFound = 'INVITATION_NOT_FOUND';
   static const residenceRequired = 'RESIDENCE_REQUIRED';
   static const mediaUnavailable = 'MEDIA_UNAVAILABLE';
+  static const idempotencyConflict = 'IDEMPOTENCY_CONFLICT';
+  static const sessionNotFound = 'SESSION_NOT_FOUND';
+  static const appointmentStateInvalid = 'APPOINTMENT_STATE_INVALID';
+  static const staffClockInRequired = 'STAFF_CLOCK_IN_REQUIRED';
   static const attendanceNotAssigned = 'ATTENDANCE_NOT_ASSIGNED';
 }

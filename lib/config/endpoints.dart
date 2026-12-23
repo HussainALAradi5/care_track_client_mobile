@@ -70,6 +70,29 @@ class Endpoints {
   static String clinicians(String hospitalId) => '/hospitals/$hospitalId/clinicians';
   static String clinicianAppointments(String hospitalId) => '/hospitals/$hospitalId/clinicians/me/appointments';
 
+  // The visit
+  static String appointment(String hospitalId, String appointmentId) =>
+      '/hospitals/$hospitalId/appointments/$appointmentId';
+  static String appointmentSession(String hospitalId, String appointmentId) =>
+      '${appointment(hospitalId, appointmentId)}/session';
+  static String _session(String hospitalId, String sessionId) => '/hospitals/$hospitalId/sessions/$sessionId';
+  static String completeSession(String hospitalId, String sessionId) => '${_session(hospitalId, sessionId)}/complete';
+  static String handoverSession(String hospitalId, String sessionId) => '${_session(hospitalId, sessionId)}/handover';
+  static String handoverCandidates(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/handover-candidates';
+  static String sessionTreatments(String hospitalId, String sessionId) =>
+      '${_session(hospitalId, sessionId)}/treatments';
+  static String treatmentTypes(String hospitalId) => '/hospitals/$hospitalId/treatment-types';
+  static String medicalHistory(String hospitalId, String patientId) =>
+      '/hospitals/$hospitalId/patients/$patientId/medical-history';
+  static String familyHistory(String hospitalId, String patientId) =>
+      '/hospitals/$hospitalId/patients/$patientId/family-history';
+  static String myRoomsToday(String hospitalId) => '/hospitals/$hospitalId/clinicians/me/room-coverages/today';
+  static String roomCheckIn(String hospitalId, String coverageId) =>
+      '/hospitals/$hospitalId/room-coverages/$coverageId/check-in';
+  static String roomCheckOut(String hospitalId, String coverageId) =>
+      '/hospitals/$hospitalId/room-coverages/$coverageId/check-out';
+
   // Staff requests (one Organization's)
   static String staffRequests(String organizationId) => '/organizations/$organizationId/staff-requests';
   static String myStaffRequests(String organizationId) => '${staffRequests(organizationId)}/mine';

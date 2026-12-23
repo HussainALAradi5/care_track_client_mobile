@@ -21,6 +21,7 @@ class PagedList<T> extends StatelessWidget {
     required this.onRetry,
     required this.onLoadMore,
     this.emptyHint,
+    this.insideCard = false,
   });
 
   final AsyncValue<PagedItems<T>> value;
@@ -31,6 +32,9 @@ class PagedList<T> extends StatelessWidget {
   final String? emptyHint;
   final VoidCallback onRetry;
   final Future<void> Function() onLoadMore;
+
+  /// Inside a card the list ends at its last row; on a page of its own it leaves room under it.
+  final bool insideCard;
 
   @override
   Widget build(BuildContext context) => AsyncBody(
@@ -43,10 +47,12 @@ class PagedList<T> extends StatelessWidget {
             children: [
               for (var i = 0; i < paged.items.length; i++)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: EdgeInsets.only(
+                    bottom: insideCard && !paged.hasNext && i == paged.items.length - 1 ? 0 : 12,
+                  ),
                   child: FadeSlideIn(key: ValueKey(idOf(paged.items[i])), index: i, child: itemBuilder(paged.items[i])),
                 ),
-              LoadMoreFooter(hasNext: paged.hasNext, onLoadMore: onLoadMore),
+              if (!insideCard || paged.hasNext) LoadMoreFooter(hasNext: paged.hasNext, onLoadMore: onLoadMore),
             ],
           ),
   );

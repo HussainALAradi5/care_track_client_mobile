@@ -8,6 +8,7 @@ class RoutePaths {
   static const book = '/book';
   static const requests = '/requests';
   static const visits = '/visits';
+  static String visit(String appointmentId) => '/visits/$appointmentId';
   static const documents = '/documents';
   static const find = '/find';
   static const hospitals = '/hospitals';
@@ -22,6 +23,7 @@ class RoutePaths {
   static const staffDesk = '/staff/desk';
   static const staffShifts = '/staff/shifts';
   static const staffVisits = '/staff/visits';
+  static String staffVisit(String appointmentId) => '/staff/visits/$appointmentId';
   static const staffRequests = '/staff/requests';
   static const staffHrRequests = '/staff/hr-requests';
   static const staffAttendance = '/staff/attendance';

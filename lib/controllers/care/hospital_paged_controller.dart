@@ -33,12 +33,15 @@ abstract class HospitalPagedController<T> extends AsyncNotifier<PagedItems<T>> {
     final current = state.value;
     final hospitalId = readHospitalId();
     if (current == null || hospitalId == null || !current.hasNext || current.loadingMore) return;
-    state = AsyncData(current.copyWith(loadingMore: true));
+    final waiting = current.copyWith(loadingMore: true);
+    state = AsyncData(waiting);
+    // The list may be reloaded, or emptied by signing out, while the page is on its way.
+    bool moved() => !ref.mounted || !identical(state.value, waiting);
     try {
       final next = await fetch(hospitalId, PageRequest(page: current.nextPage, pageSize: AppConstants.pageSize));
-      state = AsyncData(_toItems(next, current.items));
+      if (!moved()) state = AsyncData(_toItems(next, current.items));
     } catch (_) {
-      state = AsyncData(current.copyWith(loadingMore: false));
+      if (!moved()) state = AsyncData(current.copyWith(loadingMore: false));
       rethrow;
     }
   }

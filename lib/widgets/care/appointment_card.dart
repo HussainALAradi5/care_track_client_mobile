@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../constants/status_styles.dart';
 import '../../constants/texts/appointment_texts.dart';
+import '../../constants/texts/my_visit_texts.dart';
 import '../../enums/ui/button_variant.dart';
 import '../../models/care/appointment.dart';
 import '../../utilities/time/dates.dart';
@@ -24,6 +25,7 @@ class AppointmentCard extends StatelessWidget {
     required this.now,
     this.highlight = false,
     this.onCancel,
+    this.onOpen,
   });
 
   final Appointment appointment;
@@ -31,6 +33,9 @@ class AppointmentCard extends StatelessWidget {
   final DateTime now;
   final bool highlight;
   final Future<void> Function()? onCancel;
+
+  /// Opens what happened at the visit; null hides it.
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +89,15 @@ class AppointmentCard extends StatelessWidget {
               onColor: onCard,
             ),
           ],
+          if (onOpen != null)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: onOpen,
+                icon: const Icon(Icons.description_outlined),
+                label: const Text(MyVisitTexts.open),
+              ),
+            ),
           if (canCancel)
             Align(
               alignment: Alignment.centerRight,

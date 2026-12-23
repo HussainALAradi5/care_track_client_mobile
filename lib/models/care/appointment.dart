@@ -15,6 +15,7 @@ class Appointment {
     required this.createdAt,
     required this.status,
     required this.version,
+    this.patientId = '',
     this.patientName = '',
     this.clinicianName = '',
     this.hospitalName = '',
@@ -41,6 +42,7 @@ class Appointment {
   final DateTime createdAt;
   final AppointmentStatus status;
   final int version;
+  final String patientId;
   final String patientName;
   final String clinicianName;
   final String hospitalName;
@@ -73,6 +75,7 @@ class Appointment {
     createdAt: DateTime.parse(json['createdAt'] as String).toLocal(),
     status: AppointmentStatus.fromWire(json['status'] as String),
     version: (json['version'] as num).toInt(),
+    patientId: json['patientId'] as String? ?? '',
     patientName: json['patientName'] as String? ?? '',
     clinicianName: json['clinicianName'] as String? ?? '',
     hospitalName: json['hospitalName'] as String? ?? '',

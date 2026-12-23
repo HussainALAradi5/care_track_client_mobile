@@ -1,25 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../constants/permission_codes.dart';
+import '../../constants/route_paths.dart';
 import '../../constants/status_styles.dart';
 import '../../constants/texts/document_texts.dart';
 import '../../controllers/care/my_visits_controller.dart';
-import '../../controllers/documents/visit_documents_controller.dart';
-import '../../enums/care/appointment_status.dart';
 import '../../models/care/appointment.dart';
-import '../../widgets/common/feedback/async_body.dart';
 import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/common/status/status_chip.dart';
-import '../../widgets/documents/document_sheet.dart';
-import '../../widgets/documents/document_tile.dart';
 import '../../widgets/layout/staff_page.dart';
 import '../../widgets/care/visit_place.dart';
 
-const _arrived = {AppointmentStatus.checkedIn, AppointmentStatus.inProgress, AppointmentStatus.completed};
-
-/// The clinician's own visits; tap one to read the documents written for it (writing happens on the web).
+/// The clinician's own visits; tap one to open it: the visit, the patient's history and its documents.
 class VisitsScreen extends ConsumerWidget {
   const VisitsScreen({super.key});
 
@@ -44,7 +39,7 @@ class VisitsScreen extends ConsumerWidget {
           itemBuilder: (a) => Card.outlined(
             margin: EdgeInsets.zero,
             child: ListTile(
-              onTap: () => _openVisit(context, a),
+              onTap: () => context.push(RoutePaths.staffVisit(a.id)),
               title: Text(a.patientName, maxLines: 1, overflow: TextOverflow.ellipsis),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,48 +56,4 @@ class VisitsScreen extends ConsumerWidget {
       ],
     );
   }
-
-  void _openVisit(BuildContext context, Appointment visit) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => Consumer(
-      builder: (context, ref, _) {
-        final theme = Theme.of(context);
-        return ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-          children: [
-            Text(visit.patientName, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            Text(DocumentTexts.visitDocuments, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 12),
-            if (!_arrived.contains(visit.status))
-              Text(DocumentTexts.notArrived, style: theme.textTheme.bodyMedium)
-            else
-              AsyncBody(
-                value: ref.watch(visitDocumentsProvider(visit)),
-                onRetry: () => ref.invalidate(visitDocumentsProvider(visit)),
-                data: (documents) => documents.isEmpty
-                    ? Text(DocumentTexts.noDocuments, style: theme.textTheme.bodyMedium)
-                    : Column(
-                        children: [
-                          for (final d in documents)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: DocumentTile(
-                                document: d,
-                                onTap: () =>
-                                    showDocumentSheet(context, visitDocumentProvider((visit: visit, documentId: d.id))),
-                              ),
-                            ),
-                        ],
-                      ),
-              ),
-          ],
-        );
-      },
-    ),
-  );
 }
