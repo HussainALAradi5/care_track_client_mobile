@@ -5,6 +5,7 @@ import '../../constants/texts/test_texts.dart';
 import '../../enums/diagnostics/test_order_status.dart';
 import '../../enums/diagnostics/test_result_state.dart';
 import '../../models/diagnostics/test_order.dart';
+import '../../utilities/files/files_of.dart';
 import '../../utilities/time/dates.dart';
 import '../care/visit/detail_line.dart';
 import '../common/display/section_card.dart';
@@ -31,7 +32,7 @@ class MyTestDetails extends StatelessWidget {
           SectionCard(
             title: TestTexts.result,
             icon: Icons.science_rounded,
-            children: [TestResultView(result: result)],
+            children: [TestResultView(result: result, pathOf: patientFilePath(order))],
           ),
         Card(
           child: Padding(

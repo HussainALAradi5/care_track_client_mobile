@@ -74,9 +74,15 @@ class ApiClient {
   Future<void> delete(String path) => _dio.delete<void>(path);
 
   /// A file as raw bytes.
-  Future<Uint8List> getBytes(String path) async {
-    final response = await _dio.get<List<int>>(path, options: Options(responseType: ResponseType.bytes));
-    return Uint8List.fromList(response.data!);
+  Future<Uint8List> getBytes(String path, {CancelToken? stop}) async {
+    final response = await _dio.get<List<int>>(
+      path,
+      options: Options(responseType: ResponseType.bytes),
+      cancelToken: stop,
+    );
+    final data = response.data!;
+    // A large file is copied only when it has to be.
+    return data is Uint8List ? data : Uint8List.fromList(data);
   }
 
   /// A multipart upload; [onProgress] gets bytes sent and total, as they go.

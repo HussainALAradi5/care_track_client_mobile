@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 
 import 'allergy_json.dart';
 import 'api_harness.dart';
+import 'pictures.dart';
 import 'prescription_json.dart';
 import 'test_order_json.dart';
 
@@ -207,6 +208,7 @@ class VisitServer {
     final refused = refuse['${r.method} ${r.path}'];
     if (refused != null) return refused;
     final posting = r.method == 'POST';
+    if (r.path.startsWith('$testPath/files/')) return onePixel;
     return switch (r.path) {
       visitPath => appointment ?? appointmentJson(),
       sessionPath when posting => session = sessionJson(),

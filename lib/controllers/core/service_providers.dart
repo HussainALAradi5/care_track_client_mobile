@@ -33,6 +33,7 @@ import '../../services/pharmacy/prescription_service.dart';
 import '../../services/notifications/notification_service.dart';
 import '../../services/chat/chat_service.dart';
 import '../../services/files/device_file_access.dart';
+import '../../services/files/stored_file_service.dart';
 import '../../interfaces/files/file_access.dart';
 import '../../services/realtime/stomp_realtime_channel.dart';
 import '../../config/app_config.dart';
@@ -70,6 +71,7 @@ final shiftServiceProvider = Provider((ref) => ShiftService(ref.watch(apiClientP
 final staffRequestServiceProvider = Provider((ref) => StaffRequestService(ref.watch(apiClientProvider)));
 final notificationServiceProvider = Provider((ref) => NotificationService(ref.watch(apiClientProvider)));
 final chatServiceProvider = Provider((ref) => ChatService(ref.watch(apiClientProvider)));
+final storedFileServiceProvider = Provider((ref) => StoredFileService(ref.watch(apiClientProvider)));
 final fileAccessProvider = Provider<FileAccess>((ref) => const DeviceFileAccess());
 
 final realtimeChannelProvider = Provider<RealtimeChannel>(

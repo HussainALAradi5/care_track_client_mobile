@@ -4,12 +4,14 @@ import 'package:care_track_client_mobile/models/identity/session_user.dart';
 import 'package:care_track_client_mobile/widgets/common/status/status_chip.dart';
 import 'package:care_track_client_mobile/widgets/diagnostics/review_result_sheet.dart';
 import 'package:care_track_client_mobile/widgets/diagnostics/tests_section.dart';
+import 'package:care_track_client_mobile/widgets/files/picture_thumbnail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../support/api_harness.dart';
+import '../support/pictures.dart';
 import '../support/test_order_json.dart';
 import '../support/visit_screens.dart';
 import '../support/visit_server.dart';
@@ -33,6 +35,7 @@ Future<void> openReview(WidgetTester tester) async {
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUpAll(setUpPictures);
 
   testWidgets('before the visit starts it says when tests can be ordered', (tester) async {
     await pumpTests(tester, VisitServer());
@@ -114,6 +117,38 @@ void main() {
     await tester.tap(find.text('Hide earlier versions'));
     await tester.pumpAndSettle();
     expect(find.text('99 mmol/L'), findsNothing);
+  });
+
+  testWidgets('the pictures show under the report, in earlier versions too, and in the review', (tester) async {
+    Map<String, dynamic> scan(int version, List<Map<String, dynamic>> files) =>
+        testResultJson(version: version, values: const [], findings: 'Clear', conclusion: 'No change', files: files);
+    final server = await pumpTests(
+      tester,
+      visitWith([
+        testOrderJson(
+          status: 'RESULTED',
+          resultState: 'CORRECTING',
+          results: [
+            scan(2, [testFileJson('new'), testFileJson('doc', contentType: 'application/pdf')]),
+            scan(1, [testFileJson('old')]),
+          ],
+        ),
+      ]),
+    );
+    await drawPictures(tester);
+    List<String> opened() => [
+      for (final r in server.requests)
+        if (r.path.contains('/files/')) r.path,
+    ];
+    expect(opened(), ['$testPath/files/new']);
+    expect(find.text('Save PDF'), findsOneWidget);
+    await tester.tap(find.text('Show earlier versions'));
+    await tester.pumpAndSettle();
+    await drawPictures(tester);
+    expect(opened(), ['$testPath/files/new', '$testPath/files/old']);
+    await openReview(tester);
+    await drawPictures(tester);
+    expect(inSheet(find.byType(PictureThumbnail)), findsOneWidget);
   });
 
   testWidgets('a list that failed to load says so and never looks empty', (tester) async {

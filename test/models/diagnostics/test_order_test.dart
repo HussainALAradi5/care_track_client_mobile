@@ -1,7 +1,10 @@
 import 'package:care_track_client_mobile/enums/diagnostics/test_result_state.dart';
 import 'package:care_track_client_mobile/models/diagnostics/test_order.dart';
+import 'package:care_track_client_mobile/enums/files/media_status.dart';
+import 'package:care_track_client_mobile/models/diagnostics/test_result.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/pictures.dart';
 import '../../support/test_order_json.dart';
 
 void main() {
@@ -17,6 +20,18 @@ void main() {
     expect(order.latest?.isUrgent, isTrue);
     expect([for (final r in order.earlier) r.version], [1]);
     expect(order.needsReview, isTrue);
+  });
+
+  test('files keep their order, and an answer without them has none', () {
+    final result = testResultJson(
+      files: [
+        testFileJson('f2'),
+        testFileJson('f1', contentType: 'application/pdf'),
+      ],
+    );
+    expect([for (final f in TestResult.fromJson(result).files) f.id], ['f2', 'f1']);
+    expect(TestResult.fromJson(result).files.first.status, MediaStatus.available);
+    expect(TestResult.fromJson(result..remove('files')).files, isEmpty);
   });
 
   test("the patient's copy, with everything for staff empty, reads well", () {

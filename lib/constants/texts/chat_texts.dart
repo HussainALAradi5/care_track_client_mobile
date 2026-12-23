@@ -12,6 +12,7 @@ class ChatTexts {
   static const noContacts = 'Nobody you can reach yet';
   static const typing = 'is typing';
   static const attach = 'Attach a file';
+  static const checkingFile = 'Checking the file';
   static const uploadFailed = 'Could not upload this file';
   static const removeUpload = 'Remove';
   static const edit = 'Edit';
@@ -20,7 +21,6 @@ class ChatTexts {
   static const mute = 'Mute';
   static const unmute = 'Unmute';
   static const hide = 'Hide conversation';
-  static const downloaded = 'File saved.';
   static const badgeFontSize = 11.0;
   static const noRecipients = 'Nobody in this conversation can receive messages now.';
   static const duplicateKey = 'This message could not be sent. Please write it again.';

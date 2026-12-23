@@ -6,6 +6,7 @@ import '../../constants/texts/test_texts.dart';
 import '../../controllers/diagnostics/test_order_controller.dart';
 import '../../controllers/diagnostics/test_review_note_controller.dart';
 import '../../models/diagnostics/test_order.dart';
+import '../../utilities/files/files_of.dart';
 import '../common/feedback/app_snack.dart';
 import '../common/feedback/async_body.dart';
 import '../common/feedback/form_sheet.dart';
@@ -46,7 +47,7 @@ class _ReviewResultSheetState extends ConsumerState<ReviewResultSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(order.testName, style: Theme.of(context).textTheme.titleMedium),
-        if (latest != null) TestResultView(result: latest),
+        if (latest != null) TestResultView(result: latest, pathOf: staffFilePath(order)),
         if (!order.needsReview) const Text(TestTexts.nothingToReviewHere),
       ],
     );

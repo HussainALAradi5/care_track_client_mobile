@@ -172,8 +172,8 @@ void main() {
     expect(find.text('2'), findsOneWidget);
   });
 
-  testWidgets('builds only the messages on screen in a long thread', (tester) async {
-    await pump(
+  testWidgets('a long thread builds only what is on screen, and starts and stays at the newest', (tester) async {
+    final (_, channel) = await pump(
       tester,
       const ChatThreadScreen(conversationId: 'c1'),
       respond: (r) => r.path.endsWith('/messages')
@@ -187,6 +187,19 @@ void main() {
           : chatResponses(r),
     );
     expect(tester.widgetList(find.byType(MessageBubble)).length, lessThan(100));
+    final page = tester.getRect(find.byType(ListView));
+    double bottomOf(String id) =>
+        tester.getBottomLeft(find.byWidgetPredicate((w) => w is MessageBubble && w.message.id == id)).dy;
+    expect(bottomOf('m100'), lessThanOrEqualTo(page.bottom));
+    expect(bottomOf('m99'), lessThan(bottomOf('m100')));
+
+    channel.push({
+      'type': 'MESSAGE_NEW',
+      'conversationId': 'c1',
+      'data': {...message(101, text: 'just now'), 'createdAt': '2026-11-09T09:01:00Z'},
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('just now').hitTestable(), findsOneWidget);
   });
 
   testWidgets('shows messages, sends optimistically and confirms with the idempotency key', (tester) async {

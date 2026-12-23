@@ -19,6 +19,7 @@ Map<String, dynamic> testResultJson({
   List<Map<String, dynamic>>? values,
   String? findings,
   String? conclusion,
+  List<Map<String, dynamic>> files = const [],
 }) => {
   'version': version,
   'sentByName': 'Lina Lab',
@@ -31,6 +32,7 @@ Map<String, dynamic> testResultJson({
   'reviewedAt': reviewed ? '2026-11-05T12:00:00Z' : null,
   'reviewedByName': reviewed ? 'Dana Doctor' : null,
   'reviewNote': reviewNote,
+  'files': files,
 };
 
 /// TestOrderDto as the server sends it to the care team.

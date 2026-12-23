@@ -5,9 +5,15 @@ class ChatConstants {
   static const pageSize = 20;
   static const contactsPageSize = 50;
   static const maxAttachments = 5;
+  static const maxFileBytes = 10 * 1024 * 1024;
 
   /// File extensions the composer offers, with their content type; the server's media checks decide what is kept.
-  static const attachmentTypes = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'pdf': 'application/pdf'};
+  static const attachmentTypes = {
+    'png': 'image/png',
+    'jpg': 'image/jpeg',
+    'jpeg': 'image/jpeg',
+    'pdf': 'application/pdf',
+  };
   static const fallbackContentType = 'application/octet-stream';
 
   /// The offered reactions; the server accepts only these.

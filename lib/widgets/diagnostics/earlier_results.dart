@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/texts/test_texts.dart';
 import '../../models/diagnostics/test_result.dart';
+import '../../utilities/files/files_of.dart';
 import 'test_result_view.dart';
 
 /// The versions a correction replaced, closed until somebody asks for them.
 class EarlierResults extends StatefulWidget {
-  const EarlierResults({super.key, required this.results});
+  const EarlierResults({super.key, required this.results, required this.pathOf});
 
   /// Newest first.
   final List<TestResult> results;
+  final FilePath pathOf;
 
   @override
   State<EarlierResults> createState() => _EarlierResultsState();
@@ -35,7 +37,7 @@ class _EarlierResultsState extends State<EarlierResults> {
       if (_open)
         for (final result in widget.results) ...[
           Text(TestTexts.earlierNote, style: Theme.of(context).textTheme.titleSmall),
-          TestResultView(result: result),
+          TestResultView(result: result, pathOf: widget.pathOf),
         ],
     ],
   );

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Server ApiError body: a stable machine code plus a human message.
 class ApiError {
   const ApiError({required this.code, required this.message});
@@ -5,8 +7,18 @@ class ApiError {
   final String code;
   final String message;
 
-  static ApiError? tryParse(Object? body) {
+  /// [answer] is the parsed body, or its bytes when the request asked for a file.
+  static ApiError? tryParse(Object? answer) {
+    final body = answer is List<int> ? _parsed(answer) : answer;
     if (body is! Map<String, dynamic> || body['code'] is! String) return null;
     return ApiError(code: body['code'] as String, message: (body['message'] as String?) ?? '');
+  }
+
+  static Object? _parsed(List<int> bytes) {
+    try {
+      return jsonDecode(utf8.decode(bytes));
+    } on FormatException {
+      return null;
+    }
   }
 }

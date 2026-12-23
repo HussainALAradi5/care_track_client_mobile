@@ -18,6 +18,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../support/api_harness.dart';
+import '../support/pictures.dart';
 import '../support/test_order_json.dart';
 import '../support/visit_server.dart';
 import 'notification_parity_test.dart' show Channel;
@@ -37,6 +38,8 @@ class PatientServer {
   Object? answer(RequestOptions r) {
     if (offline) throw DioException(requestOptions: r, type: DioExceptionType.connectionError);
     if (r.path == '$_minePath/to1') return tests.isEmpty ? const Failure(404, 'TEST_ORDER_NOT_FOUND') : tests.first;
+    if (r.path == '$_minePath/to1/files/f1') return onePixel;
+    if (r.path.contains('/files/')) return const Failure(404, 'MEDIA_NOT_FOUND');
     return switch (r.path) {
       _minePath => pageOf(tests),
       '/patients/me/hospitals' => pageOf([_hospital]),
@@ -54,6 +57,7 @@ Map<String, dynamic> _reviewed() => myTestJson(
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUpAll(setUpPictures);
 
   Future<(FakeServer, GoRouter)> pumpAt(
     WidgetTester tester,
@@ -111,6 +115,38 @@ void main() {
       expect(find.text('Above the range'), findsNothing);
     });
   }
+
+  testWidgets('the pictures of a reviewed result come from the patient route; without one the report stays', (
+    tester,
+  ) async {
+    final server = PatientServer([
+      myTestJson(
+        status: 'RESULTED',
+        resultState: 'REVIEWED',
+        results: [
+          testResultJson(
+            isUrgent: null,
+            reviewed: true,
+            values: const [],
+            findings: 'Clear',
+            conclusion: 'No change',
+            files: [testFileJson('f1'), testFileJson('lost')],
+          ),
+        ],
+      ),
+    ]);
+    final (fake, _) = await pumpAt(tester, server, RoutePaths.result('to1'));
+    await drawPictures(tester);
+    expect(
+      [
+        for (final r in fake.requests)
+          if (r.path.contains('/files/')) r.path,
+      ],
+      ['$_minePath/to1/files/f1', '$_minePath/to1/files/lost'],
+    );
+    expect(find.text('Clear'), findsOneWidget);
+    expect(find.text('This file is not available.'), findsOneWidget);
+  });
 
   testWidgets('stopped and cancelled tests say so', (tester) async {
     final server = PatientServer([myTestJson(status: 'STOPPED')]);
