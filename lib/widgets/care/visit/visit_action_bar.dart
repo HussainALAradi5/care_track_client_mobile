@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../constants/app_spacing.dart';
 import '../../../constants/error_codes.dart';
+import '../../../constants/texts/prescription_texts.dart';
 import '../../../constants/texts/visit_texts.dart';
 import '../../../controllers/auth/auth_controller.dart';
 import '../../../controllers/care/visit_controller.dart';
 import '../../../controllers/identity/staff_context_controller.dart';
+import '../../../controllers/pharmacy/visit_prescriptions_controller.dart';
 import '../../../controllers/ui/clock_controller.dart';
 import '../../../controllers/workforce/my_rooms_controller.dart';
 import '../../../enums/care/visit_step.dart';
@@ -19,6 +21,7 @@ import '../../../utilities/http/error_message.dart';
 import '../../common/buttons/app_button.dart';
 import '../../common/feedback/app_snack.dart';
 import '../../common/feedback/form_sheet.dart';
+import '../../pharmacy/prescribe/prescribe_form.dart';
 import 'finish_visit_sheet.dart';
 
 /// The one main action of the visit's current step, fixed under the page; nothing where the step has none.
@@ -60,6 +63,9 @@ class VisitActionBar extends ConsumerWidget {
       hospital: ref.watch(selectedStaffHospitalProvider),
       userId: ref.watch(signedInUserIdProvider),
     );
+    // The next step after finishing; once something is prescribed, the Prescriptions section is enough.
+    final nothingPrescribed =
+        actions.prescribe && (ref.watch(visitPrescriptionsProvider(visit.session!.id)).value?.items.isEmpty ?? false);
     final children = switch (step) {
       VisitStep.notArrived => const [Text(VisitTexts.patientNotArrived, textAlign: TextAlign.center)],
       VisitStep.enterRoom when actions.start && rooms != null => [
@@ -95,6 +101,13 @@ class VisitActionBar extends ConsumerWidget {
           onPressed: () => _finish(context),
           icon: const Icon(Icons.task_alt_rounded),
           label: const Text(VisitTexts.finish),
+        ),
+      ],
+      VisitStep.finished when nothingPrescribed => [
+        FilledButton.icon(
+          onPressed: () => openPrescribeForm(context, appointmentId: appointmentId, patientId: visit.patientId),
+          icon: const Icon(Icons.medication_rounded),
+          label: const Text(PrescriptionTexts.prescribe),
         ),
       ],
       _ => const <Widget>[],

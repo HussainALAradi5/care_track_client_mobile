@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/my_visit_texts.dart';
+import '../../constants/texts/prescription_texts.dart';
 import '../../controllers/care/my_visit_controller.dart';
 import '../../controllers/care/my_visit_treatments_controller.dart';
 import '../../widgets/care/visit/my_visit_details.dart';
@@ -46,6 +47,14 @@ class MyVisitScreen extends ConsumerWidget {
           else
             const EmptyState(icon: Icons.medical_services_rounded, title: MyVisitTexts.inProgress),
           const SizedBox(height: AppSpacing.medium),
+          if (session?.isFinished ?? false) ...[
+            OutlinedButton.icon(
+              onPressed: () => context.go(RoutePaths.prescriptions),
+              icon: const Icon(Icons.medication_outlined),
+              label: const Text(PrescriptionTexts.openMine),
+            ),
+            const SizedBox(height: AppSpacing.small),
+          ],
           OutlinedButton.icon(
             onPressed: () => context.go(RoutePaths.documents),
             icon: const Icon(Icons.folder_open_rounded),

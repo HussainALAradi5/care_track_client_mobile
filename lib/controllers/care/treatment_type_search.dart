@@ -9,9 +9,6 @@ import '../../models/ui/search_option.dart';
 import '../core/service_providers.dart';
 import 'visit_hospital_provider.dart';
 
-/// What the server calls a treatment that can be recorded now.
-const _active = 'ACTIVE';
-
 /// Searches the Hospital's active treatments for the treatment picker, which waits for a pause in typing.
 final treatmentTypeSearchProvider = Provider<SearchLoader>((ref) {
   final hospitalId = ref.watch(visitHospitalIdProvider);
@@ -20,7 +17,7 @@ final treatmentTypeSearchProvider = Provider<SearchLoader>((ref) {
     final request = PageRequest(
       page: page,
       pageSize: AppConstants.searchPageSize,
-      filters: {'q': term.isEmpty ? null : term, 'status': _active},
+      filters: {'q': term.isEmpty ? null : term, 'status': AppConstants.activeStatus},
     );
     final types = await ref.read(visitServiceProvider).treatmentTypes(hospitalId, request);
     return types.map(

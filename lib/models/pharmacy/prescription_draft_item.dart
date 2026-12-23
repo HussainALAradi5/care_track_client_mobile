@@ -1,0 +1,59 @@
+import '../../dtos/pharmacy/prescription_item_request.dart';
+import '../../validations/pharmacy/prescription_amounts.dart';
+import '../ui/search_option.dart';
+
+/// One medicine as it is being typed; [key] tells the cards apart before a medicine is chosen.
+class PrescriptionDraftItem {
+  const PrescriptionDraftItem({
+    required this.key,
+    this.medicine,
+    this.dose = '',
+    this.route = '',
+    this.frequency = '',
+    this.days = '',
+    this.amount = '',
+  });
+
+  final int key;
+  final SearchOption? medicine;
+  final String dose;
+  final String route;
+  final String frequency;
+  final String days;
+  final String amount;
+
+  bool get isComplete =>
+      medicine != null &&
+      dose.trim().isNotEmpty &&
+      route.trim().isNotEmpty &&
+      frequency.trim().isNotEmpty &&
+      parseDays(days) != null &&
+      parseAmount(amount) != null;
+
+  /// Only for a complete item.
+  PrescriptionItemRequest toRequest() => PrescriptionItemRequest(
+    medicineId: medicine!.id,
+    dose: dose,
+    route: route,
+    frequency: frequency,
+    durationDays: parseDays(days)!,
+    quantity: parseAmount(amount)!,
+  );
+
+  PrescriptionDraftItem copyWith({
+    SearchOption? medicine,
+    String? dose,
+    String? route,
+    String? frequency,
+    String? days,
+    String? amount,
+  }) => PrescriptionDraftItem(
+    key: key,
+    medicine: medicine ?? this.medicine,
+    dose: dose ?? this.dose,
+    route: route ?? this.route,
+    frequency: frequency ?? this.frequency,
+    days: days ?? this.days,
+    amount: amount ?? this.amount,
+  );
+}

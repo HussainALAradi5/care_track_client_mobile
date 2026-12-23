@@ -27,6 +27,7 @@ import '../../services/workforce/team_service.dart';
 import '../../services/workforce/room_coverage_service.dart';
 import '../../services/workforce/shift_service.dart';
 import '../../services/workforce/staff_request_service.dart';
+import '../../services/pharmacy/prescription_service.dart';
 import '../../services/notifications/notification_service.dart';
 import '../../services/chat/chat_service.dart';
 import '../../services/files/device_file_access.dart';
@@ -73,4 +74,5 @@ final realtimeChannelProvider = Provider<RealtimeChannel>(
 );
 final staffOrganizationServiceProvider = Provider((ref) => StaffOrganizationService(ref.watch(apiClientProvider)));
 final accountingServiceProvider = Provider((ref) => AccountingService(ref.watch(apiClientProvider)));
+final prescriptionServiceProvider = Provider((ref) => PrescriptionService(ref.watch(apiClientProvider)));
 final writtenDocumentServiceProvider = Provider((ref) => WrittenDocumentService(ref.watch(apiClientProvider)));

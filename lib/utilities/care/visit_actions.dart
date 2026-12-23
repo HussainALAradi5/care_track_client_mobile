@@ -12,5 +12,6 @@ VisitActions visitActionsOf(Visit visit, {required StaffHospital? hospital, requ
     recordTreatment: open && hospital.can(PermissionCodes.sessionTreatmentRecord),
     handOver: open && hospital.can(PermissionCodes.sessionHandover),
     finish: open && hospital.can(PermissionCodes.sessionComplete),
+    prescribe: mine && (visit.session?.isFinished ?? false) && hospital.can(PermissionCodes.prescriptionIssue),
   );
 }
