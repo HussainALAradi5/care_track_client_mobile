@@ -25,7 +25,10 @@ void main() {
   });
 
   test('connection failures read as offline, user-facing errors pass through, others are generic', () {
-    final offline = DioException(requestOptions: RequestOptions(path: '/x'), type: DioExceptionType.connectionError);
+    final offline = DioException(
+      requestOptions: RequestOptions(path: '/x'),
+      type: DioExceptionType.connectionError,
+    );
     expect(errorMessageOf(offline), CommonTexts.offline);
     expect(errorMessageOf(const UserFacingError('Pick another time')), 'Pick another time');
     expect(errorMessageOf(StateError('boom')), CommonTexts.genericError);

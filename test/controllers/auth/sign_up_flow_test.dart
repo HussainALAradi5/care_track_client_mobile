@@ -57,10 +57,7 @@ class Accountless implements SessionService {
   final session = Accountless(linkFailure);
   final container = ProviderContainer(
     retry: (_, _) => null,
-    overrides: [
-      authServiceProvider.overrideWithValue(auth),
-      sessionServiceProvider.overrideWithValue(session),
-    ],
+    overrides: [authServiceProvider.overrideWithValue(auth), sessionServiceProvider.overrideWithValue(session)],
   );
   addTearDown(container.dispose);
   return (container: container, auth: auth, session: session);

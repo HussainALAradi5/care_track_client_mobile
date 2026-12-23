@@ -15,7 +15,9 @@ Widget _host(Widget child, {DateTime? now}) => ProviderScope(
   overrides: [if (now != null) nowProvider.overrideWithValue(now)],
   child: MaterialApp(
     theme: AppTheme.light(),
-    home: Scaffold(body: Padding(padding: const EdgeInsets.all(16), child: child)),
+    home: Scaffold(
+      body: Padding(padding: const EdgeInsets.all(16), child: child),
+    ),
   ),
 );
 
@@ -31,8 +33,10 @@ void main() {
     final opens = DateTime(2026, 11, 3, 8);
     final closes = DateTime(2026, 11, 3, 12);
     await tester.pumpWidget(
-      _host(CountdownMeter(opensAt: opens, closesAt: closes, label: 'Free cancellation', closedLabel: 'Closed'),
-          now: DateTime(2026, 11, 3, 11)),
+      _host(
+        CountdownMeter(opensAt: opens, closesAt: closes, label: 'Free cancellation', closedLabel: 'Closed'),
+        now: DateTime(2026, 11, 3, 11),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Free cancellation'), findsOneWidget);
@@ -40,8 +44,10 @@ void main() {
     expect(find.text('1 h 0 min'), findsOneWidget);
 
     await tester.pumpWidget(
-      _host(CountdownMeter(opensAt: opens, closesAt: closes, label: 'Free cancellation', closedLabel: 'Closed'),
-          now: DateTime(2026, 11, 3, 13)),
+      _host(
+        CountdownMeter(opensAt: opens, closesAt: closes, label: 'Free cancellation', closedLabel: 'Closed'),
+        now: DateTime(2026, 11, 3, 13),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Closed'), findsOneWidget);
@@ -56,9 +62,7 @@ void main() {
 
   testWidgets('app button runs once, shows a tick, and ignores a second tap', (tester) async {
     var calls = 0;
-    await tester.pumpWidget(
-      _host(AppButton(label: 'Send', onPressed: () async => calls++)),
-    );
+    await tester.pumpWidget(_host(AppButton(label: 'Send', onPressed: () async => calls++)));
     await tester.tap(find.text('Send'));
     await tester.tap(find.text('Send'));
     await tester.pump();

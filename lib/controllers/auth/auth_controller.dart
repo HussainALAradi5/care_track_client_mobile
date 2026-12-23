@@ -84,7 +84,6 @@ class AuthController extends AsyncNotifier<SessionUser?> {
     }
   }
 
-
   bool _isUnanswered(Object error) => error is DioException && error.response == null;
 }
 

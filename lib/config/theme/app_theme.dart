@@ -13,15 +13,16 @@ class AppTheme {
 
   static ThemeData _build(Brightness brightness) {
     final dark = brightness == Brightness.dark;
-    final scheme = ColorScheme.fromSeed(
-      seedColor: BrandColors.primary,
-      brightness: brightness,
-      tertiary: BrandColors.accent,
-    ).copyWith(
-      primary: dark ? BrandColors.primaryDark : BrandColors.primary,
-      surface: dark ? BrandColors.canvasDark : BrandColors.canvasLight,
-      surfaceContainerLowest: dark ? BrandColors.cardDark : Colors.white,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: BrandColors.primary,
+          brightness: brightness,
+          tertiary: BrandColors.accent,
+        ).copyWith(
+          primary: dark ? BrandColors.primaryDark : BrandColors.primary,
+          surface: dark ? BrandColors.canvasDark : BrandColors.canvasLight,
+          surfaceContainerLowest: dark ? BrandColors.cardDark : Colors.white,
+        );
     final rounded = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
     final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: brightness);
     return base.copyWith(
@@ -49,9 +50,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48), shape: rounded),
       ),
       textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(shape: rounded)),
-      inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+      inputDecorationTheme: InputDecorationTheme(border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
       bottomSheetTheme: const BottomSheetThemeData(showDragHandle: true),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

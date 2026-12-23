@@ -7,7 +7,11 @@ abstract final class VisitPlaceTexts {
   static const roomToBeSet = 'Room to be set';
 
   /// Visits still to happen or under way: only these say "Room to be set" when no room is known.
-  static const openVisitStatuses = {AppointmentStatus.scheduled, AppointmentStatus.checkedIn, AppointmentStatus.inProgress};
+  static const openVisitStatuses = {
+    AppointmentStatus.scheduled,
+    AppointmentStatus.checkedIn,
+    AppointmentStatus.inProgress,
+  };
 
   /// Title before a clinician's name; other account types show the name alone.
   static const clinicianTitles = {UserType.doctor: 'Dr.', UserType.nurse: 'Nurse'};

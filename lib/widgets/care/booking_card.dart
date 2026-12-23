@@ -52,7 +52,10 @@ class BookingCard extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(text: '${BookingTexts.rejectedBecause}: ', style: TextStyle(fontWeight: FontWeight.w600)),
+                    const TextSpan(
+                      text: '${BookingTexts.rejectedBecause}: ',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
                     TextSpan(text: booking.rejectionReason),
                   ],
                 ),

@@ -78,11 +78,7 @@ class _ComposerState extends State<Composer> {
                 onChanged: (_) => widget.onChanged?.call(),
               ),
             ),
-            IconButton(
-              tooltip: ChatTexts.send,
-              onPressed: _send,
-              icon: const Icon(Icons.send_rounded),
-            ),
+            IconButton(tooltip: ChatTexts.send, onPressed: _send, icon: const Icon(Icons.send_rounded)),
           ],
         ),
       ),

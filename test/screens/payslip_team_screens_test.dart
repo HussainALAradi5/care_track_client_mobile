@@ -50,29 +50,59 @@ void main() {
   });
 
   testWidgets('a refused payslip shows the error with a retry', (tester) async {
-    await pumpScreen(tester, const PayslipDetailScreen(payslipId: 'p1'), (_) => const Failure(403, 'FORBIDDEN'), overrides: me);
+    await pumpScreen(
+      tester,
+      const PayslipDetailScreen(payslipId: 'p1'),
+      (_) => const Failure(403, 'FORBIDDEN'),
+      overrides: me,
+    );
     expect(find.text('Try again'), findsOneWidget);
   });
 
   testWidgets('My team and My department only need a sign-in, and are read-only', (tester) async {
-    await pumpScreen(tester, const TeamScreen(), (_) => [
-      {'userId': 'u2', 'name': 'Junior Nurse', 'userType': null, 'positionName': 'Nurse', 'departmentName': null, 'hospitalName': null, 'reports': const []},
-    ], overrides: me);
+    await pumpScreen(
+      tester,
+      const TeamScreen(),
+      (_) => [
+        {
+          'userId': 'u2',
+          'name': 'Junior Nurse',
+          'userType': null,
+          'positionName': 'Nurse',
+          'departmentName': null,
+          'hospitalName': null,
+          'reports': const [],
+        },
+      ],
+      overrides: me,
+    );
     expect(find.text('Junior Nurse'), findsOneWidget);
     expect(find.byType(FilledButton), findsNothing);
 
-    await pumpScreen(tester, const DepartmentScreen(), (_) => [
-      {
-        'id': 'd1',
-        'code': 'ICU',
-        'name': 'ICU',
-        'hospitalName': 'Dev Hospital',
-        'members': [
-          {'userId': 'u1', 'name': 'Me Myself', 'userType': 'NURSE', 'positionName': 'Nurse', 'primary': true, 'me': true},
-        ],
-        'children': const [],
-      },
-    ], overrides: me);
+    await pumpScreen(
+      tester,
+      const DepartmentScreen(),
+      (_) => [
+        {
+          'id': 'd1',
+          'code': 'ICU',
+          'name': 'ICU',
+          'hospitalName': 'Dev Hospital',
+          'members': [
+            {
+              'userId': 'u1',
+              'name': 'Me Myself',
+              'userType': 'NURSE',
+              'positionName': 'Nurse',
+              'primary': true,
+              'me': true,
+            },
+          ],
+          'children': const [],
+        },
+      ],
+      overrides: me,
+    );
     expect(find.text('Me Myself'), findsOneWidget);
     expect(find.text('You · Main'), findsOneWidget);
   });

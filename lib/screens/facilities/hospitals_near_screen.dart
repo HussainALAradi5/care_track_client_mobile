@@ -32,10 +32,7 @@ class HospitalsNearScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text(HospitalTexts.nearTitle),
         actions: [
-          TextButton(
-            onPressed: () => context.push(RoutePaths.find),
-            child: const Text(CareModeTexts.findHospitals),
-          ),
+          TextButton(onPressed: () => context.push(RoutePaths.find), child: const Text(CareModeTexts.findHospitals)),
         ],
       ),
       body: ListView(
@@ -65,7 +62,10 @@ class HospitalsNearScreen extends ConsumerWidget {
               emptyHint: HospitalTexts.emptyHint,
               onRetry: controller.refresh,
               onLoadMore: controller.loadMore,
-              itemBuilder: (h) => HospitalCard(hospital: h, action: RegisterHere(hospital: h)),
+              itemBuilder: (h) => HospitalCard(
+                hospital: h,
+                action: RegisterHere(hospital: h),
+              ),
             ),
         ],
       ),

@@ -31,9 +31,10 @@ Object? publicServer(RequestOptions r) => switch (r.path) {
     {'id': 'ct1', 'name': 'Manama', 'localCode': 'MAN'},
   ]),
   '/public/hospitals' => pageOf([hospital()]),
-  '/patients/me/hospitals' => r.method == 'POST'
-      ? {'id': 'h1', 'code': 'H1', 'name': 'Salmaniya', 'city': 'Manama', 'timeZone': 'Asia/Bahrain'}
-      : pageOf(const []),
+  '/patients/me/hospitals' =>
+    r.method == 'POST'
+        ? {'id': 'h1', 'code': 'H1', 'name': 'Salmaniya', 'city': 'Manama', 'timeZone': 'Asia/Bahrain'}
+        : pageOf(const []),
   _ => null,
 };
 
@@ -131,8 +132,14 @@ void main() {
 
   test('says when the opening state changes', () {
     final now = DateTime(2026, 11, 9, 9);
-    expect(nextChangeLabel(OpeningStatus(state: OpeningState.openNow, nextChangeAt: DateTime(2026, 11, 9, 16)), now), 'Closes at 16:00');
-    expect(nextChangeLabel(OpeningStatus(state: OpeningState.closedNow, nextChangeAt: DateTime(2026, 11, 9, 18)), now), 'Opens today 18:00');
+    expect(
+      nextChangeLabel(OpeningStatus(state: OpeningState.openNow, nextChangeAt: DateTime(2026, 11, 9, 16)), now),
+      'Closes at 16:00',
+    );
+    expect(
+      nextChangeLabel(OpeningStatus(state: OpeningState.closedNow, nextChangeAt: DateTime(2026, 11, 9, 18)), now),
+      'Opens today 18:00',
+    );
     expect(nextChangeLabel(const OpeningStatus(state: OpeningState.open24Hours), now), isNull);
   });
 }

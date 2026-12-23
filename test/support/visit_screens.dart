@@ -19,10 +19,7 @@ Future<FakeServer> pumpVisit(
   const VisitScreen(appointmentId: 'a1'),
   visit.answer,
   permissions: permissions,
-  overrides: [
-    authControllerProvider.overrideWith(() => FixedAuth(user)),
-    nowProvider.overrideWithValue(visitNow),
-  ],
+  overrides: [authControllerProvider.overrideWith(() => FixedAuth(user)), nowProvider.overrideWithValue(visitNow)],
 );
 
 Finder filled(String label) => find.widgetWithText(FilledButton, label);

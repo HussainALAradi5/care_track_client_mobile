@@ -23,7 +23,9 @@ class AppSnack {
             children: [
               Icon(icon, color: BrandColors.onSolid),
               const SizedBox(width: 12),
-              Expanded(child: Text(message, style: const TextStyle(color: BrandColors.onSolid))),
+              Expanded(
+                child: Text(message, style: const TextStyle(color: BrandColors.onSolid)),
+              ),
             ],
           ),
         ),

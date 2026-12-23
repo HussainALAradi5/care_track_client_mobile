@@ -46,8 +46,14 @@ class SignInScreen extends ConsumerWidget {
                         children: [
                           const BrandMark(),
                           const SizedBox(height: 16),
-                          Text(AppConstants.appName, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-                          Text(AppConstants.tagline, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                          Text(
+                            AppConstants.appName,
+                            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                          ),
+                          Text(
+                            AppConstants.tagline,
+                            style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
                           const SizedBox(height: 20),
                           const Text(CommonTexts.signInIntro, textAlign: TextAlign.center),
                           const SizedBox(height: 24),

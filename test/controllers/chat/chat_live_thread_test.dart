@@ -40,7 +40,8 @@ void main() {
 
   test('a reconnect reads the open thread again without clearing it', () async {
     var messages = [messageJson(1)];
-    Object? respond(RequestOptions r) => r.path.endsWith('/messages') ? messagesJson(messages) : pageJson([conversationJson('c1')]);
+    Object? respond(RequestOptions r) =>
+        r.path.endsWith('/messages') ? messagesJson(messages) : pageJson([conversationJson('c1')]);
     final h = await chatHarness(respond);
     addTearDown(h.container.dispose);
     final c = h.container;

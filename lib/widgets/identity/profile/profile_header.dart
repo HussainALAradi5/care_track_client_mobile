@@ -39,10 +39,7 @@ class ProfileHeader extends ConsumerWidget {
               Text('${ProfileTexts.accountType}: ${IdentityStyles.userTypeLabels[user.userType]}'),
             if (user.username != null) Text('${ProfileTexts.username}: ${user.username}'),
             if (email != null) Text('${ProfileTexts.email}: $email'),
-            if (user.userType.isStaff) ...[
-              const SizedBox(height: AppSpacing.medium),
-              const CareModeSwitch(),
-            ],
+            if (user.userType.isStaff) ...[const SizedBox(height: AppSpacing.medium), const CareModeSwitch()],
           ],
         ),
       ),

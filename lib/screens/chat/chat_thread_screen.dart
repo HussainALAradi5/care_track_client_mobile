@@ -74,7 +74,9 @@ class ChatThreadScreen extends ConsumerWidget {
       ),
       body: Column(
         children: [
-          Expanded(child: ThreadMessages(thread: thread, conversation: conversation, controller: controller)),
+          Expanded(
+            child: ThreadMessages(thread: thread, conversation: conversation, controller: controller),
+          ),
           if (typingNames.isNotEmpty) TypingIndicator(names: typingNames),
           if (thread.replyTo != null)
             ReplyBanner(quoted: thread.replyTo!.text ?? '', onCancel: () => controller.setReplyTo(null)),

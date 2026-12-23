@@ -68,9 +68,8 @@ class NotificationInboxController extends AsyncNotifier<PagedItems<AppNotificati
     ref.read(unreadCountProvider.notifier).setCount(await ref.read(notificationServiceProvider).markAllRead());
   }
 
-  Future<PageResult<AppNotification>> _fetch(int page) => ref
-      .read(notificationServiceProvider)
-      .list(PageRequest(page: page, pageSize: AppConstants.pageSize));
+  Future<PageResult<AppNotification>> _fetch(int page) =>
+      ref.read(notificationServiceProvider).list(PageRequest(page: page, pageSize: AppConstants.pageSize));
 
   PagedItems<AppNotification> _toItems(PageResult<AppNotification> page, List<AppNotification> before) =>
       PagedItems(items: [...before, ...page.items], nextPage: page.page + 1, hasNext: page.hasNext);

@@ -26,7 +26,10 @@ class RegisterHere extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hospitals = ref.watch(patientContextProvider).value?.hospitals ?? const [];
     if (hospitals.any((h) => h.id == hospital.id)) {
-      return const Align(alignment: Alignment.centerLeft, child: StatusChip(status: HospitalStyles.registered));
+      return const Align(
+        alignment: Alignment.centerLeft,
+        child: StatusChip(status: HospitalStyles.registered),
+      );
     }
     return AppButton(
       label: CareModeTexts.register,

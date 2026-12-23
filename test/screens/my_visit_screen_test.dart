@@ -28,25 +28,36 @@ void main() {
       ]),
       _ => visit.answer(r),
     },
-    overrides: [
-      authControllerProvider.overrideWith(() => FixedAuth(patient)),
-      nowProvider.overrideWithValue(visitNow),
-    ],
+    overrides: [authControllerProvider.overrideWith(() => FixedAuth(patient)), nowProvider.overrideWithValue(visitNow)],
   );
   const screen = MyVisitScreen(appointmentId: 'a1');
 
   testWidgets('a finished visit shows who, where, the summary and the treatments', (tester) async {
-    final visit = VisitServer(session: sessionJson(status: 'COMPLETED', summary: 'Rest for two days'))
-      ..treatments.add(treatmentJson());
+    final visit = VisitServer(
+      session: sessionJson(status: 'COMPLETED', summary: 'Rest for two days'),
+    )..treatments.add(treatmentJson());
     await pump(tester, visit, screen);
-    for (final text in ['Rest for two days', 'Dana Doctor', 'Dev Hospital', 'Room 1', 'Wound care', 'Cleaned the wound']) {
+    for (final text in [
+      'Rest for two days',
+      'Dana Doctor',
+      'Dev Hospital',
+      'Room 1',
+      'Wound care',
+      'Cleaned the wound',
+    ]) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
     expect(find.text('Open documents'), findsOneWidget);
   });
 
   testWidgets('a finished visit without treatments says so', (tester) async {
-    await pump(tester, VisitServer(session: sessionJson(status: 'COMPLETED', summary: 'Rest')), screen);
+    await pump(
+      tester,
+      VisitServer(
+        session: sessionJson(status: 'COMPLETED', summary: 'Rest'),
+      ),
+      screen,
+    );
     expect(find.text('No treatments were recorded'), findsOneWidget);
   });
 
@@ -61,7 +72,8 @@ void main() {
     expect(find.text('This visit has not started yet.'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
-    final visit = VisitServer(session: sessionJson())..refuse['GET $sessionPath'] = const Failure(500, 'INTERNAL_ERROR');
+    final visit = VisitServer(session: sessionJson())
+      ..refuse['GET $sessionPath'] = const Failure(500, 'INTERNAL_ERROR');
     await pump(tester, visit, screen);
     visit.refuse.clear();
     await tester.tap(find.text('Try again'));
@@ -72,7 +84,10 @@ void main() {
   testWidgets('Visits opens a completed card, not one that has not started', (tester) async {
     final router = GoRouter(
       routes: [
-        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: AppointmentsScreen())),
+        GoRoute(
+          path: '/',
+          builder: (_, _) => const Scaffold(body: AppointmentsScreen()),
+        ),
         GoRoute(path: '/visits/:id', builder: (_, state) => Text('opened ${state.pathParameters['id']}')),
       ],
     );

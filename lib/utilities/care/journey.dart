@@ -11,7 +11,12 @@ const _visited = {AppointmentStatus.checkedIn, AppointmentStatus.inProgress, App
 /// The steps of one visit, from request to completion, for the timeline widget.
 List<TimelineEntry> appointmentJourney(Appointment a) {
   final entries = [
-    const TimelineEntry(title: AppointmentTexts.stepRequested, icon: Icons.send_rounded, tone: StatusTone.info, done: true),
+    const TimelineEntry(
+      title: AppointmentTexts.stepRequested,
+      icon: Icons.send_rounded,
+      tone: StatusTone.info,
+      done: true,
+    ),
     TimelineEntry(
       title: AppointmentTexts.stepConfirmed,
       icon: Icons.event_available_rounded,
@@ -23,7 +28,12 @@ List<TimelineEntry> appointmentJourney(Appointment a) {
   if (a.status == AppointmentStatus.cancelled) {
     return [
       ...entries,
-      const TimelineEntry(title: AppointmentTexts.stepCancelled, icon: Icons.event_busy_rounded, tone: StatusTone.neutral, done: true),
+      const TimelineEntry(
+        title: AppointmentTexts.stepCancelled,
+        icon: Icons.event_busy_rounded,
+        tone: StatusTone.neutral,
+        done: true,
+      ),
     ];
   }
   if (a.status == AppointmentStatus.noShow) {

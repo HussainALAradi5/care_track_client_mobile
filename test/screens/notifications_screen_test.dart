@@ -86,8 +86,7 @@ class FakeChannel implements RealtimeChannel {
 
 class SignedIn extends AuthController {
   @override
-  Future<SessionUser?> build() async =>
-      const SessionUser(userId: 'u1', name: 'Sara Ali', userType: UserType.patient);
+  Future<SessionUser?> build() async => const SessionUser(userId: 'u1', name: 'Sara Ali', userType: UserType.patient);
 }
 
 Map<String, dynamic> row(String id, {bool read = false, String title = 'Your booking is confirmed'}) => {
@@ -140,8 +139,8 @@ Future<(FakeServer, FakeChannel)> pumpInbox(
             GoRoute(
               path: '/',
               builder: (_, _) => const Scaffold(
-          appBar: PreferredSize(preferredSize: Size.fromHeight(56), child: NotificationBell()),
-          body: NotificationsScreen(),
+                appBar: PreferredSize(preferredSize: Size.fromHeight(56), child: NotificationBell()),
+                body: NotificationsScreen(),
               ),
             ),
             GoRoute(path: RoutePaths.staffPayslips, builder: (_, _) => const Text('payslips')),
@@ -197,8 +196,9 @@ void main() {
     expect(find.text('2'), findsNothing);
   });
 
-  testWidgets('a live message appears once and raises the badge; a read change on another device lowers it',
-      (tester) async {
+  testWidgets('a live message appears once and raises the badge; a read change on another device lowers it', (
+    tester,
+  ) async {
     final (_, channel) = await pumpInbox(tester, items: [row('n1')], unread: 1);
 
     final message = {'notification': row('n2', title: 'Your refund was recorded'), 'quiet': false};

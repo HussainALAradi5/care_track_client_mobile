@@ -74,7 +74,14 @@ Future<Channel> pumpToasts(WidgetTester tester) async {
   final prefs = await SharedPreferences.getInstance();
   final channel = Channel();
   final fake = FakeServer(server);
-  final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('home')))]);
+  final router = GoRouter(
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => const Scaffold(body: Text('home')),
+      ),
+    ],
+  );
   addTearDown(router.dispose);
   await tester.pumpWidget(
     ProviderScope(
@@ -171,9 +178,7 @@ void main() {
     await pumpScreen(
       tester,
       const NotificationPreferencesSection(),
-      (r) => r.path == '/notifications/preferences'
-          ? preferencesJson(start: '22:00:00', end: '07:00:00')
-          : server(r),
+      (r) => r.path == '/notifications/preferences' ? preferencesJson(start: '22:00:00', end: '07:00:00') : server(r),
       overrides: [
         authControllerProvider.overrideWith(() => FixedAuth(doctor)),
         chosenPickerStyleProvider.overrideWithValue(PickerStyle.android),

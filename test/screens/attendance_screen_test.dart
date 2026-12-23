@@ -33,45 +33,56 @@ void main() {
   });
 
   testWidgets('a manager sees their people today', (tester) async {
-    await pumpScreen(tester, const AttendanceScreen(), (r) => server(r, day: {
-      'date': '2026-11-09',
-      'workingDay': true,
-      'schedule': null,
-      'counts': {'LATE': 1},
-      'rows': [
-        {
-          'userId': 'u9',
-          'userName': 'Mona Nurse',
-          'departmentName': null,
-          'positionName': null,
-          'status': 'LATE',
-          'source': 'DAILY',
-          'expectedAt': null,
-          'clockInAt': '2026-11-09T05:30:00Z',
-          'clockOutAt': null,
-          'minutesLate': 30,
-          'workedMinutes': null,
-          'leaveTypeName': null,
+    await pumpScreen(
+      tester,
+      const AttendanceScreen(),
+      (r) => server(
+        r,
+        day: {
+          'date': '2026-11-09',
+          'workingDay': true,
+          'schedule': null,
+          'counts': {'LATE': 1},
+          'rows': [
+            {
+              'userId': 'u9',
+              'userName': 'Mona Nurse',
+              'departmentName': null,
+              'positionName': null,
+              'status': 'LATE',
+              'source': 'DAILY',
+              'expectedAt': null,
+              'clockInAt': '2026-11-09T05:30:00Z',
+              'clockOutAt': null,
+              'minutesLate': 30,
+              'workedMinutes': null,
+              'leaveTypeName': null,
+            },
+          ],
         },
-      ],
-    }));
+      ),
+    );
     expect(find.text('My team today'), findsOneWidget);
     expect(find.text('Mona Nurse'), findsOneWidget);
     expect(find.text('Late'), findsOneWidget);
   });
 
   testWidgets('someone not working here is told so, without an error', (tester) async {
-    await pumpScreen(tester, const AttendanceScreen(), (r) => r.path.endsWith('/today')
-        ? const Failure(422, 'ATTENDANCE_NOT_ASSIGNED')
-        : server(r));
+    await pumpScreen(
+      tester,
+      const AttendanceScreen(),
+      (r) => r.path.endsWith('/today') ? const Failure(422, 'ATTENDANCE_NOT_ASSIGNED') : server(r),
+    );
     expect(find.text('You do not work at this hospital, so there is nothing to clock in to here.'), findsOneWidget);
     expect(find.text('Try again'), findsNothing);
   });
 
   testWidgets('a refused clock-in shows the reason', (tester) async {
-    await pumpScreen(tester, const AttendanceScreen(), (r) => r.path.endsWith('/clock-in')
-        ? const Failure(409, 'ATTENDANCE_ALREADY_IN')
-        : server(r));
+    await pumpScreen(
+      tester,
+      const AttendanceScreen(),
+      (r) => r.path.endsWith('/clock-in') ? const Failure(409, 'ATTENDANCE_ALREADY_IN') : server(r),
+    );
     await tester.tap(find.widgetWithText(FilledButton, 'Clock in'));
     await tester.pumpAndSettle();
     expect(find.text('You already clocked in today.'), findsOneWidget);

@@ -42,15 +42,30 @@ class DayStrip extends StatelessWidget {
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: active ? scheme.primary : scheme.outlineVariant),
                   boxShadow: active
-                      ? [BoxShadow(color: scheme.primary.withValues(alpha: 0.3), blurRadius: 12, offset: const Offset(0, 4))]
+                      ? [
+                          BoxShadow(
+                            color: scheme.primary.withValues(alpha: 0.3),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ]
                       : null,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(DateFormat.E().format(day).toUpperCase(), style: TextStyle(fontSize: 11, color: color.withValues(alpha: 0.8))),
-                    Text('${day.day}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
-                    Text(DateFormat.MMM().format(day), style: TextStyle(fontSize: 11, color: color.withValues(alpha: 0.8))),
+                    Text(
+                      DateFormat.E().format(day).toUpperCase(),
+                      style: TextStyle(fontSize: 11, color: color.withValues(alpha: 0.8)),
+                    ),
+                    Text(
+                      '${day.day}',
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color),
+                    ),
+                    Text(
+                      DateFormat.MMM().format(day),
+                      style: TextStyle(fontSize: 11, color: color.withValues(alpha: 0.8)),
+                    ),
                   ],
                 ),
               ),

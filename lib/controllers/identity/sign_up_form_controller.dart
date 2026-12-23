@@ -35,14 +35,12 @@ class SignUpFormController extends Notifier<SignUpDraft> {
     if (value != null && value.id != state.country?.id) state = state.withCountry(value);
   }
 
-  PageRequest _page(String term, int page) => PageRequest(
-    page: page,
-    pageSize: AppConstants.searchPageSize,
-    filters: {'q': term.isEmpty ? null : term},
-  );
+  PageRequest _page(String term, int page) =>
+      PageRequest(page: page, pageSize: AppConstants.searchPageSize, filters: {'q': term.isEmpty ? null : term});
 
-  SearchLoader get countryLoader => (term, page) async =>
-      (await ref.read(publicCatalogServiceProvider).allCountries(_page(term, page))).map(countryOption);
+  SearchLoader get countryLoader =>
+      (term, page) async =>
+          (await ref.read(publicCatalogServiceProvider).allCountries(_page(term, page))).map(countryOption);
 
   SearchLoader get cityLoader {
     final countryId = state.country?.id;
@@ -69,19 +67,21 @@ class SignUpFormController extends Notifier<SignUpDraft> {
     final draft = state;
     if (!draft.isComplete || !isValidOptionalPhone(draft.phone)) throw const UserFacingError(SignUpTexts.missing);
     final phone = draft.phone.trim();
-    return ref.read(signUpServiceProvider).signUp(
-      SignUpRequest(
-        gender: draft.gender!,
-        maritalStatus: draft.maritalStatus!,
-        nationalityCountryId: draft.nationality!.id,
-        residenceCountryId: draft.country!.id,
-        residenceCityId: draft.city!.id,
-        residenceAddressLine: draft.address.trim(),
-        hospitalId: draft.hospital!.id,
-        phoneNumber: phone.isEmpty ? null : phone,
-        dateOfBirth: draft.dateOfBirth,
-      ),
-    );
+    return ref
+        .read(signUpServiceProvider)
+        .signUp(
+          SignUpRequest(
+            gender: draft.gender!,
+            maritalStatus: draft.maritalStatus!,
+            nationalityCountryId: draft.nationality!.id,
+            residenceCountryId: draft.country!.id,
+            residenceCityId: draft.city!.id,
+            residenceAddressLine: draft.address.trim(),
+            hospitalId: draft.hospital!.id,
+            phoneNumber: phone.isEmpty ? null : phone,
+            dateOfBirth: draft.dateOfBirth,
+          ),
+        );
   }
 }
 

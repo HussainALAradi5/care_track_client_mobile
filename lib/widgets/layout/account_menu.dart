@@ -32,7 +32,10 @@ class AccountMenu extends ConsumerWidget {
           onPressed: () => ref.read(themeModeProvider.notifier).toggle(brightness),
           icon: AnimatedSwitcher(
             duration: Motion.medium,
-            transitionBuilder: (child, a) => RotationTransition(turns: a, child: FadeTransition(opacity: a, child: child)),
+            transitionBuilder: (child, a) => RotationTransition(
+              turns: a,
+              child: FadeTransition(opacity: a, child: child),
+            ),
             child: Icon(
               brightness == Brightness.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
               key: ValueKey(brightness),

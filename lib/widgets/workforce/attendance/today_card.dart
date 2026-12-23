@@ -65,7 +65,8 @@ class TodayCard extends StatelessWidget {
         if (s != null)
           Text(AttendanceTexts.hours(daysLabel(s.workingDays), shortTime(s.startTime), shortTime(s.endTime))),
         if (day.canClockIn || day.canClockOut || canActOnShift) const SizedBox(height: AppSpacing.medium),
-        if (day.canClockIn) AppButton(label: AttendanceTexts.clockIn, icon: Icons.login_rounded, expand: true, onPressed: onClockIn),
+        if (day.canClockIn)
+          AppButton(label: AttendanceTexts.clockIn, icon: Icons.login_rounded, expand: true, onPressed: onClockIn),
         if (day.canClockOut)
           AppButton(
             label: AttendanceTexts.clockOut,

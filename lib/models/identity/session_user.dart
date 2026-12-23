@@ -21,13 +21,8 @@ class SessionUser {
 
   String get firstName => name.trim().split(' ').first;
 
-  SessionUser copyWith({required PickerStyle? pickerStyle}) => SessionUser(
-    userId: userId,
-    name: name,
-    userType: userType,
-    username: username,
-    pickerStyle: pickerStyle,
-  );
+  SessionUser copyWith({required PickerStyle? pickerStyle}) =>
+      SessionUser(userId: userId, name: name, userType: userType, username: username, pickerStyle: pickerStyle);
 
   factory SessionUser.fromJson(Map<String, dynamic> json) => SessionUser(
     userId: json['userId'] as String,

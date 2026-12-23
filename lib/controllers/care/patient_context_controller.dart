@@ -42,4 +42,6 @@ final patientContextProvider = AsyncNotifierProvider<PatientContextController, P
 );
 
 /// The Hospital every patient screen works in (null while loading or when not enrolled).
-final selectedHospitalProvider = Provider<EnrolledHospital?>((ref) => ref.watch(patientContextProvider).value?.hospital);
+final selectedHospitalProvider = Provider<EnrolledHospital?>(
+  (ref) => ref.watch(patientContextProvider).value?.hospital,
+);

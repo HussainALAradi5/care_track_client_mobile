@@ -39,10 +39,7 @@ class StaffRequestRow extends StatelessWidget {
             Text('${r.code} · ${StaffRequestTexts.raised(shortDateTime(r.requestedAt.toLocal()))}', style: muted),
             if (r.decidedByName != null) ...[
               const SizedBox(height: 4),
-              Text(
-                [StaffRequestTexts.decidedBy(r.decidedByName!), ?r.decisionNote].join(' · '),
-                style: muted,
-              ),
+              Text([StaffRequestTexts.decidedBy(r.decidedByName!), ?r.decisionNote].join(' · '), style: muted),
             ],
             if (r.canCancel) ...[
               const SizedBox(height: 8),

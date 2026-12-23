@@ -15,9 +15,6 @@ class NoEnrollment extends StatelessWidget {
     icon: Icons.domain_disabled_rounded,
     title: BookingTexts.noHospitals,
     hint: BookingTexts.noHospitalsHint,
-    action: TextButton(
-      onPressed: () => context.push(RoutePaths.hospitals),
-      child: const Text(CareModeTexts.hospitals),
-    ),
+    action: TextButton(onPressed: () => context.push(RoutePaths.hospitals), child: const Text(CareModeTexts.hospitals)),
   );
 }

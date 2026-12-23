@@ -26,9 +26,14 @@ class LeaveService {
       LeaveRequest.fromJson(await _api.post(Endpoints.leaveRequests(organizationId), body: request.toJson()));
 
   Future<LeaveRequest> decide(String organizationId, String requestId, DecisionRequest decision) async =>
-      LeaveRequest.fromJson(await _api.post(Endpoints.leaveDecision(organizationId, requestId), body: decision.toJson()));
+      LeaveRequest.fromJson(
+        await _api.post(Endpoints.leaveDecision(organizationId, requestId), body: decision.toJson()),
+      );
 
   Future<LeaveRequest> cancel(String organizationId, LeaveRequest request) async => LeaveRequest.fromJson(
-    await _api.post(Endpoints.leaveCancel(organizationId, request.id), body: {'note': null, 'expectedVersion': request.version}),
+    await _api.post(
+      Endpoints.leaveCancel(organizationId, request.id),
+      body: {'note': null, 'expectedVersion': request.version},
+    ),
   );
 }

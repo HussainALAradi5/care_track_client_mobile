@@ -19,9 +19,8 @@ class NotificationPreferencesController extends AsyncNotifier<NotificationPrefer
     if (current != null) state = AsyncData(edit(current));
   }
 
-  void setType(NotificationTypePreference row) => _change(
-    (p) => p.copyWith(types: [for (final t in p.types) t.type == row.type ? row : t]),
-  );
+  void setType(NotificationTypePreference row) =>
+      _change((p) => p.copyWith(types: [for (final t in p.types) t.type == row.type ? row : t]));
 
   void setQuietOn(bool value) => _change((p) => p.copyWith(quietOn: value));
   void setQuietStart(TimeOfDay value) => _change((p) => p.copyWith(quietStart: value));

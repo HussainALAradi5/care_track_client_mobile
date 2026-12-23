@@ -59,7 +59,10 @@ class BookingDraftController extends Notifier<BookingDraft> {
     }
     await ref
         .read(bookingServiceProvider)
-        .create(hospital.id, CreateBookingRequest(clinicianId: draft.clinicianId!, startsAt: slot.startsAt, endsAt: slot.endsAt));
+        .create(
+          hospital.id,
+          CreateBookingRequest(clinicianId: draft.clinicianId!, startsAt: slot.startsAt, endsAt: slot.endsAt),
+        );
     ref.invalidate(bookingsProvider);
     state = BookingDraft();
   }

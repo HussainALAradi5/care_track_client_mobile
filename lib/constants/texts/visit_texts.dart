@@ -44,7 +44,8 @@ class VisitTexts {
 
   static const finish = 'Finish visit';
   static const finishTitle = 'Finish this visit';
-  static const finishHint = 'The patient can read this summary once the visit is finished. It cannot be changed afterwards.';
+  static const finishHint =
+      'The patient can read this summary once the visit is finished. It cannot be changed afterwards.';
   static const finished = 'Visit finished. The patient can now read the summary.';
 
   static const categories = {

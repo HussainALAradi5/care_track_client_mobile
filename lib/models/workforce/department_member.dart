@@ -1,6 +1,12 @@
 /// Server DepartmentMemberDto: a colleague in a department.
 class DepartmentMember {
-  const DepartmentMember({required this.userId, required this.name, required this.primary, required this.me, this.positionName});
+  const DepartmentMember({
+    required this.userId,
+    required this.name,
+    required this.primary,
+    required this.me,
+    this.positionName,
+  });
 
   final String userId;
   final String name;

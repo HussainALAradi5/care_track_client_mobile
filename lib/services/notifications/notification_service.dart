@@ -11,10 +11,8 @@ class NotificationService {
 
   final ApiClient _api;
 
-  Future<PageResult<AppNotification>> list(PageRequest request) async => PageResult.fromJson(
-    await _api.get(Endpoints.notifications, query: request.toQuery()),
-    AppNotification.fromJson,
-  );
+  Future<PageResult<AppNotification>> list(PageRequest request) async =>
+      PageResult.fromJson(await _api.get(Endpoints.notifications, query: request.toQuery()), AppNotification.fromJson);
 
   Future<int> unreadCount() async {
     final json = await _api.get(Endpoints.notificationsUnreadCount);
@@ -25,7 +23,9 @@ class NotificationService {
       NotificationPreferences.fromJson(await _api.get(Endpoints.notificationPreferences));
 
   Future<NotificationPreferences> savePreferences(NotificationPreferences preferences) async =>
-      NotificationPreferences.fromJson(await _api.put(Endpoints.notificationPreferences, body: preferences.toSaveJson()));
+      NotificationPreferences.fromJson(
+        await _api.put(Endpoints.notificationPreferences, body: preferences.toSaveJson()),
+      );
 
   Future<AppNotification> markRead(String id) async =>
       AppNotification.fromJson(await _api.post(Endpoints.notificationRead(id)));

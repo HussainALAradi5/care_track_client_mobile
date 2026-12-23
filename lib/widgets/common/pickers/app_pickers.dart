@@ -29,10 +29,9 @@ class AppPickers {
     PickerStyle.smooth => showSmoothDate(context, initialDate: initialDate, firstDate: firstDate, lastDate: lastDate),
   };
 
-  static Future<TimeOfDay?> time(BuildContext context, {required TimeOfDay initialTime}) =>
-      switch (styleOf(context)) {
-        PickerStyle.iphone => showIphoneTime(context, initialTime: initialTime),
-        PickerStyle.android => showAndroidTime(context, initialTime: initialTime),
-        PickerStyle.smooth => showSmoothTime(context, initialTime: initialTime),
-      };
+  static Future<TimeOfDay?> time(BuildContext context, {required TimeOfDay initialTime}) => switch (styleOf(context)) {
+    PickerStyle.iphone => showIphoneTime(context, initialTime: initialTime),
+    PickerStyle.android => showAndroidTime(context, initialTime: initialTime),
+    PickerStyle.smooth => showSmoothTime(context, initialTime: initialTime),
+  };
 }

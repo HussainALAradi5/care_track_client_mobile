@@ -48,7 +48,8 @@ class LeaveRequestCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.tiny),
             Text('${r.leaveTypeName} · ${dayRange(r.startDate, r.endDate)} · ${LeaveTexts.days(r.days)}'),
             if (r.reason != null) Text(r.reason!, style: muted),
-            if (r.sickNote != null) Text(LeaveTexts.sickNote(r.sickNote!.hospitalName, r.sickNote!.doctorName), style: muted),
+            if (r.sickNote != null)
+              Text(LeaveTexts.sickNote(r.sickNote!.hospitalName, r.sickNote!.doctorName), style: muted),
             if (r.decidedByName != null)
               Text([LeaveTexts.decidedBy(r.decidedByName!), ?r.decisionNote].join(' · '), style: muted),
             if (r.canDecide || r.canCancel) ...[
@@ -57,9 +58,12 @@ class LeaveRequestCard extends StatelessWidget {
                 alignment: WrapAlignment.end,
                 spacing: AppSpacing.small,
                 children: [
-                  if (r.canDecide) AppButton(label: LeaveTexts.reject, variant: ButtonVariant.text, onPressed: onReject),
-                  if (r.canDecide) AppButton(label: LeaveTexts.approve, variant: ButtonVariant.tonal, onPressed: onApprove),
-                  if (r.canCancel) AppButton(label: LeaveTexts.cancel, variant: ButtonVariant.text, onPressed: onCancel),
+                  if (r.canDecide)
+                    AppButton(label: LeaveTexts.reject, variant: ButtonVariant.text, onPressed: onReject),
+                  if (r.canDecide)
+                    AppButton(label: LeaveTexts.approve, variant: ButtonVariant.tonal, onPressed: onApprove),
+                  if (r.canCancel)
+                    AppButton(label: LeaveTexts.cancel, variant: ButtonVariant.text, onPressed: onCancel),
                 ],
               ),
             ],

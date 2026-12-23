@@ -29,14 +29,19 @@ class ReviewStep extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < rows.length; i++)
-          FadeSlideIn(index: i, child: ReviewRow(icon: rows[i].$1, label: rows[i].$2, value: rows[i].$3)),
+          FadeSlideIn(
+            index: i,
+            child: ReviewRow(icon: rows[i].$1, label: rows[i].$2, value: rows[i].$3),
+          ),
         const SizedBox(height: 8),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(Icons.info_outline_rounded, size: 18, color: scheme.onSurfaceVariant),
             const SizedBox(width: 8),
-            Expanded(child: Text(BookingTexts.reviewNote, style: TextStyle(color: scheme.onSurfaceVariant))),
+            Expanded(
+              child: Text(BookingTexts.reviewNote, style: TextStyle(color: scheme.onSurfaceVariant)),
+            ),
           ],
         ),
       ],

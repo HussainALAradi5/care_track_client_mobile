@@ -35,7 +35,11 @@ class StompRealtimeChannel implements RealtimeChannel {
   bool publish(String destination, Map<String, dynamic> body) {
     final client = _client;
     if (client == null || !client.connected) return false;
-    client.send(destination: destination, body: jsonEncode(body), headers: const {Realtime.contentTypeHeader: Realtime.json});
+    client.send(
+      destination: destination,
+      body: jsonEncode(body),
+      headers: const {Realtime.contentTypeHeader: Realtime.json},
+    );
     return true;
   }
 

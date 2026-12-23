@@ -33,9 +33,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('a refresh that cannot reach the provider keeps the session', () async {
-    final service = await signedInWithExpiredToken(
-      PlatformException(code: 'token_failed', message: 'offline'),
-    );
+    final service = await signedInWithExpiredToken(PlatformException(code: 'token_failed', message: 'offline'));
     await service.restore();
 
     expect(await service.validAccessToken(), isNull);
