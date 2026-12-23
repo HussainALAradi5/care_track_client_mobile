@@ -33,7 +33,9 @@ class StepBubble extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: reached ? scheme.primary : scheme.surfaceContainerHighest,
-                boxShadow: active ? [BoxShadow(color: scheme.primary.withValues(alpha: 0.3), blurRadius: 0, spreadRadius: 4)] : null,
+                boxShadow: active
+                    ? [BoxShadow(color: scheme.primary.withValues(alpha: 0.3), blurRadius: 0, spreadRadius: 4)]
+                    : null,
               ),
               child: index < current
                   ? Icon(Icons.check_rounded, size: 18, color: scheme.onPrimary)

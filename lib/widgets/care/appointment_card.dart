@@ -69,7 +69,9 @@ class AppointmentCard extends StatelessWidget {
                     Text(
                       a.clinicianName.isNotEmpty ? clinicianLabel(a) : (clinicianName.isEmpty ? a.code : clinicianName),
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(color: onCard?.withValues(alpha: 0.85) ?? scheme.onSurfaceVariant),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: onCard?.withValues(alpha: 0.85) ?? scheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -106,7 +108,9 @@ class AppointmentCard extends StatelessWidget {
                 child: Theme(
                   data: highlight
                       ? theme.copyWith(
-                          textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: scheme.onPrimary)),
+                          textButtonTheme: TextButtonThemeData(
+                            style: TextButton.styleFrom(foregroundColor: scheme.onPrimary),
+                          ),
                         )
                       : theme,
                   child: AppButton(label: AppointmentTexts.cancel, variant: ButtonVariant.text, onPressed: onCancel),

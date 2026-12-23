@@ -8,7 +8,12 @@ import 'package:care_track_client_mobile/models/chat/message_page.dart';
 import 'package:care_track_client_mobile/utilities/chat/receipt_state_of.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Map<String, dynamic> messageJson({int sequence = 3, String sender = 'u1', bool deleted = false, String? text = 'hello'}) => {
+Map<String, dynamic> messageJson({
+  int sequence = 3,
+  String sender = 'u1',
+  bool deleted = false,
+  String? text = 'hello',
+}) => {
   'id': 'm$sequence',
   'conversationId': 'c1',
   'sequence': sequence,
@@ -40,8 +45,24 @@ Map<String, dynamic> conversationJson() => {
   'hidden': false,
   'myUserId': 'u1',
   'participants': [
-    {'userId': 'u1', 'name': 'Sara', 'side': 'PATIENT', 'lastReadSequence': 1, 'lastDeliveredSequence': 1, 'active': true, 'online': true},
-    {'userId': 'u2', 'name': 'Dr Ali', 'side': 'STAFF', 'lastReadSequence': 2, 'lastDeliveredSequence': 3, 'active': true, 'online': false},
+    {
+      'userId': 'u1',
+      'name': 'Sara',
+      'side': 'PATIENT',
+      'lastReadSequence': 1,
+      'lastDeliveredSequence': 1,
+      'active': true,
+      'online': true,
+    },
+    {
+      'userId': 'u2',
+      'name': 'Dr Ali',
+      'side': 'STAFF',
+      'lastReadSequence': 2,
+      'lastDeliveredSequence': 3,
+      'active': true,
+      'online': false,
+    },
   ],
 };
 
@@ -69,7 +90,11 @@ void main() {
   });
 
   test('a keyset page carries where to continue', () {
-    final page = MessagePage.fromJson({'items': [messageJson()], 'hasMore': true, 'nextBefore': 3});
+    final page = MessagePage.fromJson({
+      'items': [messageJson()],
+      'hasMore': true,
+      'nextBefore': 3,
+    });
     expect(page.items.single.sequence, 3);
     expect(page.nextBefore, 3);
   });

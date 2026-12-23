@@ -9,8 +9,16 @@ class VisitStyles {
   const VisitStyles._();
 
   static const history = <MedicalHistoryStatus, StatusStyle>{
-    MedicalHistoryStatus.active: StatusStyle(label: 'Active', tone: StatusTone.warning, icon: Icons.monitor_heart_rounded),
-    MedicalHistoryStatus.resolved: StatusStyle(label: 'Resolved', tone: StatusTone.success, icon: Icons.check_circle_rounded),
+    MedicalHistoryStatus.active: StatusStyle(
+      label: 'Active',
+      tone: StatusTone.warning,
+      icon: Icons.monitor_heart_rounded,
+    ),
+    MedicalHistoryStatus.resolved: StatusStyle(
+      label: 'Resolved',
+      tone: StatusTone.success,
+      icon: Icons.check_circle_rounded,
+    ),
     MedicalHistoryStatus.unknown: StatusStyle(label: 'Not known', tone: StatusTone.neutral, icon: Icons.help_rounded),
   };
 }

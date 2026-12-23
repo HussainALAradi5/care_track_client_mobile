@@ -64,13 +64,11 @@ class AttendanceScreen extends ConsumerWidget {
                         onClockIn: () => _clockIn(context, controller),
                         onClockOut: (version) => _clockOut(context, controller, version),
                         onClockInToShift: (shiftId) => _clockInToShift(context, controller, shiftId),
-                        onClockOutOfShift: (shiftId, version) => _clockOutOfShift(context, controller, shiftId, version),
+                        onClockOutOfShift: (shiftId, version) =>
+                            _clockOutOfShift(context, controller, shiftId, version),
                       ),
               ),
-              if (teamRows.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.medium),
-                TeamTodaySection(rows: teamRows),
-              ],
+              if (teamRows.isNotEmpty) ...[const SizedBox(height: AppSpacing.medium), TeamTodaySection(rows: teamRows)],
               const SizedBox(height: AppSpacing.medium),
               AsyncBody<List<WorkAttendance>>(
                 value: ref.watch(attendanceHistoryProvider),

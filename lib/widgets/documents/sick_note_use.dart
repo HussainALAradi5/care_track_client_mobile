@@ -31,7 +31,10 @@ class SickNoteUse extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(DocumentTexts.restLine(longDate(document.restFrom!), longDate(document.restTo!)), style: theme.textTheme.titleSmall),
+          Text(
+            DocumentTexts.restLine(longDate(document.restFrom!), longDate(document.restTo!)),
+            style: theme.textTheme.titleSmall,
+          ),
           if (works) ...[
             const SizedBox(height: AppSpacing.tiny),
             Text(DocumentTexts.useForLeaveHint, style: theme.textTheme.bodySmall),

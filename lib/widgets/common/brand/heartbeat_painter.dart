@@ -8,8 +8,14 @@ class HeartbeatPainter extends CustomPainter {
   final Color color;
 
   static const _points = [
-    Offset(0, .5), Offset(.32, .5), Offset(.38, .5), Offset(.43, .1),
-    Offset(.5, .9), Offset(.55, .5), Offset(.62, .5), Offset(1, .5),
+    Offset(0, .5),
+    Offset(.32, .5),
+    Offset(.38, .5),
+    Offset(.43, .1),
+    Offset(.5, .9),
+    Offset(.55, .5),
+    Offset(.62, .5),
+    Offset(1, .5),
   ];
 
   @override

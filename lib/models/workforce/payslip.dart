@@ -46,6 +46,8 @@ class Payslip {
     net: (json['net'] as num).toDouble(),
     unpaidLeaveDays: (json['unpaidLeaveDays'] as num).toInt(),
     absentDays: (json['absentDays'] as num).toInt(),
-    lines: [for (final l in (json['lines'] as List<dynamic>? ?? const [])) PayslipLine.fromJson(l as Map<String, dynamic>)],
+    lines: [
+      for (final l in (json['lines'] as List<dynamic>? ?? const [])) PayslipLine.fromJson(l as Map<String, dynamic>),
+    ],
   );
 }

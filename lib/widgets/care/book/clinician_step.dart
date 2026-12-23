@@ -23,7 +23,11 @@ class ClinicianStep extends ConsumerWidget {
       skeletonRows: 3,
       onRetry: () => ref.invalidate(careTeamProvider),
       data: (clinicians) => clinicians.isEmpty
-          ? const EmptyState(icon: Icons.group_off_rounded, title: BookingTexts.noCareTeam, hint: BookingTexts.noCareTeamHint)
+          ? const EmptyState(
+              icon: Icons.group_off_rounded,
+              title: BookingTexts.noCareTeam,
+              hint: BookingTexts.noCareTeamHint,
+            )
           : Column(
               children: [
                 for (var i = 0; i < clinicians.length; i++)

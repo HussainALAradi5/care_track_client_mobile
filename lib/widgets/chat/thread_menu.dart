@@ -15,10 +15,7 @@ class ThreadMenu extends StatelessWidget {
   Widget build(BuildContext context) => PopupMenuButton<ThreadMenuAction>(
     onSelected: onSelected,
     itemBuilder: (_) => [
-      PopupMenuItem(
-        value: ThreadMenuAction.mute,
-        child: Text(conversation.muted ? ChatTexts.unmute : ChatTexts.mute),
-      ),
+      PopupMenuItem(value: ThreadMenuAction.mute, child: Text(conversation.muted ? ChatTexts.unmute : ChatTexts.mute)),
       const PopupMenuItem(value: ThreadMenuAction.hide, child: Text(ChatTexts.hide)),
     ],
   );

@@ -19,7 +19,10 @@ class PayslipLines extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.tiny),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [Flexible(child: Text(label, style: style)), Text(formatMoney(amount), style: style)],
+        children: [
+          Flexible(child: Text(label, style: style)),
+          Text(formatMoney(amount), style: style),
+        ],
       ),
     );
   }

@@ -16,4 +16,7 @@ Future<DateTime?> showSmoothDate(
 );
 
 Future<TimeOfDay?> showSmoothTime(BuildContext context, {required TimeOfDay initialTime}) =>
-    showModalBottomSheet<TimeOfDay>(context: context, builder: (_) => WheelTimeSheet(initialTime: initialTime));
+    showModalBottomSheet<TimeOfDay>(
+      context: context,
+      builder: (_) => WheelTimeSheet(initialTime: initialTime),
+    );

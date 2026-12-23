@@ -63,7 +63,10 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final b in mine.balances)
-          Padding(padding: const EdgeInsets.only(bottom: AppSpacing.small), child: LeaveBalanceTile(balance: b)),
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.small),
+            child: LeaveBalanceTile(balance: b),
+          ),
         if (mine.balances.isEmpty) const EmptyState(icon: Icons.event_busy_rounded, title: LeaveTexts.noTypes),
         const SizedBox(height: AppSpacing.small),
         LeaveForm(balances: mine.balances),
@@ -92,11 +95,7 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
           const SizedBox(height: AppSpacing.small),
           for (final r in toDecide) _request(r, showName: true),
         ],
-        AsyncBody(
-          value: ref.watch(myLeaveProvider),
-          onRetry: () => ref.invalidate(myLeaveProvider),
-          data: _body,
-        ),
+        AsyncBody(value: ref.watch(myLeaveProvider), onRetry: () => ref.invalidate(myLeaveProvider), data: _body),
       ],
     );
   }

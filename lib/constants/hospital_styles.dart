@@ -13,14 +13,30 @@ class HospitalStyles {
   const HospitalStyles._();
 
   static const opening = <OpeningState, StatusStyle>{
-    OpeningState.open24Hours: StatusStyle(label: 'Open 24 hours', tone: StatusTone.info, icon: Icons.all_inclusive_rounded),
+    OpeningState.open24Hours: StatusStyle(
+      label: 'Open 24 hours',
+      tone: StatusTone.info,
+      icon: Icons.all_inclusive_rounded,
+    ),
     OpeningState.openNow: StatusStyle(label: 'Open now', tone: StatusTone.success, icon: Icons.door_front_door_rounded),
-    OpeningState.closingSoon: StatusStyle(label: 'Closing soon', tone: StatusTone.warning, icon: Icons.hourglass_bottom_rounded),
-    OpeningState.closedNow: StatusStyle(label: 'Closed now', tone: StatusTone.danger, icon: Icons.door_back_door_rounded),
+    OpeningState.closingSoon: StatusStyle(
+      label: 'Closing soon',
+      tone: StatusTone.warning,
+      icon: Icons.hourglass_bottom_rounded,
+    ),
+    OpeningState.closedNow: StatusStyle(
+      label: 'Closed now',
+      tone: StatusTone.danger,
+      icon: Icons.door_back_door_rounded,
+    ),
   };
 
   static const type = <HospitalType, StatusStyle>{
-    HospitalType.public: StatusStyle(label: 'Public · free', tone: StatusTone.info, icon: Icons.account_balance_rounded),
+    HospitalType.public: StatusStyle(
+      label: 'Public · free',
+      tone: StatusTone.info,
+      icon: Icons.account_balance_rounded,
+    ),
     HospitalType.private: StatusStyle(label: 'Private · paid', tone: StatusTone.neutral, icon: Icons.payments_rounded),
   };
 

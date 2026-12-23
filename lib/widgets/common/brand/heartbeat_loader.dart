@@ -50,4 +50,3 @@ class _HeartbeatLoaderState extends State<HeartbeatLoader> with SingleTickerProv
     );
   }
 }
-

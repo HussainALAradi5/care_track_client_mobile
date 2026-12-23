@@ -100,10 +100,12 @@ void main() {
   });
 
   test('a checked-out shift offers nothing more', () {
-    final day = MyAttendanceToday.fromJson(todayJson(
-      shiftId: 's1',
-      shiftAttendance: shiftAttendanceJson(status: 'CHECKED_OUT', out: '2026-11-09T13:00:00Z'),
-    ));
+    final day = MyAttendanceToday.fromJson(
+      todayJson(
+        shiftId: 's1',
+        shiftAttendance: shiftAttendanceJson(status: 'CHECKED_OUT', out: '2026-11-09T13:00:00Z'),
+      ),
+    );
     expect(day.shiftAttendance!.status, StaffAttendanceStatus.checkedOut);
     expect(day.shiftAttendance!.clockOutAt, DateTime.utc(2026, 11, 9, 13));
     expect(day.canClockInToShift, isFalse);

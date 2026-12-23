@@ -33,7 +33,10 @@ class StaffShell extends ConsumerWidget {
     final more = fits ? const <StaffNavItem>[] : items.sublist(StaffNav.visibleTabs);
     final selected = [...tabs, ...more].indexWhere((item) => item.isAt(location));
     return Scaffold(
-      appBar: AppBar(title: const StaffHospitalSwitcher(), actions: const [ChatButton(), NotificationBell(), AccountMenu()]),
+      appBar: AppBar(
+        title: const StaffHospitalSwitcher(),
+        actions: const [ChatButton(), NotificationBell(), AccountMenu()],
+      ),
       body: child,
       bottomNavigationBar: items.length < 2
           ? null

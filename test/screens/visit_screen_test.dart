@@ -80,8 +80,10 @@ void main() {
   });
 
   testWidgets('leaving the room with an open visit is refused in words', (tester) async {
-    final visit = VisitServer(session: sessionJson(), rooms: [roomJson(status: 'CHECKED_IN')])
-      ..refuse['POST $checkOutPath'] = const Failure(409, 'SESSION_HANDOVER_REQUIRED');
+    final visit = VisitServer(
+      session: sessionJson(),
+      rooms: [roomJson(status: 'CHECKED_IN')],
+    )..refuse['POST $checkOutPath'] = const Failure(409, 'SESSION_HANDOVER_REQUIRED');
     await pumpVisit(tester, visit);
     await tester.tap(find.text('Check out'));
     await tester.pumpAndSettle();
@@ -89,8 +91,9 @@ void main() {
   });
 
   testWidgets('another clinician of the care team reads the visit without its actions', (tester) async {
-    final visit = VisitServer(session: sessionJson(clinicianId: 'u9', clinicianName: 'Omar Next'))
-      ..refuse['GET $visitPath'] = const Failure(403, 'ACCESS_DENIED');
+    final visit = VisitServer(
+      session: sessionJson(clinicianId: 'u9', clinicianName: 'Omar Next'),
+    )..refuse['GET $visitPath'] = const Failure(403, 'ACCESS_DENIED');
     await pumpVisit(tester, visit);
     expect(find.text('Rana Patient'), findsOneWidget);
     expect(find.text('Omar Next'), findsOneWidget);

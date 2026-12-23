@@ -20,7 +20,12 @@ class LeaveForm extends ConsumerWidget {
 
   final List<LeaveBalance> balances;
 
-  Future<void> _pickDay(BuildContext context, DateTime? current, DateTime first, ValueChanged<DateTime> onPicked) async {
+  Future<void> _pickDay(
+    BuildContext context,
+    DateTime? current,
+    DateTime first,
+    ValueChanged<DateTime> onPicked,
+  ) async {
     final picked = await AppPickers.date(
       context,
       initialDate: current ?? first,

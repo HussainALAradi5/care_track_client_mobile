@@ -83,9 +83,9 @@ void main() {
     addTearDown(container.dispose);
     await container.read(authControllerProvider.future);
     expect(container.read(careModeProvider), isTrue);
-    container.read(authControllerProvider.notifier).completeSignUp(
-      const SessionUser(userId: 'u3', name: 'Other', userType: UserType.doctor),
-    );
+    container
+        .read(authControllerProvider.notifier)
+        .completeSignUp(const SessionUser(userId: 'u3', name: 'Other', userType: UserType.doctor));
     await Future<void>.delayed(Duration.zero);
     expect(container.read(careModeProvider), isFalse, reason: 'the next person starts on their own choice');
     await (container.read(authControllerProvider.notifier) as FixedAuth).signOutLocally();

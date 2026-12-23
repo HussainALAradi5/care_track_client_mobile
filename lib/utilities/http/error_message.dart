@@ -15,6 +15,13 @@ bool isOffline(Object? error) =>
 /// The server refused this person (403).
 bool isForbidden(Object? error) => error is DioException && error.response?.statusCode == 403;
 
+/// How long the server asks to wait after too many requests (429), or null for any other failure.
+int? retryAfterSecondsOf(Object? error) {
+  if (error is! DioException || error.response?.statusCode != 429) return null;
+  final seconds = int.tryParse(error.response?.headers.value('retry-after') ?? '');
+  return seconds != null && seconds > 0 ? seconds : null;
+}
+
 /// The sentence for a bare server code, for answers that carry no message of their own.
 String messageForCode(String code) => CommonTexts.errorCodes[code] ?? CommonTexts.genericError;
 
@@ -22,6 +29,8 @@ String messageForCode(String code) => CommonTexts.errorCodes[code] ?? CommonText
 String errorMessageOf(Object? error) {
   if (error is UserFacingError) return error.message;
   if (isOffline(error)) return CommonTexts.offline;
+  final wait = retryAfterSecondsOf(error);
+  if (wait != null) return CommonTexts.tooManyRequests(wait);
   if (error is DioException) {
     final api = ApiError.tryParse(error.response?.data);
     if (api != null) {

@@ -63,13 +63,29 @@ Future<int> signOutsAfterProfileFails(Object error) async {
 
 void main() {
   test('being offline at start-up keeps the stored sign-in', () async {
-    final offline = DioException(requestOptions: RequestOptions(path: '/me'), type: DioExceptionType.connectionError);
+    final offline = DioException(
+      requestOptions: RequestOptions(path: '/me'),
+      type: DioExceptionType.connectionError,
+    );
     expect(await signOutsAfterProfileFails(offline), 0);
+  });
+
+  test('too many requests at start-up keeps the stored sign-in', () async {
+    final options = RequestOptions(path: '/me');
+    final tooMany = DioException(
+      requestOptions: options,
+      type: DioExceptionType.badResponse,
+      response: Response(requestOptions: options, statusCode: 429),
+    );
+    expect(await signOutsAfterProfileFails(tooMany), 0);
   });
 
   test('an account the server refuses is signed out', () async {
     final options = RequestOptions(path: '/me');
-    final refused = DioException(requestOptions: options, response: Response(requestOptions: options, statusCode: 403));
+    final refused = DioException(
+      requestOptions: options,
+      response: Response(requestOptions: options, statusCode: 403),
+    );
     expect(await signOutsAfterProfileFails(refused), 1);
   });
 

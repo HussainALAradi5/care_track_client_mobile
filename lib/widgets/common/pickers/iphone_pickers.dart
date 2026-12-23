@@ -16,4 +16,7 @@ Future<DateTime?> showIphoneDate(
 );
 
 Future<TimeOfDay?> showIphoneTime(BuildContext context, {required TimeOfDay initialTime}) =>
-    showCupertinoModalPopup<TimeOfDay>(context: context, builder: (_) => WheelTimeSheet(initialTime: initialTime));
+    showCupertinoModalPopup<TimeOfDay>(
+      context: context,
+      builder: (_) => WheelTimeSheet(initialTime: initialTime),
+    );

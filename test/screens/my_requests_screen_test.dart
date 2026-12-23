@@ -143,10 +143,7 @@ void main() {
   });
 
   testWidgets('sends a new request once a type and details are given', (tester) async {
-    final server = await pumpMyRequests(
-      tester,
-      (r) => r.method == 'POST' ? request() : page([]),
-    );
+    final server = await pumpMyRequests(tester, (r) => r.method == 'POST' ? request() : page([]));
 
     expect(find.text('No requests yet.'), findsOneWidget);
     final send = find.widgetWithText(FilledButton, 'Send to HR');

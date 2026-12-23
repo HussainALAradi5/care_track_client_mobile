@@ -4,7 +4,9 @@ import '../../constants/texts/attendance_texts.dart';
 String minutesLabel(int minutes) {
   final hours = minutes ~/ 60;
   final rest = minutes % 60;
-  return hours == 0 ? AttendanceTexts.minutes(rest) : AttendanceTexts.hoursMinutes(hours, rest.toString().padLeft(2, '0'));
+  return hours == 0
+      ? AttendanceTexts.minutes(rest)
+      : AttendanceTexts.hoursMinutes(hours, rest.toString().padLeft(2, '0'));
 }
 
 /// "08:00:00" to "08:00".

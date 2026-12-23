@@ -9,7 +9,11 @@ List<TimeSlot> daySlots(DateTime day, int durationMinutes, DateTime now) {
   final close = startOfDay(day).add(const Duration(hours: Scheduling.dayEndHour));
   final length = Duration(minutes: durationMinutes);
   final slots = <TimeSlot>[];
-  for (var start = open; !start.add(length).isAfter(close); start = start.add(const Duration(minutes: Scheduling.slotStepMinutes))) {
+  for (
+    var start = open;
+    !start.add(length).isAfter(close);
+    start = start.add(const Duration(minutes: Scheduling.slotStepMinutes))
+  ) {
     slots.add(TimeSlot(startsAt: start, endsAt: start.add(length), past: !start.isAfter(now)));
   }
   return slots;

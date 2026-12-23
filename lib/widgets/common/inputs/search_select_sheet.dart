@@ -83,7 +83,9 @@ class _SearchSelectSheetState extends State<SearchSelectSheet> {
                 onChanged: _controller.search,
               ),
               const SizedBox(height: AppSpacing.small),
-              Expanded(child: ListenableBuilder(listenable: _controller, builder: (_, _) => _results())),
+              Expanded(
+                child: ListenableBuilder(listenable: _controller, builder: (_, _) => _results()),
+              ),
             ],
           ),
         ),

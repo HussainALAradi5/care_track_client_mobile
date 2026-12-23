@@ -26,7 +26,10 @@ class SickNoteBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(LeaveTexts.sickNoteAttached(note.hospitalName, note.authorName), style: theme.textTheme.titleSmall),
+                Text(
+                  LeaveTexts.sickNoteAttached(note.hospitalName, note.authorName),
+                  style: theme.textTheme.titleSmall,
+                ),
                 const SizedBox(height: AppSpacing.tiny),
                 Text(LeaveTexts.sickNoteHint, style: theme.textTheme.bodySmall),
               ],

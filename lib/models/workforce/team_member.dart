@@ -1,6 +1,13 @@
 /// Server TeamMemberDto: someone who reports to the caller, with the people who report to them.
 class TeamMember {
-  const TeamMember({required this.userId, required this.name, required this.reports, this.positionName, this.departmentName, this.hospitalName});
+  const TeamMember({
+    required this.userId,
+    required this.name,
+    required this.reports,
+    this.positionName,
+    this.departmentName,
+    this.hospitalName,
+  });
 
   final String userId;
   final String name;

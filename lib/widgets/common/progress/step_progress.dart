@@ -40,9 +40,7 @@ class StepProgress extends StatelessWidget {
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              for (var i = 0; i < steps.length; i++) StepBubble(index: i, label: steps[i], current: current),
-            ],
+            children: [for (var i = 0; i < steps.length; i++) StepBubble(index: i, label: steps[i], current: current)],
           ),
         ],
       ),

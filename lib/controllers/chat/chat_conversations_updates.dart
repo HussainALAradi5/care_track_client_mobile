@@ -37,7 +37,9 @@ mixin ChatConversationsUpdates on AsyncNotifier<PagedItems<Conversation>> {
       current.copyWith(
         items: [
           for (final c in current.items)
-            c.copyWith(participants: [for (final p in c.participants) p.userId == userId ? p.copyWith(online: online) : p]),
+            c.copyWith(
+              participants: [for (final p in c.participants) p.userId == userId ? p.copyWith(online: online) : p],
+            ),
         ],
       ),
     );

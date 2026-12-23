@@ -34,21 +34,15 @@ class HospitalSearchController extends Notifier<HospitalSearchFilters> {
     openingState: state.openingState,
   );
 
-  void setOpeningState(OpeningState? value) => state = HospitalSearchFilters(
-    country: state.country,
-    city: state.city,
-    type: state.type,
-    openingState: value,
-  );
+  void setOpeningState(OpeningState? value) =>
+      state = HospitalSearchFilters(country: state.country, city: state.city, type: state.type, openingState: value);
 
-  PageRequest _page(String term, int page) => PageRequest(
-    page: page,
-    pageSize: AppConstants.searchPageSize,
-    filters: {'q': term.isEmpty ? null : term},
-  );
+  PageRequest _page(String term, int page) =>
+      PageRequest(page: page, pageSize: AppConstants.searchPageSize, filters: {'q': term.isEmpty ? null : term});
 
-  SearchLoader get countryLoader => (term, page) async =>
-      (await ref.read(publicCatalogServiceProvider).countries(_page(term, page))).map(countryOption);
+  SearchLoader get countryLoader =>
+      (term, page) async =>
+          (await ref.read(publicCatalogServiceProvider).countries(_page(term, page))).map(countryOption);
 
   SearchLoader get cityLoader {
     final countryId = state.country?.id;

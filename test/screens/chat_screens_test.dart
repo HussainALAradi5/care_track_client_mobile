@@ -27,7 +27,11 @@ class FakeServer implements HttpClientAdapter {
   final requests = <RequestOptions>[];
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     requests.add(options);
     return ResponseBody.fromString(
       jsonEncode(respond(options)),
@@ -95,8 +99,24 @@ Map<String, dynamic> conversation({int unread = 2, int peerRead = 0, int peerDel
   'hidden': false,
   'myUserId': 'u1',
   'participants': [
-    {'userId': 'u1', 'name': 'Sara', 'side': 'PATIENT', 'lastReadSequence': 0, 'lastDeliveredSequence': 0, 'active': true, 'online': true},
-    {'userId': 'u2', 'name': 'Dr Ali', 'side': 'STAFF', 'lastReadSequence': peerRead, 'lastDeliveredSequence': peerDelivered, 'active': true, 'online': false},
+    {
+      'userId': 'u1',
+      'name': 'Sara',
+      'side': 'PATIENT',
+      'lastReadSequence': 0,
+      'lastDeliveredSequence': 0,
+      'active': true,
+      'online': true,
+    },
+    {
+      'userId': 'u2',
+      'name': 'Dr Ali',
+      'side': 'STAFF',
+      'lastReadSequence': peerRead,
+      'lastDeliveredSequence': peerDelivered,
+      'active': true,
+      'online': false,
+    },
   ],
 };
 
@@ -206,7 +226,10 @@ void main() {
     final (server, _) = await pump(
       tester,
       const ChatThreadScreen(conversationId: 'c1'),
-      respond: (r) => chatResponses(r, sent: message(3, sender: 'u1', text: 'on my way', clientKey: r.headers['Idempotency-Key'] as String?)),
+      respond: (r) => chatResponses(
+        r,
+        sent: message(3, sender: 'u1', text: 'on my way', clientKey: r.headers['Idempotency-Key'] as String?),
+      ),
     );
     expect(find.text('from the doctor'), findsOneWidget);
 
@@ -225,7 +248,11 @@ void main() {
     final (server, _) = await pump(
       tester,
       const ChatThreadScreen(conversationId: 'c1'),
-      respond: (r) => chatResponses(r, sent: message(3, sender: 'u1', text: 'retry me'), failSend: fail),
+      respond: (r) => chatResponses(
+        r,
+        sent: message(3, sender: 'u1', text: 'retry me'),
+        failSend: fail,
+      ),
     );
     await tester.enterText(find.byType(TextField), 'retry me');
     await tester.tap(find.byTooltip('Send'));
@@ -243,7 +270,11 @@ void main() {
   });
 
   testWidgets('a live message appears once and a read receipt reaches the conversation', (tester) async {
-    final (_, channel) = await pump(tester, const ChatThreadScreen(conversationId: 'c1'), respond: (r) => chatResponses(r));
+    final (_, channel) = await pump(
+      tester,
+      const ChatThreadScreen(conversationId: 'c1'),
+      respond: (r) => chatResponses(r),
+    );
 
     final frame = {'type': 'MESSAGE_NEW', 'conversationId': 'c1', 'data': message(3, text: 'from afar')};
     channel.push(frame);

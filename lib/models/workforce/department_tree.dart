@@ -2,7 +2,13 @@ import 'department_member.dart';
 
 /// Server DepartmentTreeDto: a department with its people and the departments under it, read-only.
 class DepartmentTree {
-  const DepartmentTree({required this.id, required this.name, required this.members, required this.children, this.hospitalName});
+  const DepartmentTree({
+    required this.id,
+    required this.name,
+    required this.members,
+    required this.children,
+    this.hospitalName,
+  });
 
   final String id;
   final String name;

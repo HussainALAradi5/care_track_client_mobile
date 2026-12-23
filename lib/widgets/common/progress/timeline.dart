@@ -32,9 +32,7 @@ class Timeline extends StatelessWidget {
                         Expanded(
                           child: Container(
                             width: 2,
-                            color: entries[i].done
-                                ? toneColors(entries[i].tone, scheme).solid
-                                : scheme.outlineVariant,
+                            color: entries[i].done ? toneColors(entries[i].tone, scheme).solid : scheme.outlineVariant,
                           ),
                         ),
                     ],
@@ -52,8 +50,7 @@ class Timeline extends StatelessWidget {
                               color: entries[i].done ? null : scheme.onSurfaceVariant,
                             ),
                           ),
-                          if (entries[i].detail != null)
-                            Text(entries[i].detail!, style: theme.textTheme.bodySmall),
+                          if (entries[i].detail != null) Text(entries[i].detail!, style: theme.textTheme.bodySmall),
                           if (entries[i].at != null)
                             Text(
                               shortDateTime(entries[i].at!),

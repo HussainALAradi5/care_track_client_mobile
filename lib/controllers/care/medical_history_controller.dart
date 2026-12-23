@@ -16,9 +16,8 @@ class MedicalHistoryController extends HistoryController<MedicalHistoryEntry> {
   Future<PageResult<MedicalHistoryEntry>> fetch(String hospitalId, PageRequest request) =>
       ref.read(clinicalHistoryServiceProvider).medical(hospitalId, patientId, request);
 
-  Future<void> add(CreateMedicalHistoryRequest request) => record(
-    (hospitalId) => ref.read(clinicalHistoryServiceProvider).recordMedical(hospitalId, patientId, request),
-  );
+  Future<void> add(CreateMedicalHistoryRequest request) =>
+      record((hospitalId) => ref.read(clinicalHistoryServiceProvider).recordMedical(hospitalId, patientId, request));
 }
 
 final medicalHistoryProvider = AsyncNotifierProvider.autoDispose

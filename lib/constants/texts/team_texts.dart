@@ -6,7 +6,8 @@ class TeamTexts {
   static const teamTitle = 'My team';
   static const teamSubtitle = 'The people who report to you, and the people who report to them.';
   static const teamEmpty = 'No one reports to you';
-  static const teamEmptyHint = "When you manage a department, or HR sets you as someone's manager, your team shows here.";
+  static const teamEmptyHint =
+      "When you manage a department, or HR sets you as someone's manager, your team shows here.";
   static String reports(int count) => count == 1 ? '1 report' : '$count reports';
 
   static const navDepartment = 'Department';

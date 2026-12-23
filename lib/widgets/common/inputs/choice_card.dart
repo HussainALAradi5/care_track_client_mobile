@@ -71,7 +71,10 @@ class ChoiceCard extends StatelessWidget {
                     children: [
                       Text(title, style: theme.textTheme.titleSmall?.copyWith(color: foreground)),
                       if (subtitle != null)
-                        Text(subtitle!, style: theme.textTheme.bodySmall?.copyWith(color: foreground.withValues(alpha: 0.75))),
+                        Text(
+                          subtitle!,
+                          style: theme.textTheme.bodySmall?.copyWith(color: foreground.withValues(alpha: 0.75)),
+                        ),
                     ],
                   ),
                 ),

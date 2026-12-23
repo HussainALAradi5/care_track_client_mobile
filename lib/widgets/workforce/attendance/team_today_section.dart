@@ -18,7 +18,8 @@ class TeamTodaySection extends StatelessWidget {
     final parts = [
       if (r.clockInAt != null) AttendanceTexts.inAt(timeOfDayLabel(r.clockInAt!.toLocal())),
       if (r.clockOutAt != null) AttendanceTexts.outAt(timeOfDayLabel(r.clockOutAt!.toLocal())),
-      if (r.clockInAt == null && r.expectedAt != null) AttendanceTexts.expected(timeOfDayLabel(r.expectedAt!.toLocal())),
+      if (r.clockInAt == null && r.expectedAt != null)
+        AttendanceTexts.expected(timeOfDayLabel(r.expectedAt!.toLocal())),
       ?r.leaveTypeName,
     ];
     return parts.isEmpty ? null : parts.join(' · ');

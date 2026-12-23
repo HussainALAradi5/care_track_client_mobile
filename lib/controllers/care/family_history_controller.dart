@@ -16,9 +16,8 @@ class FamilyHistoryController extends HistoryController<FamilyHistoryEntry> {
   Future<PageResult<FamilyHistoryEntry>> fetch(String hospitalId, PageRequest request) =>
       ref.read(clinicalHistoryServiceProvider).family(hospitalId, patientId, request);
 
-  Future<void> add(CreateFamilyHistoryRequest request) => record(
-    (hospitalId) => ref.read(clinicalHistoryServiceProvider).recordFamily(hospitalId, patientId, request),
-  );
+  Future<void> add(CreateFamilyHistoryRequest request) =>
+      record((hospitalId) => ref.read(clinicalHistoryServiceProvider).recordFamily(hospitalId, patientId, request));
 }
 
 final familyHistoryProvider = AsyncNotifierProvider.autoDispose

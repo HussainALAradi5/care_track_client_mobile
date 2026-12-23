@@ -49,7 +49,15 @@ void main() {
       'departmentName': 'ICU',
       'hospitalName': 'H',
       'reports': [
-        {'userId': 'u2', 'name': 'Junior', 'userType': null, 'positionName': null, 'departmentName': null, 'hospitalName': null, 'reports': const []},
+        {
+          'userId': 'u2',
+          'name': 'Junior',
+          'userType': null,
+          'positionName': null,
+          'departmentName': null,
+          'hospitalName': null,
+          'reports': const [],
+        },
       ],
     });
     expect(m.reports.single.name, 'Junior');
