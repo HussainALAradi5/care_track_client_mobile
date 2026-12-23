@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../constants/app_spacing.dart';
+import '../../../constants/texts/allergy_texts.dart';
 import '../../../constants/texts/history_texts.dart';
 import '../../../constants/visit_styles.dart';
 import '../../../controllers/care/family_history_controller.dart';
@@ -15,9 +16,10 @@ import '../../common/feedback/app_snack.dart';
 import '../../common/feedback/form_sheet.dart';
 import '../../common/feedback/paged_list.dart';
 import 'add_history_sheet.dart';
+import 'allergies/allergy_history.dart';
 import 'record_card.dart';
 
-/// The patient's medical and family history at this hospital, newest first, with Add to history.
+/// The patient's allergies, then their medical and family history at this hospital, newest first, with Add to history.
 class HistorySection extends ConsumerWidget {
   const HistorySection({super.key, required this.patientId});
 
@@ -37,6 +39,10 @@ class HistorySection extends ConsumerWidget {
       title: HistoryTexts.section,
       icon: Icons.history_rounded,
       children: [
+        Text(AllergyTexts.title, style: heading),
+        const SizedBox(height: AppSpacing.small),
+        AllergyHistory(patientId: patientId),
+        const SizedBox(height: AppSpacing.medium),
         Text(HistoryTexts.headings[HistoryKind.medical]!, style: heading),
         const SizedBox(height: AppSpacing.small),
         PagedList<MedicalHistoryEntry>(

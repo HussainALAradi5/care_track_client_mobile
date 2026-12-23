@@ -10,6 +10,7 @@ import '../../services/identity/sign_up_service.dart';
 import '../../services/api/api_client.dart';
 import '../../services/auth/auth_service.dart';
 import '../../services/auth/token_storage.dart';
+import '../../services/care/allergy_service.dart';
 import '../../services/care/appointment_service.dart';
 import '../../services/care/booking_service.dart';
 import '../../services/care/care_team_service.dart';
@@ -57,6 +58,7 @@ final bookingServiceProvider = Provider((ref) => BookingService(ref.watch(apiCli
 final appointmentServiceProvider = Provider((ref) => AppointmentService(ref.watch(apiClientProvider)));
 final visitServiceProvider = Provider((ref) => VisitService(ref.watch(apiClientProvider)));
 final clinicalHistoryServiceProvider = Provider((ref) => ClinicalHistoryService(ref.watch(apiClientProvider)));
+final allergyServiceProvider = Provider((ref) => AllergyService(ref.watch(apiClientProvider)));
 final roomCoverageServiceProvider = Provider((ref) => RoomCoverageService(ref.watch(apiClientProvider)));
 final staffHospitalServiceProvider = Provider((ref) => StaffHospitalService(ref.watch(apiClientProvider)));
 final leaveServiceProvider = Provider((ref) => LeaveService(ref.watch(apiClientProvider)));

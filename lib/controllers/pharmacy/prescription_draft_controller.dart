@@ -13,6 +13,7 @@ import '../../utilities/chat/client_key.dart';
 import '../../utilities/http/error_message.dart';
 import '../../utilities/http/refused_change.dart';
 import '../auth/auth_controller.dart';
+import '../care/patient_allergies_controller.dart';
 import '../care/visit_controller.dart';
 import '../care/visit_hospital_provider.dart';
 import '../core/service_providers.dart';
@@ -50,10 +51,13 @@ class PrescriptionDraftController extends Notifier<PrescriptionDraft> {
   void changeItem(int key, PrescriptionDraftItem Function(PrescriptionDraftItem item) change) =>
       state = state.copyWith(items: [for (final item in state.items) item.key == key ? change(item) : item]);
 
-  /// False, changing nothing, when another card already has this medicine.
+  /// False, changing nothing, when another card already has this medicine. Another medicine starts without a reason.
   bool chooseMedicine(int key, SearchOption medicine) {
     if (state.items.any((item) => item.key != key && item.medicine?.id == medicine.id)) return false;
-    changeItem(key, (item) => item.copyWith(medicine: medicine));
+    changeItem(
+      key,
+      (item) => item.copyWith(medicine: medicine, allergyReason: item.medicine?.id == medicine.id ? null : ''),
+    );
     return true;
   }
 
@@ -63,7 +67,7 @@ class PrescriptionDraftController extends Notifier<PrescriptionDraft> {
   }
 
   /// Sends the list the doctor confirmed. Every try carries the draft's one key, so a prescription whose answer was
-  /// lost is not saved twice. A refusal loads the visit again, so the next try has its latest version.
+  /// lost is not saved twice. A refusal loads the visit and the allergies again, so the next try has the latest.
   Future<void> send(PrescriptionDraft confirmed) async {
     final hospitalId = ref.read(visitHospitalIdProvider);
     final session = ref.read(visitProvider(appointmentId)).value?.session;
@@ -77,7 +81,10 @@ class PrescriptionDraftController extends Notifier<PrescriptionDraft> {
       () async {
         if (!ref.mounted) return;
         ref.invalidate(visitPrescriptionsProvider(session.id));
-        await ref.read(visitProvider(appointmentId).notifier).reload();
+        await Future.wait([
+          ref.read(visitProvider(appointmentId).notifier).reload(),
+          ref.read(patientAllergiesProvider(session.patientId).notifier).reload(),
+        ]);
       },
     );
     if (!ref.mounted) return;

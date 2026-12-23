@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/texts/prescription_texts.dart';
 import '../../../controllers/pharmacy/prescription_draft_controller.dart';
-import 'allergy_reminder.dart';
+import '../../care/visit/allergies/allergy_line.dart';
 import 'medicine_fields_card.dart';
 
-/// The first step: a card for each medicine, up to the server's limit.
+/// The first step: the patient's allergies, then a card for each medicine, up to the server's limit.
 class PrescribeMedicinesStep extends ConsumerWidget {
   const PrescribeMedicinesStep({super.key, required this.appointmentId, required this.patientId});
 
@@ -20,7 +20,7 @@ class PrescribeMedicinesStep extends ConsumerWidget {
     return ListView(
       padding: AppSpacing.page,
       children: [
-        AllergyReminder(patientId: patientId),
+        AllergyLine(patientId: patientId, alwaysLinked: true),
         for (final (index, item) in draft.items.indexed)
           Padding(
             key: ValueKey(item.key),

@@ -12,6 +12,7 @@ import '../../../validations/pharmacy/prescription_amounts.dart';
 import '../../common/inputs/long_text_field.dart';
 import '../../common/inputs/number_field.dart';
 import '../../common/inputs/search_select_field.dart';
+import 'medicine_allergy_result.dart';
 
 /// One medicine of the form: which one, and how to take it. What is typed goes straight to the draft.
 class MedicineFieldsCard extends ConsumerStatefulWidget {
@@ -102,6 +103,8 @@ class _MedicineFieldsCardState extends ConsumerState<MedicineFieldsCard> {
             onChanged: _choose,
             errorText: _repeated ? PrescriptionTexts.alreadyOnList : null,
           ),
+          if (widget.item.medicine != null)
+            MedicineAllergyResultView(appointmentId: widget.appointmentId, item: widget.item),
           _text(_dose, PrescriptionTexts.dose, PrescriptionRules.doseMax, (v) => _change((i) => i.copyWith(dose: v))),
           _text(
             _route,

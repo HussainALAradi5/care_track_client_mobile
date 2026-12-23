@@ -7,6 +7,8 @@ class PrescriptionItemRequest {
     required this.frequency,
     required this.durationDays,
     required this.quantity,
+    this.allergyReason = '',
+    this.allergyIds = const [],
   });
 
   final String medicineId;
@@ -16,6 +18,12 @@ class PrescriptionItemRequest {
   final int durationDays;
   final num quantity;
 
+  /// Why it is needed despite an allergy; sent only when there is one.
+  final String allergyReason;
+
+  /// The matching allergies the doctor saw when writing it; it covers no others.
+  final List<String> allergyIds;
+
   Map<String, dynamic> toJson() => {
     'medicineId': medicineId,
     'dose': dose.trim(),
@@ -23,5 +31,6 @@ class PrescriptionItemRequest {
     'frequency': frequency.trim(),
     'durationDays': durationDays,
     'quantity': quantity,
+    if (allergyReason.trim().isNotEmpty) ...{'allergyReason': allergyReason.trim(), 'allergyIds': allergyIds},
   };
 }

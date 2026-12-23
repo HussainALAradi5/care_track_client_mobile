@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/app_spacing.dart';
+import '../../constants/texts/allergy_texts.dart';
 import '../../constants/texts/prescription_texts.dart';
 import '../../enums/pharmacy/prescription_status.dart';
 import '../../models/pharmacy/prescription.dart';
@@ -8,9 +9,12 @@ import '../care/visit/record_card.dart';
 
 /// Each medicine of a prescription and how to take it; while it is partly collected, also what was given and is left.
 class PrescriptionMedicines extends StatelessWidget {
-  const PrescriptionMedicines({super.key, required this.prescription});
+  const PrescriptionMedicines({super.key, required this.prescription, this.forStaff = false});
 
   final Prescription prescription;
+
+  /// Also shows why the doctor prescribed a medicine despite an allergy.
+  final bool forStaff;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -27,6 +31,7 @@ class PrescriptionMedicines extends StatelessWidget {
             PrescriptionTexts.supply(item.durationDays, item.quantity),
             if (prescription.status == PrescriptionStatus.partiallyCollected)
               PrescriptionTexts.collected(item.collectedQuantity, item.remainingQuantity),
+            if (item.allergyReason case final reason? when forStaff) AllergyTexts.prescribedAnyway(reason),
           ],
         ),
     ],

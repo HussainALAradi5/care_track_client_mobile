@@ -6,8 +6,10 @@ import 'package:care_track_client_mobile/controllers/auth/auth_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/family_history_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/handover_candidates_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/medical_history_controller.dart';
+import 'package:care_track_client_mobile/controllers/care/my_allergies_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/my_visit_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/my_visit_treatments_controller.dart';
+import 'package:care_track_client_mobile/controllers/care/patient_allergies_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/treatment_type_search.dart';
 import 'package:care_track_client_mobile/controllers/care/visit_controller.dart';
 import 'package:care_track_client_mobile/controllers/care/visit_summary_draft_controller.dart';
@@ -26,6 +28,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../support/allergy_json.dart';
 import '../../support/api_harness.dart';
 import '../../support/prescription_json.dart';
 import '../../support/visit_server.dart';
@@ -83,6 +86,7 @@ void main() {
         '/patients/me/hospitals' => pageOf([
           {'id': 'h1', 'code': 'H1', 'name': 'Dev Hospital', 'timeZone': 'Asia/Baghdad'},
         ]),
+        '/hospitals/h1/patients/u2/allergies' => allergyOverviewJson([allergyJson()]),
         '/patients/me/prescriptions' => pageOf([prescriptionJson()]),
         '/patients/me/prescriptions/rx1' => prescriptionJson(),
         medicalPath => pageOf([medicalJson(id: 'm${r.queryParameters['page']}')], hasNext: true),
@@ -120,6 +124,8 @@ void main() {
       ..listen(handoverCandidatesProvider('s1'), (_, _) {})
       ..listen(medicalHistoryProvider('p1'), (_, _) {})
       ..listen(familyHistoryProvider('p1'), (_, _) {})
+      ..listen(patientAllergiesProvider('p1'), (_, _) {})
+      ..listen(myAllergiesProvider, (_, _) {})
       ..listen(myRoomsProvider, (_, _) {})
       ..listen(visitDocumentsProvider('a1'), (_, _) {})
       ..listen(myVisitProvider('a1'), (_, _) {})
@@ -146,6 +152,8 @@ void main() {
     expect(c.read(handoverCandidatesProvider('s1')).value, hasLength(1));
     expect(c.read(medicalHistoryProvider('p1')).value?.items, hasLength(1));
     expect(c.read(familyHistoryProvider('p1')).value?.items, hasLength(1));
+    expect(c.read(patientAllergiesProvider('p1')).value, isNotNull);
+    expect(c.read(myAllergiesProvider).value, isNotNull);
     expect(c.read(myRoomsProvider).value, hasLength(1));
     expect(c.read(myVisitProvider('a1')).value, isNotNull);
     expect(c.read(myVisitTreatmentsProvider('s1')).value?.items, hasLength(1));
@@ -157,6 +165,8 @@ void main() {
     expect(c.read(handoverCandidatesProvider('s1')).value, isEmpty);
     expect(c.read(medicalHistoryProvider('p1')).value?.items, isEmpty);
     expect(c.read(familyHistoryProvider('p1')).value?.items, isEmpty);
+    expect(c.read(patientAllergiesProvider('p1')).value, isNull);
+    expect(c.read(myAllergiesProvider).value, isNull);
     expect(c.read(myRoomsProvider).value, isEmpty);
     expect(c.read(visitDocumentsProvider('a1')).value, isEmpty);
     expect(c.read(myVisitProvider('a1')).value, isNull);

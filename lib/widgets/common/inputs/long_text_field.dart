@@ -10,6 +10,7 @@ class LongTextField extends StatelessWidget {
     required this.onChanged,
     this.minLines = 2,
     this.maxLines = 6,
+    this.helper,
   });
 
   final TextEditingController controller;
@@ -18,6 +19,7 @@ class LongTextField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final int minLines;
   final int maxLines;
+  final String? helper;
 
   @override
   Widget build(BuildContext context) => TextField(
@@ -26,7 +28,7 @@ class LongTextField extends StatelessWidget {
     maxLines: maxLines,
     maxLength: maxLength,
     textCapitalization: TextCapitalization.sentences,
-    decoration: InputDecoration(labelText: label, alignLabelWithHint: true),
+    decoration: InputDecoration(labelText: label, helperText: helper, alignLabelWithHint: true),
     onChanged: onChanged,
   );
 }

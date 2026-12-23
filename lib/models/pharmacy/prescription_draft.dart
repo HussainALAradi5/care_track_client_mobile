@@ -15,6 +15,10 @@ class PrescriptionDraft {
   bool get canAdd => items.length < PrescriptionRules.maxMedicines;
   bool get canRemove => items.length > 1;
 
+  /// Without the reasons of medicines that no longer match: one the doctor can't see any more must not be sent.
+  PrescriptionDraft keepingReasons(bool Function(PrescriptionDraftItem item) isMatch) =>
+      copyWith(items: [for (final item in items) isMatch(item) ? item : item.copyWith(allergyReason: '')]);
+
   PrescriptionDraft copyWith({List<PrescriptionDraftItem>? items, bool? keySpent}) =>
       PrescriptionDraft(requestKey: requestKey, items: items ?? this.items, keySpent: keySpent ?? this.keySpent);
 }

@@ -26,7 +26,8 @@ class Failure {
   final String code;
 }
 
-/// Answers every call from [respond]; a [Failure] becomes an ApiError body with its status.
+/// Answers every call from [respond], once a Future it gives completes; a [Failure] becomes an ApiError body with its
+/// status.
 class FakeServer implements HttpClientAdapter {
   FakeServer(this.respond);
 
@@ -42,7 +43,8 @@ class FakeServer implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options);
-    final answer = respond(options);
+    final given = respond(options);
+    final Object? answer = given is Future<Object?> ? await given : given;
     final failure = answer is Failure ? answer : null;
     if (answer is Uint8List) return ResponseBody.fromBytes(answer, 200);
     return ResponseBody.fromString(

@@ -14,6 +14,7 @@ class PrescriptionItem {
     required this.quantity,
     required this.collectedQuantity,
     required this.remainingQuantity,
+    this.allergyReason,
   });
 
   final String id;
@@ -30,6 +31,9 @@ class PrescriptionItem {
   final num collectedQuantity;
   final num remainingQuantity;
 
+  /// Why the doctor prescribed it despite an allergy. For staff only: the server leaves it empty for the patient.
+  final String? allergyReason;
+
   factory PrescriptionItem.fromJson(Map<String, dynamic> json) => PrescriptionItem(
     id: json['id'] as String,
     medicineName: json['medicineName'] as String,
@@ -42,5 +46,6 @@ class PrescriptionItem {
     quantity: json['quantity'] as num,
     collectedQuantity: json['collectedQuantity'] as num,
     remainingQuantity: json['remainingQuantity'] as num,
+    allergyReason: json['allergyReason'] as String?,
   );
 }

@@ -6,6 +6,7 @@ class HistoryTexts {
   const HistoryTexts._();
 
   static const section = 'History';
+  static const open = 'Open history';
   static const empty = 'No history recorded yet';
   static const add = 'Add to history';
   static const added = 'Added to the history.';
