@@ -12,6 +12,8 @@ class CommonTexts {
   static const signOut = 'Sign out';
   static const signInIntro = 'Sign in with your hospital account to see and book your visits.';
   static const signInFailed = 'Sign-in did not complete. Please try again.';
+  static String tooManyRequests(int seconds) =>
+      'Too many requests. Try again in $seconds ${seconds == 1 ? 'second' : 'seconds'}.';
   static const keep = 'Keep it';
   static const close = 'Close';
   static const toggleTheme = 'Switch light or dark theme';
@@ -24,6 +26,7 @@ class CommonTexts {
   static const navVisits = 'Visits';
 
   static const errorCodes = <String, String>{
+    'RATE_LIMITED': 'Too many requests. Try again in a moment.',
     'SCHEDULING_NOT_READY': 'This hospital does not take online bookings yet.',
     'BOOKING_INTERVAL_INVALID': 'Choose a future time of at most two hours.',
     'CLINICIAN_NOT_ASSIGNED': 'This doctor is not on your care team any more.',

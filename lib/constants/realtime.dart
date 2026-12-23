@@ -7,7 +7,6 @@ class Realtime {
   static const chatQueue = '/user/queue/chat';
   static const chatErrorsQueue = '/user/queue/chat-errors';
   static const chatSend = '/app/chat/send';
-  static const chatEdit = '/app/chat/edit';
   static const chatDelete = '/app/chat/delete';
   static const chatReact = '/app/chat/react';
   static const chatTyping = '/app/chat/typing';

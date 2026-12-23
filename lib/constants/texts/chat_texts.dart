@@ -25,6 +25,8 @@ class ChatTexts {
   static const noRecipients = 'Nobody in this conversation can receive messages now.';
   static const duplicateKey = 'This message could not be sent. Please write it again.';
   static const notAtHospital = 'You are not part of this hospital.';
+  static String waiting(int seconds) =>
+      'You are sending very fast. Your message goes out in $seconds ${seconds == 1 ? 'second' : 'seconds'}.';
   static const errors = {
     'CHAT_NO_ACTIVE_RECIPIENT': noRecipients,
     'CHAT_IDEMPOTENCY_CONFLICT': duplicateKey,

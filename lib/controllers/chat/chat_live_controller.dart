@@ -6,6 +6,7 @@ import '../../models/chat/chat_message.dart';
 import '../../models/chat/chat_reaction.dart';
 import '../../models/chat/chat_receipt.dart';
 import '../../constants/texts/chat_texts.dart';
+import '../../constants/texts/common_texts.dart';
 import '../../utilities/http/error_message.dart';
 import '../../models/ui/app_toast.dart';
 import '../auth/auth_controller.dart';
@@ -40,11 +41,25 @@ final chatLiveProvider = Provider<void>((ref) {
 });
 
 /// The server refused a live action; only its code comes back. A refused send then falls back to REST on its own
-/// timeout, and is marked failed only if REST refuses it too.
+/// timeout, and is marked failed only if REST refuses it too. One that only came too fast waits as long as the server says.
 void _refused(Ref ref, Map<String, dynamic> frame) {
   final code = frame['code'] as String? ?? '';
-  ref.read(appToastProvider.notifier).show(AppToast(message: ChatTexts.errors[code] ?? messageForCode(code)));
+  final clientKey = frame['clientKey'] as String?;
+  final seconds = frame['retryAfterSeconds'] as int?;
+  if (clientKey != null && seconds != null && _waits(ref, clientKey, seconds)) return;
+  ref
+      .read(appToastProvider.notifier)
+      .show(
+        AppToast(
+          message:
+              ChatTexts.errors[code] ?? (seconds == null ? messageForCode(code) : CommonTexts.tooManyRequests(seconds)),
+        ),
+      );
 }
+
+/// The frame names only the message, so each living thread is asked for it, also one no longer on screen.
+bool _waits(Ref ref, String clientKey, int seconds) =>
+    ref.read(openChatThreadsProvider).any((id) => ref.read(chatThreadProvider(id).notifier).wait(clientKey, seconds));
 
 void _receive(Ref ref, Map<String, dynamic> frame) {
   final type = ChatEventType.fromWire(frame['type'] as String);

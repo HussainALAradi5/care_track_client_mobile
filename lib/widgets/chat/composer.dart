@@ -50,7 +50,8 @@ class _ComposerState extends State<Composer> {
   void _send() {
     final text = _controller.text.trim();
     if (widget.blocked || (text.isEmpty && !widget.canSendEmpty)) return;
-    _controller.clear();
+    // An edited text stays until the server has accepted it; leaving the edit then empties the box.
+    if (widget.editingText == null) _controller.clear();
     widget.onSend(text);
   }
 

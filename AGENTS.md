@@ -8,7 +8,7 @@
 - Docs: `../caretrack-docs`; read the pages of what you change first, and update them in the same change. Current phase: `../caretrack-docs/phases/`
 - Roles: platform administrator, doctor, nurse, scheduler, pharmacist, accountant, HR, patient
 - Skills: D:/IT/reusable-fullstack-skills (shared, web-mobile); skills in <group>/skills, task prompts in <group>/prompts/tasks; if your tool didn't load a skill, read its SKILL.md there
-- CI: off (local checks)
+- CI: pull requests only
 
 ## Always
 

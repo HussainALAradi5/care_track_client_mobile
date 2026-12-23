@@ -32,6 +32,7 @@ class FakeServer implements HttpClientAdapter {
     // Reading what is sent makes the upload report its progress.
     await requestStream?.drain<void>();
     final answer = await respond(options);
+    if (answer is ResponseBody) return answer;
     if (answer is Uint8List) return ResponseBody.fromBytes(answer, 200);
     return ResponseBody.fromString(
       jsonEncode(answer),
@@ -84,10 +85,14 @@ class RecordingChannel extends FakeChannel {
 
   final bool up;
   final published = <String, Map<String, dynamic>>{};
+  final sent = <Map<String, dynamic>>[];
 
   @override
   bool publish(String destination, Map<String, dynamic> body) {
-    if (up) published[destination] = body;
+    if (up) {
+      published[destination] = body;
+      sent.add(body);
+    }
     return up;
   }
 }

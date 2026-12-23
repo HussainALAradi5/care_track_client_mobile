@@ -70,6 +70,16 @@ void main() {
     expect(await signOutsAfterProfileFails(offline), 0);
   });
 
+  test('too many requests at start-up keeps the stored sign-in', () async {
+    final options = RequestOptions(path: '/me');
+    final tooMany = DioException(
+      requestOptions: options,
+      type: DioExceptionType.badResponse,
+      response: Response(requestOptions: options, statusCode: 429),
+    );
+    expect(await signOutsAfterProfileFails(tooMany), 0);
+  });
+
   test('an account the server refuses is signed out', () async {
     final options = RequestOptions(path: '/me');
     final refused = DioException(

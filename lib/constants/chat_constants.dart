@@ -22,6 +22,9 @@ class ChatConstants {
   /// A live send without its echo after this long is sent over REST with the same key, which cannot duplicate.
   static const ackTimeout = Duration(seconds: 4);
 
+  /// A message refused for too many requests goes out again by itself at most this often.
+  static const maxWaits = 3;
+
   /// At most one typing frame in this window; "stopped" after this pause; an indicator with no refresh goes after this.
   static const typingThrottle = Duration(seconds: 3);
   static const typingIdle = Duration(seconds: 4);

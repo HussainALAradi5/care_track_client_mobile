@@ -27,14 +27,15 @@ mixin ChatThreadActions on Notifier<ChatThreadState> {
     );
   }
 
-  /// Live when the channel is up, in which case the frame brings the change back; over REST otherwise.
+  /// Always over REST: only its answer says whether the new text was accepted, and until then the composer keeps it.
   Future<void> edit(ChatMessage message, String text) async {
-    setEditing(null);
-    final body = {'conversationId': conversationId, 'messageId': message.id, 'text': text};
-    if (ref.read(realtimeChannelProvider).publish(Realtime.chatEdit, body)) return;
-    applyEdited(await ref.read(chatServiceProvider).edit(conversationId, message.id, text));
+    final edited = await ref.read(chatServiceProvider).edit(conversationId, message.id, text);
+    if (!ref.mounted) return;
+    applyEdited(edited);
+    if (state.editing?.id == message.id) setEditing(null);
   }
 
+  /// Live when the channel is up, in which case the frame brings the change back; over REST otherwise.
   Future<void> remove(ChatMessage message) async {
     final body = {'conversationId': conversationId, 'messageId': message.id};
     if (ref.read(realtimeChannelProvider).publish(Realtime.chatDelete, body)) return;
