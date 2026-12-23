@@ -70,7 +70,7 @@ void main() {
     final server = await pumpFinished(tester, finishedVisit());
     expect(find.text('Nothing prescribed yet'), findsOneWidget);
     await openForm(tester);
-    expect(find.text("Check the patient's allergies"), findsOneWidget);
+    expect(find.text('No known allergies'), findsOneWidget);
     expect(tester.widget<FilledButton>(filled('Check the list')).onPressed, isNull);
 
     await tester.tap(find.text('Choose a medicine'));
@@ -219,7 +219,7 @@ void main() {
     expect(filled('Check the list'), findsOneWidget);
   });
 
-  testWidgets('the reminder opens the history over the form', (tester) async {
+  testWidgets('the allergies open the history over the form', (tester) async {
     await pumpFinished(tester, finishedVisit());
     await openForm(tester);
     await tester.tap(find.text('Open history'));

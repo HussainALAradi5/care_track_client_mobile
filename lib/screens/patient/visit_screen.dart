@@ -6,8 +6,10 @@ import '../../constants/app_spacing.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/my_visit_texts.dart';
 import '../../constants/texts/prescription_texts.dart';
+import '../../controllers/care/my_allergies_controller.dart';
 import '../../controllers/care/my_visit_controller.dart';
 import '../../controllers/care/my_visit_treatments_controller.dart';
+import '../../widgets/care/visit/allergies/my_allergies.dart';
 import '../../widgets/care/visit/my_visit_details.dart';
 import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/feedback/async_body.dart';
@@ -22,6 +24,7 @@ class MyVisitScreen extends ConsumerWidget {
 
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
     try {
+      ref.invalidate(myAllergiesProvider);
       ref.invalidate(myVisitTreatmentsProvider);
       ref.invalidate(myVisitProvider(appointmentId));
       await ref.read(myVisitProvider(appointmentId).future);
@@ -46,6 +49,8 @@ class MyVisitScreen extends ConsumerWidget {
             MyVisitDetails(session: session)
           else
             const EmptyState(icon: Icons.medical_services_rounded, title: MyVisitTexts.inProgress),
+          const SizedBox(height: AppSpacing.medium),
+          const MyAllergies(),
           const SizedBox(height: AppSpacing.medium),
           if (session?.isFinished ?? false) ...[
             OutlinedButton.icon(

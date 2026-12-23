@@ -13,9 +13,6 @@ class PrescriptionTexts {
   static const nothingPrescribed = 'Nothing prescribed yet';
 
   static const prescribe = 'Prescribe';
-  static const checkAllergies = "Check the patient's allergies";
-  static const checkAllergiesHint = 'Nothing checks them automatically.';
-  static const openHistory = 'Open history';
   static String medicineNumber(int number) => 'Medicine $number';
   static const medicine = 'Medicine';
   static const chooseMedicine = 'Choose a medicine';

@@ -1,6 +1,7 @@
 import 'package:care_track_client_mobile/constants/permission_codes.dart';
 import 'package:dio/dio.dart';
 
+import 'allergy_json.dart';
 import 'api_harness.dart';
 import 'prescription_json.dart';
 
@@ -19,6 +20,12 @@ const cancelPrescriptionPath = '/hospitals/h1/prescriptions/rx1/cancel';
 const medicinesPath = '/hospitals/h1/medicines';
 const medicalPath = '/hospitals/h1/patients/p1/medical-history';
 const familyPath = '/hospitals/h1/patients/p1/family-history';
+const allergiesPath = '/hospitals/h1/patients/p1/allergies';
+const noneKnownPath = '$allergiesPath/none-known';
+const closeAllergyPath = '$allergiesPath/al1/close';
+const allergyCheckPath = '$prescriptionsPath/allergy-check';
+const ingredientsPath = '/hospitals/h1/ingredients';
+const ingredientGroupsPath = '/hospitals/h1/ingredient-groups';
 
 /// Inside the visit and the room's planned time.
 final visitNow = DateTime.utc(2026, 11, 5, 9, 5);
@@ -161,6 +168,16 @@ class VisitServer {
   List<Map<String, dynamic>> candidates = [];
   final treatments = <Map<String, dynamic>>[];
   List<Map<String, dynamic>> prescriptions = [];
+  List<Map<String, dynamic>> allergies = [];
+
+  /// Whether somebody confirmed that no allergies are known.
+  bool asked = true;
+
+  /// The results that are not NO_MATCH, by medicine id.
+  final checks = <String, Map<String, dynamic>>{};
+
+  /// The next allergy is saved, but its answer never arrives.
+  bool loseAnswer = false;
   final refuse = <String, Failure>{};
   bool offline = false;
 
@@ -195,15 +212,51 @@ class VisitServer {
       medicalPath when posting => medicalJson(id: 'm2', condition: (r.data as Map)['condition'] as String),
       medicalPath => pageOf([medicalJson()]),
       familyPath => pageOf([familyJson()]),
+      allergiesPath when posting => _recordAllergy(r),
+      allergiesPath => allergyOverviewJson(allergies, asked: asked),
+      noneKnownPath => allergyOverviewJson(allergies, asked: asked = true),
+      closeAllergyPath => _closeAllergy((r.data as Map<String, dynamic>)['reason'] as String),
+      allergyCheckPath => [
+        for (final id in (r.data as Map<String, dynamic>)['medicineIds'] as List)
+          checks[id] ?? medicineAllergyJson(medicineId: id as String),
+      ],
+      ingredientsPath => pageOf([
+        {'id': 'in1', 'name': 'Amoxicillin', 'groupId': 'g1', 'groupName': 'Penicillins'},
+      ]),
+      ingredientGroupsPath => pageOf([
+        {'id': 'g1', 'name': 'Penicillins'},
+      ]),
       _ => pageOf(const []),
     };
+  }
+
+  Map<String, dynamic> _recordAllergy(RequestOptions r) {
+    final body = r.data as Map<String, dynamic>;
+    final name = body['writtenName'] as String? ?? (body['groupId'] == null ? 'Amoxicillin' : 'Penicillins');
+    final added = allergyJson(name: name, reaction: body['reaction'] as String?, severity: body['severity'] as String);
+    allergies = [added];
+    asked = false;
+    if (loseAnswer) {
+      loseAnswer = false;
+      throw DioException(requestOptions: r, type: DioExceptionType.connectionError);
+    }
+    return added;
+  }
+
+  Map<String, dynamic> _closeAllergy(String reason) {
+    asked = false;
+    return (allergies = [allergyJson(closeReason: reason)]).first;
   }
 
   Map<String, dynamic> _prescribe(Map<String, dynamic> body) {
     final issued = prescriptionJson(
       items: [
         for (final item in body['items'] as List)
-          prescriptionItemJson(id: 'i-${(item as Map)['medicineId']}', quantity: item['quantity'] as num),
+          prescriptionItemJson(
+            id: 'i-${(item as Map)['medicineId']}',
+            quantity: item['quantity'] as num,
+            allergyReason: item['allergyReason'] as String?,
+          ),
       ],
     );
     prescriptions = [issued, ...prescriptions];

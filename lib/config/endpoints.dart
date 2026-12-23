@@ -87,8 +87,16 @@ class Endpoints {
       '/hospitals/$hospitalId/patients/$patientId/medical-history';
   static String familyHistory(String hospitalId, String patientId) =>
       '/hospitals/$hospitalId/patients/$patientId/family-history';
+  static String allergies(String hospitalId, String patientId) =>
+      '/hospitals/$hospitalId/patients/$patientId/allergies';
+  static String noKnownAllergies(String hospitalId, String patientId) =>
+      '${allergies(hospitalId, patientId)}/none-known';
+  static String closeAllergy(String hospitalId, String patientId, String allergyId) =>
+      '${allergies(hospitalId, patientId)}/$allergyId/close';
   static String sessionPrescriptions(String hospitalId, String sessionId) =>
       '${_session(hospitalId, sessionId)}/prescriptions';
+  static String allergyCheck(String hospitalId, String sessionId) =>
+      '${sessionPrescriptions(hospitalId, sessionId)}/allergy-check';
   static String myRoomsToday(String hospitalId) => '/hospitals/$hospitalId/clinicians/me/room-coverages/today';
   static String roomCheckIn(String hospitalId, String coverageId) =>
       '/hospitals/$hospitalId/room-coverages/$coverageId/check-in';
@@ -132,6 +140,8 @@ class Endpoints {
   static String cancelPrescription(String hospitalId, String prescriptionId) =>
       '/hospitals/$hospitalId/prescriptions/$prescriptionId/cancel';
   static String medicines(String hospitalId) => '/hospitals/$hospitalId/medicines';
+  static String ingredients(String hospitalId) => '/hospitals/$hospitalId/ingredients';
+  static String ingredientGroups(String hospitalId) => '/hospitals/$hospitalId/ingredient-groups';
   static const myPrescriptions = '/patients/me/prescriptions';
   static String myPrescription(String prescriptionId) => '$myPrescriptions/$prescriptionId';
 

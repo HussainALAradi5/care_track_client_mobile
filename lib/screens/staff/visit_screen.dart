@@ -6,6 +6,7 @@ import '../../constants/permission_codes.dart';
 import '../../constants/texts/visit_texts.dart';
 import '../../controllers/care/family_history_controller.dart';
 import '../../controllers/care/medical_history_controller.dart';
+import '../../controllers/care/patient_allergies_controller.dart';
 import '../../controllers/care/visit_controller.dart';
 import '../../controllers/care/visit_treatments_controller.dart';
 import '../../controllers/documents/visit_documents_controller.dart';
@@ -13,6 +14,7 @@ import '../../controllers/pharmacy/visit_prescriptions_controller.dart';
 import '../../controllers/workforce/my_rooms_controller.dart';
 import '../../enums/care/appointment_status.dart';
 import '../../models/care/visit.dart';
+import '../../widgets/care/visit/allergies/allergy_line.dart';
 import '../../widgets/care/visit/documents_section.dart';
 import '../../widgets/care/visit/history_section.dart';
 import '../../widgets/care/visit/visit_action_bar.dart';
@@ -25,8 +27,8 @@ import '../../widgets/pharmacy/prescriptions_section.dart';
 
 const _arrived = {AppointmentStatus.checkedIn, AppointmentStatus.inProgress, AppointmentStatus.completed};
 
-/// One visit from entering the room to the finished summary: header, Visit, History, Documents and Prescriptions on one
-/// page, and the current step's main action fixed at the bottom.
+/// One visit from entering the room to the finished summary: header, allergies, Visit, History, Documents and
+/// Prescriptions on one page, and the current step's main action fixed at the bottom.
 class VisitScreen extends ConsumerWidget {
   const VisitScreen({super.key, required this.appointmentId});
 
@@ -36,6 +38,7 @@ class VisitScreen extends ConsumerWidget {
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
     ref.invalidate(myRoomsProvider);
     ref.invalidate(visitTreatmentsProvider);
+    ref.invalidate(patientAllergiesProvider);
     ref.invalidate(medicalHistoryProvider);
     ref.invalidate(familyHistoryProvider);
     ref.invalidate(visitDocumentsProvider(appointmentId));
@@ -71,6 +74,8 @@ class VisitScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           VisitHeader(visit: v),
+                          const SizedBox(height: AppSpacing.medium),
+                          AllergyLine(patientId: v.patientId),
                           const SizedBox(height: AppSpacing.medium),
                           VisitSection(appointmentId: appointmentId, visit: v),
                           const SizedBox(height: AppSpacing.medium),

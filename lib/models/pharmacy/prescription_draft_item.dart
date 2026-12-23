@@ -12,6 +12,8 @@ class PrescriptionDraftItem {
     this.frequency = '',
     this.days = '',
     this.amount = '',
+    this.allergyReason = '',
+    this.allergyIds = const [],
   });
 
   final int key;
@@ -21,6 +23,12 @@ class PrescriptionDraftItem {
   final String frequency;
   final String days;
   final String amount;
+
+  /// Why it is needed although it matches an allergy.
+  final String allergyReason;
+
+  /// The matching allergies on screen when the reason was written or confirmed.
+  final List<String> allergyIds;
 
   bool get isComplete =>
       medicine != null &&
@@ -38,6 +46,8 @@ class PrescriptionDraftItem {
     frequency: frequency,
     durationDays: parseDays(days)!,
     quantity: parseAmount(amount)!,
+    allergyReason: allergyReason,
+    allergyIds: allergyIds,
   );
 
   PrescriptionDraftItem copyWith({
@@ -47,6 +57,8 @@ class PrescriptionDraftItem {
     String? frequency,
     String? days,
     String? amount,
+    String? allergyReason,
+    List<String>? allergyIds,
   }) => PrescriptionDraftItem(
     key: key,
     medicine: medicine ?? this.medicine,
@@ -55,5 +67,7 @@ class PrescriptionDraftItem {
     frequency: frequency ?? this.frequency,
     days: days ?? this.days,
     amount: amount ?? this.amount,
+    allergyReason: allergyReason ?? this.allergyReason,
+    allergyIds: allergyIds ?? this.allergyIds,
   );
 }

@@ -4,6 +4,7 @@ Map<String, dynamic> prescriptionItemJson({
   String name = 'Paracetamol',
   num quantity = 10,
   num collected = 0,
+  String? allergyReason,
 }) => {
   'id': id,
   'code': 'RXI-1',
@@ -19,6 +20,7 @@ Map<String, dynamic> prescriptionItemJson({
   'collectedQuantity': collected,
   'remainingQuantity': quantity - collected,
   'isCollected': collected >= quantity,
+  'allergyReason': allergyReason,
 };
 
 /// PrescriptionDto as the server sends it.
