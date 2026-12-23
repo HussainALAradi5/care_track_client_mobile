@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 
 import '../../config/endpoints.dart';
@@ -25,10 +23,8 @@ class ChatService {
 
   final ApiClient _api;
 
-  Future<PageResult<Conversation>> conversations(PageRequest request) async => PageResult.fromJson(
-    await _api.get(Endpoints.chatConversations, query: request.toQuery()),
-    Conversation.fromJson,
-  );
+  Future<PageResult<Conversation>> conversations(PageRequest request) async =>
+      PageResult.fromJson(await _api.get(Endpoints.chatConversations, query: request.toQuery()), Conversation.fromJson);
 
   Future<Conversation> conversation(String id) async =>
       Conversation.fromJson(await _api.get(Endpoints.chatConversation(id)));
@@ -41,22 +37,28 @@ class ChatService {
   );
 
   /// [body] is the same payload the live channel carries; [clientKey] travels as the Idempotency-Key.
-  Future<ChatMessage> send(String conversationId, {required Map<String, dynamic> body, required String clientKey}) async =>
-      ChatMessage.fromJson(
-        await _api.post(
-          Endpoints.chatMessages(conversationId),
-          body: body,
-          headers: {ChatConstants.idempotencyHeader: clientKey},
-        ),
-      );
+  Future<ChatMessage> send(
+    String conversationId, {
+    required Map<String, dynamic> body,
+    required String clientKey,
+  }) async => ChatMessage.fromJson(
+    await _api.post(
+      Endpoints.chatMessages(conversationId),
+      body: body,
+      headers: {ChatConstants.idempotencyHeader: clientKey},
+    ),
+  );
 
-  Future<Conversation> start({required String hospitalId, required ConversationKind kind, String? targetUserId}) async =>
-      Conversation.fromJson(
-        await _api.post(
-          Endpoints.chatConversations,
-          body: {'hospitalId': hospitalId, 'kind': kind.wire, 'targetUserId': targetUserId},
-        ),
-      );
+  Future<Conversation> start({
+    required String hospitalId,
+    required ConversationKind kind,
+    String? targetUserId,
+  }) async => Conversation.fromJson(
+    await _api.post(
+      Endpoints.chatConversations,
+      body: {'hospitalId': hospitalId, 'kind': kind.wire, 'targetUserId': targetUserId},
+    ),
+  );
 
   Future<List<ChatHospital>> hospitals() async => [
     for (final h in await _api.getList(Endpoints.chatHospitals)) ChatHospital.fromJson(h as Map<String, dynamic>),
@@ -73,9 +75,8 @@ class ChatService {
   Future<Conversation> hide(String conversationId, bool hidden) async =>
       Conversation.fromJson(await _api.put(Endpoints.chatHide(conversationId), body: {'hidden': hidden}));
 
-  Future<ChatMessage> edit(String conversationId, String messageId, String text) async => ChatMessage.fromJson(
-    await _api.put(Endpoints.chatMessage(conversationId, messageId), body: {'text': text}),
-  );
+  Future<ChatMessage> edit(String conversationId, String messageId, String text) async =>
+      ChatMessage.fromJson(await _api.put(Endpoints.chatMessage(conversationId, messageId), body: {'text': text}));
 
   Future<void> delete(String conversationId, String messageId) =>
       _api.delete(Endpoints.chatMessage(conversationId, messageId));
@@ -113,9 +114,6 @@ class ChatService {
       ),
     );
   }
-
-  Future<Uint8List> download(String conversationId, String assetId) =>
-      _api.getBytes(Endpoints.chatAttachmentDownload(conversationId, assetId));
 
   Future<void> markRead(String conversationId, int sequence) =>
       _api.post(Endpoints.chatRead(conversationId), body: {'sequence': sequence});

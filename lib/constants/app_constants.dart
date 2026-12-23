@@ -15,6 +15,10 @@ class AppConstants {
   static const clockTick = Duration(seconds: 30);
   static const connectTimeout = Duration(seconds: 15);
   static const receiveTimeout = Duration(seconds: 30);
+
+  /// How far from the visible area, in logical pixels, a picture is loaded, and how far it is let go again.
+  static const loadNearScreen = 200.0;
+  static const keepNearScreen = 800.0;
   static const minimumSpinner = Duration(milliseconds: 300);
   static const doneTickVisible = Duration(milliseconds: 1200);
 

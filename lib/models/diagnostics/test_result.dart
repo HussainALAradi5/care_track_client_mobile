@@ -1,3 +1,4 @@
+import 'test_file.dart';
 import 'test_result_value.dart';
 
 /// Server TestResultDto: one version of a result. A correction is a new version, so earlier ones stay readable.
@@ -14,6 +15,7 @@ class TestResult {
     this.reviewedAt,
     this.reviewedByName,
     this.reviewNote,
+    this.files = const [],
   });
 
   final int version;
@@ -34,6 +36,9 @@ class TestResult {
   /// What the doctor wrote for the patient.
   final String? reviewNote;
 
+  /// Imaging only, in the order they are shown.
+  final List<TestFile> files;
+
   factory TestResult.fromJson(Map<String, dynamic> json) => TestResult(
     version: (json['version'] as num).toInt(),
     sentByName: json['sentByName'] as String,
@@ -49,5 +54,8 @@ class TestResult {
     reviewedAt: json['reviewedAt'] == null ? null : DateTime.parse(json['reviewedAt'] as String).toLocal(),
     reviewedByName: json['reviewedByName'] as String?,
     reviewNote: json['reviewNote'] as String?,
+    files: [
+      for (final file in json['files'] as List<dynamic>? ?? const []) TestFile.fromJson(file as Map<String, dynamic>),
+    ],
   );
 }

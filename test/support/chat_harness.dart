@@ -23,10 +23,18 @@ class FakeServer implements HttpClientAdapter {
   final requests = <RequestOptions>[];
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     requests.add(options);
+    // Reading what is sent makes the upload report its progress.
+    await requestStream?.drain<void>();
+    final answer = await respond(options);
+    if (answer is Uint8List) return ResponseBody.fromBytes(answer, 200);
     return ResponseBody.fromString(
-      jsonEncode(await respond(options)),
+      jsonEncode(answer),
       200,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
@@ -131,8 +139,24 @@ Map<String, dynamic> conversationJson(String id, {int unread = 0, int lastSequen
   'hidden': false,
   'myUserId': 'a',
   'participants': [
-    {'userId': 'a', 'name': 'A', 'side': 'PATIENT', 'lastReadSequence': 0, 'lastDeliveredSequence': 0, 'active': true, 'online': true},
-    {'userId': 'b', 'name': 'B', 'side': 'STAFF', 'lastReadSequence': 0, 'lastDeliveredSequence': 0, 'active': true, 'online': false},
+    {
+      'userId': 'a',
+      'name': 'A',
+      'side': 'PATIENT',
+      'lastReadSequence': 0,
+      'lastDeliveredSequence': 0,
+      'active': true,
+      'online': true,
+    },
+    {
+      'userId': 'b',
+      'name': 'B',
+      'side': 'STAFF',
+      'lastReadSequence': 0,
+      'lastDeliveredSequence': 0,
+      'active': true,
+      'online': false,
+    },
   ],
 };
 
@@ -145,7 +169,12 @@ Map<String, dynamic> pageJson(List<Map<String, dynamic>> items, {int page = 0, b
   'hasNext': hasNext,
 };
 
-Map<String, dynamic> messageJson(int sequence, {String conversationId = 'c1', String sender = 'b', String? clientKey}) => {
+Map<String, dynamic> messageJson(
+  int sequence, {
+  String conversationId = 'c1',
+  String sender = 'b',
+  String? clientKey,
+}) => {
   'id': 'm$sequence',
   'conversationId': conversationId,
   'sequence': sequence,

@@ -11,7 +11,7 @@ class DeviceFileAccess implements FileAccess {
   @override
   Future<List<PickedAttachment>> pickAttachments(List<String> extensions) async {
     final files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: extensions);
-    return [for (final f in files) PickedAttachment(name: f.name, path: f.path)];
+    return [for (final f in files) PickedAttachment(name: f.name, path: f.path, size: await f.length())];
   }
 
   @override

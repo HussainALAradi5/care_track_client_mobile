@@ -5,6 +5,8 @@ class ErrorCodes {
   static const signUpRequired = 'SIGN_UP_REQUIRED';
   static const invitationNotFound = 'INVITATION_NOT_FOUND';
   static const residenceRequired = 'RESIDENCE_REQUIRED';
+  static const mediaSizeInvalid = 'MEDIA_SIZE_INVALID';
+  static const mediaTypeInvalid = 'MEDIA_TYPE_INVALID';
   static const mediaUnavailable = 'MEDIA_UNAVAILABLE';
   static const idempotencyConflict = 'IDEMPOTENCY_CONFLICT';
   static const sessionNotFound = 'SESSION_NOT_FOUND';

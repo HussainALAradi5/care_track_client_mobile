@@ -120,6 +120,8 @@ class FixedAuth extends AuthController {
   Future<SessionUser?> build() async => user;
 
   Future<void> signOutLocally() async => state = const AsyncData(null);
+
+  void become(SessionUser user) => state = AsyncData(user);
 }
 
 Dio dioFor(FakeServer server) => Dio(BaseOptions(baseUrl: 'http://test/api'))..httpClientAdapter = server;

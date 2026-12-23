@@ -14,7 +14,7 @@ import 'message_actions_sheet.dart';
 import 'message_bubble.dart';
 import 'outgoing_bubble.dart';
 
-/// The loaded messages of a thread, oldest first, then whatever is still being sent.
+/// The loaded messages of a thread, then whatever is still being sent. It starts and stays at the newest one.
 class ThreadMessages extends StatelessWidget {
   const ThreadMessages({super.key, required this.thread, required this.conversation, required this.controller});
 
@@ -41,7 +41,6 @@ class ThreadMessages extends StatelessWidget {
       ),
       onReact: (group) => runChatAction(context, () => controller.react(message, group.mine ? null : group.emoji)),
       onToggleHistory: () => runChatAction(context, () => controller.toggleHistory(message)),
-      onDownload: (attachment) => runChatAction(context, () => controller.download(attachment)),
     );
   }
 
@@ -51,10 +50,14 @@ class ThreadMessages extends StatelessWidget {
     if (thread.failed) return const Center(child: Text(ChatTexts.loadFailed));
     final olderCount = thread.hasOlder ? 1 : 0;
     final messageCount = thread.messages.length;
+    final itemCount = olderCount + messageCount + thread.outgoing.length;
     return ListView.builder(
+      // Counts from the bottom, so a tall picture can't push the newest message out of sight.
+      reverse: true,
       padding: const EdgeInsets.all(AppSpacing.medium),
-      itemCount: olderCount + messageCount + thread.outgoing.length,
-      itemBuilder: (context, index) {
+      itemCount: itemCount,
+      itemBuilder: (context, fromNewest) {
+        final index = itemCount - 1 - fromNewest;
         if (index < olderCount) {
           return TextButton(onPressed: controller.loadOlder, child: const Text(ChatTexts.loadOlder));
         }

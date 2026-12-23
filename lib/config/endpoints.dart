@@ -153,9 +153,12 @@ class Endpoints {
   static String testOrder(String hospitalId, String orderId) => '${_testOrders(hospitalId)}/$orderId';
   static String cancelTestOrder(String hospitalId, String orderId) => '${testOrder(hospitalId, orderId)}/cancel';
   static String reviewTestResult(String hospitalId, String orderId) => '${testOrder(hospitalId, orderId)}/review';
+  static String testFile(String hospitalId, String orderId, String fileId) =>
+      '${testOrder(hospitalId, orderId)}/files/$fileId';
   static String testTypes(String hospitalId) => '/hospitals/$hospitalId/test-types';
   static const myTestOrders = '/patients/me/test-orders';
   static String myTestOrder(String orderId) => '$myTestOrders/$orderId';
+  static String myTestFile(String orderId, String fileId) => '${myTestOrder(orderId)}/files/$fileId';
 
   // Accounting (one Organization's books)
   static String _books(String organizationId) => '/organizations/$organizationId/accounting';

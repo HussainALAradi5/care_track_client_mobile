@@ -8,6 +8,7 @@ import 'test_result.dart';
 class TestOrder {
   const TestOrder({
     required this.id,
+    required this.hospitalId,
     required this.hospitalName,
     required this.sessionId,
     required this.patientId,
@@ -29,6 +30,7 @@ class TestOrder {
   });
 
   final String id;
+  final String hospitalId;
   final String hospitalName;
   final String sessionId;
   final String patientId;
@@ -65,6 +67,7 @@ class TestOrder {
 
   factory TestOrder.fromJson(Map<String, dynamic> json) => TestOrder(
     id: json['id'] as String,
+    hospitalId: json['hospitalId'] as String,
     hospitalName: json['hospitalName'] as String,
     sessionId: json['sessionId'] as String,
     patientId: json['patientId'] as String,

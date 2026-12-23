@@ -5,6 +5,7 @@ import '../../constants/test_styles.dart';
 import '../../constants/texts/test_texts.dart';
 import '../../enums/diagnostics/test_priority.dart';
 import '../../models/diagnostics/test_order.dart';
+import '../../utilities/files/files_of.dart';
 import '../../utilities/time/dates.dart';
 import '../common/status/status_chip.dart';
 import 'earlier_results.dart';
@@ -26,6 +27,7 @@ class TestOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final latest = order.latest;
+    final pathOf = staffFilePath(order);
     return Card.outlined(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -51,8 +53,8 @@ class TestOrderCard extends StatelessWidget {
             if (order.question case final question?) Text(TestTexts.questionLine(question)),
             if (order.preparation case final preparation? when latest == null)
               Text(TestTexts.preparationLine(preparation)),
-            if (latest != null) ...[const Divider(), TestResultView(result: latest)],
-            if (order.earlier.isNotEmpty) EarlierResults(results: order.earlier),
+            if (latest != null) ...[const Divider(), TestResultView(result: latest, pathOf: pathOf)],
+            if (order.earlier.isNotEmpty) EarlierResults(results: order.earlier, pathOf: pathOf),
             if (onReview != null)
               FilledButton.tonalIcon(
                 onPressed: onReview,

@@ -1,15 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/realtime.dart';
-import '../../models/chat/chat_attachment.dart';
 import '../../models/chat/chat_message.dart';
 import '../../models/chat/chat_reaction.dart';
 import '../../models/chat/chat_thread_state.dart';
 import '../../models/chat/message_history.dart';
-import '../../utilities/chat/attachment_files.dart';
 import '../core/service_providers.dart';
 
-/// What can be done to a message already in the thread: edit, delete, react, its edit history, saving an attachment.
+/// What can be done to a message already in the thread: edit, delete, react, its edit history.
 mixin ChatThreadActions on Notifier<ChatThreadState> {
   String get conversationId;
 
@@ -24,7 +22,9 @@ mixin ChatThreadActions on Notifier<ChatThreadState> {
   }
 
   void applyReaction(String messageId, List<ChatReaction> reactions) {
-    state = state.copyWith(messages: [for (final m in state.messages) m.id == messageId ? m.withReactions(reactions) : m]);
+    state = state.copyWith(
+      messages: [for (final m in state.messages) m.id == messageId ? m.withReactions(reactions) : m],
+    );
   }
 
   /// Live when the channel is up, in which case the frame brings the change back; over REST otherwise.
@@ -54,12 +54,9 @@ mixin ChatThreadActions on Notifier<ChatThreadState> {
       return;
     }
     final edits = await ref.read(chatServiceProvider).history(conversationId, message.id);
-    if (ref.mounted) state = state.copyWith(history: () => MessageHistory(messageId: message.id, edits: edits));
-  }
-
-  /// Saves an available file; the server answers 409 MEDIA_UNAVAILABLE until a file check has passed it.
-  Future<void> download(ChatAttachment attachment) async {
-    final bytes = await ref.read(chatServiceProvider).download(conversationId, attachment.assetId);
-    await ref.read(fileAccessProvider).save(downloadName(attachment.assetId, attachment.contentType), bytes);
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      history: () => MessageHistory(messageId: message.id, edits: edits),
+    );
   }
 }

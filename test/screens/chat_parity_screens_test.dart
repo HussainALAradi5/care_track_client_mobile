@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -7,6 +8,8 @@ import 'package:care_track_client_mobile/models/files/picked_attachment.dart';
 import 'package:care_track_client_mobile/screens/chat/chat_list_screen.dart';
 import 'package:care_track_client_mobile/screens/chat/chat_thread_screen.dart';
 import 'package:care_track_client_mobile/screens/chat/new_conversation_screen.dart';
+import 'package:care_track_client_mobile/widgets/files/picture_thumbnail.dart';
+import 'package:care_track_client_mobile/widgets/files/picture_viewer.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +17,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../support/chat_harness.dart';
 import '../support/chat_widgets.dart';
+import '../support/pictures.dart';
 
 Object? chat(RequestOptions r, {List<Map<String, dynamic>>? messages}) {
   if (r.path == '/chat/conversations' && r.method == 'GET') return pageJson([conversationJson('c1')]);
@@ -26,6 +30,7 @@ Object? chat(RequestOptions r, {List<Map<String, dynamic>>? messages}) {
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUpAll(setUpPictures);
 
   testWidgets('the contact picker offers patient support only to a patient at that hospital', (tester) async {
     final s = await pumpChat(tester, const NewConversationScreen(), (r) {
@@ -222,18 +227,32 @@ void main() {
     expect(find.byType(ChatListScreen), findsOneWidget);
   });
 
-  testWidgets('an unscanned attachment says it is awaiting the file check and cannot be opened', (tester) async {
-    await pumpChat(tester, const ChatThreadScreen(conversationId: 'c1'), (r) => chat(r, messages: [
-      {
-        ...messageJson(1, sender: 'b'),
-        'attachments': [
-          {'assetId': 'x1', 'contentType': 'application/pdf', 'sizeBytes': 10, 'status': 'QUARANTINED'},
+  testWidgets('files that cannot be opened say why, and offer nothing', (tester) async {
+    await pumpChat(
+      tester,
+      const ChatThreadScreen(conversationId: 'c1'),
+      (r) => chat(
+        r,
+        messages: [
+          {
+            ...messageJson(1, sender: 'b'),
+            'attachments': [
+              for (final status in ['QUARANTINED', 'REJECTED', 'REVOKED'])
+                {'assetId': status, 'contentType': 'image/png', 'sizeBytes': 10, 'status': status},
+            ],
+          },
         ],
-      },
-    ]));
-    expect(find.text('Awaiting file check'), findsOneWidget);
-    final button = tester.widget<TextButton>(find.ancestor(of: find.text('Awaiting file check'), matching: find.byType(TextButton)));
-    expect(button.onPressed, isNull);
+      ),
+    );
+    for (final words in [
+      'Waiting for the file check',
+      'This file was removed because it may be harmful.',
+      'No longer available',
+    ]) {
+      expect(find.text(words), findsOneWidget);
+    }
+    expect(find.text('Save PDF'), findsNothing);
+    expect(find.byType(Image), findsNothing);
   });
 
   testWidgets('downloading a file saves it, and a 409 explains the file check', (tester) async {
@@ -249,23 +268,27 @@ void main() {
         }
         return Uint8List.fromList(utf8.encode('file'));
       }
-      return chat(r, messages: [
-        {
-          ...messageJson(1, sender: 'b'),
-          'attachments': [
-            {'assetId': 'x1', 'contentType': 'application/pdf', 'sizeBytes': 10, 'status': 'AVAILABLE'},
-          ],
-        },
-      ]);
+      return chat(
+        r,
+        messages: [
+          {
+            ...messageJson(1, sender: 'b'),
+            'attachments': [
+              {'assetId': 'x1', 'contentType': 'application/pdf', 'sizeBytes': 10, 'status': 'AVAILABLE'},
+            ],
+          },
+        ],
+      );
     }, files: files);
-    await tester.tap(find.text('Download'));
+    await tester.tap(find.text('Save PDF'));
     await tester.pumpAndSettle();
     expect(files.saved.keys, ['x1.pdf']);
+    expect(find.text('File saved.'), findsOneWidget);
 
     unavailable = true;
-    await tester.tap(find.text('Download'));
+    await tester.tap(find.text('Save PDF'));
     await tester.pumpAndSettle();
-    expect(find.text('This file is awaiting its file check, so it cannot be downloaded yet.'), findsOneWidget);
+    expect(find.text('This file has not been checked yet.'), findsOneWidget);
   });
 
   testWidgets('uploads a picked file and sends its id with the message', (tester) async {
@@ -281,7 +304,11 @@ void main() {
         }
         return chat(r);
       },
-      files: FakeFiles(picked: const [PickedAttachment(name: 'note.pdf', bytes: [1, 2, 3, 4])]),
+      files: FakeFiles(
+        picked: const [
+          PickedAttachment(name: 'note.pdf', bytes: [1, 2, 3, 4]),
+        ],
+      ),
     );
     await tester.tap(find.byTooltip('Attach a file'));
     await tester.pumpAndSettle();
@@ -289,8 +316,123 @@ void main() {
     await tester.tap(find.byTooltip('Send'));
     await tester.pumpAndSettle();
     final post = s.server.requests.firstWhere((r) => r.method == 'POST' && r.path.endsWith('/messages'));
-    expect(post.data, {'text': null, 'replyToId': null, 'attachmentIds': ['x1']});
+    expect(post.data, {
+      'text': null,
+      'replyToId': null,
+      'attachmentIds': ['x1'],
+    });
     expect(find.text('note.pdf'), findsNothing);
+  });
+
+  testWidgets('an unsafe file says why, and the others stay and are sent', (tester) async {
+    var uploads = 0;
+    final s = await pumpChat(
+      tester,
+      const ChatThreadScreen(conversationId: 'c1'),
+      (r) {
+        if (r.path.endsWith('/attachments')) {
+          uploads++;
+          if (uploads == 1) {
+            throw DioException(
+              requestOptions: r,
+              response: Response(requestOptions: r, statusCode: 422, data: {'code': 'MEDIA_UNSAFE', 'message': ''}),
+            );
+          }
+          return {'assetId': 'x2', 'contentType': 'application/pdf', 'sizeBytes': 4, 'status': 'AVAILABLE'};
+        }
+        if (r.method == 'POST' && r.path.endsWith('/messages')) {
+          return {...messageJson(3, sender: 'a', clientKey: r.headers['Idempotency-Key'] as String)};
+        }
+        return chat(r);
+      },
+      files: FakeFiles(
+        picked: const [
+          PickedAttachment(name: 'one.pdf', bytes: [1]),
+          PickedAttachment(name: 'two.pdf', bytes: [2]),
+        ],
+      ),
+    );
+    await tester.tap(find.byTooltip('Attach a file'));
+    await tester.pumpAndSettle();
+    expect(find.text('This file may be harmful and was not saved.'), findsOneWidget);
+    expect(find.text('one.pdf'), findsOneWidget);
+    expect(find.text('two.pdf'), findsOneWidget);
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+    final post = s.server.requests.firstWhere((r) => r.method == 'POST' && r.path.endsWith('/messages'));
+    expect((post.data as Map)['attachmentIds'], ['x2']);
+  });
+
+  testWidgets('a sent file says it is being checked until the server answers', (tester) async {
+    final answer = Completer<Object?>();
+    await pumpChat(
+      tester,
+      const ChatThreadScreen(conversationId: 'c1'),
+      (r) => r.path.endsWith('/attachments') ? answer.future : chat(r),
+      files: FakeFiles(
+        picked: const [
+          PickedAttachment(name: 'note.pdf', bytes: [1, 2, 3, 4]),
+        ],
+      ),
+    );
+    await tester.tap(find.byTooltip('Attach a file'));
+    await tester.pumpAndSettle();
+    expect(find.text('Checking the file'), findsOneWidget);
+    answer.complete({'assetId': 'x1', 'contentType': 'application/pdf', 'sizeBytes': 4, 'status': 'AVAILABLE'});
+    await tester.pumpAndSettle();
+    expect(find.text('Checking the file'), findsNothing);
+    expect(find.text('note.pdf'), findsOneWidget);
+  });
+
+  testWidgets('files of a wrong type or size are refused before uploading, the others are sent', (tester) async {
+    final s = await pumpChat(
+      tester,
+      const ChatThreadScreen(conversationId: 'c1'),
+      (r) => r.path.endsWith('/attachments')
+          ? {'assetId': 'x1', 'contentType': 'image/png', 'sizeBytes': 4, 'status': 'AVAILABLE'}
+          : chat(r),
+      files: FakeFiles(
+        picked: const [
+          PickedAttachment(name: 'empty.pdf', bytes: []),
+          PickedAttachment(name: 'large.png', bytes: [1], size: 10 * 1024 * 1024 + 1),
+          PickedAttachment(name: 'notes.txt', bytes: [1]),
+          PickedAttachment(name: 'largest.png', bytes: [1], size: 10 * 1024 * 1024),
+        ],
+      ),
+    );
+    await tester.tap(find.byTooltip('Attach a file'));
+    await tester.pumpAndSettle();
+    expect(find.text('This file is empty or larger than 10 MB.'), findsNWidgets(2));
+    expect(find.text('Only PNG, JPEG and PDF files can be added.'), findsOneWidget);
+    expect(s.server.requests.where((r) => r.path.endsWith('/attachments')), hasLength(1));
+  });
+
+  testWidgets('a picture shows in its message and opens large; a PDF beside it is saved instead', (tester) async {
+    final s = await pumpChat(tester, const ChatThreadScreen(conversationId: 'c1'), (r) {
+      if (r.path.endsWith('/download')) return onePixel;
+      return chat(
+        r,
+        messages: [
+          {
+            ...messageJson(1, sender: 'b'),
+            'attachments': [
+              {'assetId': 'x1', 'contentType': 'image/png', 'sizeBytes': 10, 'status': 'AVAILABLE'},
+              {'assetId': 'x2', 'contentType': 'application/pdf', 'sizeBytes': 10, 'status': 'AVAILABLE'},
+            ],
+          },
+        ],
+      );
+    });
+    await drawPictures(tester);
+    expect(s.server.requests.last.path, '/chat/conversations/c1/attachments/x1/download');
+    expect(find.text('Save PDF'), findsOneWidget);
+    await tester.tap(find.byType(PictureThumbnail));
+    await tester.pumpAndSettle();
+    expect(find.byType(PictureViewer), findsOneWidget);
+    expect(find.text('Picture 1 of 1'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PictureViewer), findsNothing);
   });
 
   testWidgets('a failed upload says so and nothing can be sent with it', (tester) async {
@@ -303,7 +445,11 @@ void main() {
         }
         return chat(r);
       },
-      files: FakeFiles(picked: const [PickedAttachment(name: 'bad.pdf', bytes: [1])]),
+      files: FakeFiles(
+        picked: const [
+          PickedAttachment(name: 'bad.pdf', bytes: [1]),
+        ],
+      ),
     );
     await tester.tap(find.byTooltip('Attach a file'));
     await tester.pumpAndSettle();

@@ -4,11 +4,12 @@ import '../../constants/chat_constants.dart';
 import '../../models/chat/chat_upload.dart';
 import '../../models/files/picked_attachment.dart';
 import '../../utilities/chat/client_key.dart';
+import '../../utilities/chat/upload_error.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
 
-/// The composer's files in one thread: each uploads at once, reporting its progress; the server's checks decide
-/// what is kept.
+/// The composer's files in one thread: each uploads at once, reporting its progress. Type and size are checked first;
+/// the server's checks decide what is kept.
 class ChatUploadsController extends Notifier<List<ChatUpload>> {
   ChatUploadsController(this.conversationId);
 
@@ -29,14 +30,20 @@ class ChatUploadsController extends Notifier<List<ChatUpload>> {
 
   Future<void> _upload(PickedAttachment file) async {
     final id = generateClientKey();
-    state = [...state, ChatUpload(id: id, name: file.name)];
+    final refusal = refusalOf(file);
+    state = [...state, ChatUpload(id: id, name: file.name, error: refusal)];
+    if (refusal != null) return;
     try {
       final attachment = await ref
           .read(chatServiceProvider)
-          .upload(conversationId, file, onProgress: (progress) => _replace(id, (u) => ChatUpload(id: id, name: u.name, progress: progress)));
+          .upload(
+            conversationId,
+            file,
+            onProgress: (progress) => _replace(id, (u) => ChatUpload(id: id, name: u.name, progress: progress)),
+          );
       _replace(id, (u) => ChatUpload(id: id, name: u.name, progress: 1, assetId: attachment.assetId));
-    } catch (_) {
-      _replace(id, (u) => ChatUpload(id: id, name: u.name, failed: true));
+    } catch (error) {
+      _replace(id, (u) => ChatUpload(id: id, name: u.name, error: error));
     }
   }
 

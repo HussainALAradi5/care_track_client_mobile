@@ -1,4 +1,4 @@
-import 'package:care_track_client_mobile/enums/chat/chat_attachment_status.dart';
+import 'package:care_track_client_mobile/enums/files/media_status.dart';
 import 'package:care_track_client_mobile/enums/chat/conversation_kind.dart';
 import 'package:care_track_client_mobile/models/chat/chat_contact.dart';
 import 'package:care_track_client_mobile/models/chat/chat_hospital.dart';
@@ -23,13 +23,13 @@ void main() {
       ],
     });
     expect(m.reactions.single.emoji, '\u{1F44D}');
-    expect(m.attachments.single.status, ChatAttachmentStatus.quarantined);
+    expect(m.attachments.single.status, MediaStatus.quarantined);
     expect(m.attachmentCount, 1);
   });
 
   test('every attachment status on the wire is known', () {
     for (final wire in ['QUARANTINED', 'AVAILABLE', 'REJECTED', 'REVOKED']) {
-      expect(ChatAttachmentStatus.fromWire(wire).wire, wire);
+      expect(MediaStatus.fromWire(wire).wire, wire);
     }
   });
 
