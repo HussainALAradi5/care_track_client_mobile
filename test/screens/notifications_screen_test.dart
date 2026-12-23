@@ -156,6 +156,7 @@ Future<(FakeServer, FakeChannel)> pumpInbox(
 void main() {
   test('a booking opens the booking queue for staff', () {
     expect(notificationRoute(NotificationLinkType.booking, staff: true), RoutePaths.staffQueue);
+    expect(notificationRoute(NotificationLinkType.visit, staff: true, linkId: 'a1'), RoutePaths.staffVisit('a1'));
     expect(notificationRoute(NotificationLinkType.booking, staff: false), RoutePaths.requests);
   });
 

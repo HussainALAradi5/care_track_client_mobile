@@ -14,7 +14,10 @@ enum NotificationLinkType {
   testOrder('TEST_ORDER'),
 
   /// The patient's own result.
-  testResult('TEST_RESULT');
+  testResult('TEST_RESULT'),
+
+  /// An open visit, for a doctor.
+  visit('VISIT');
 
   const NotificationLinkType(this.wire);
   final String wire;

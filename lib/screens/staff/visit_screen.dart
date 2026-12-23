@@ -18,6 +18,7 @@ import '../../models/care/visit.dart';
 import '../../widgets/care/visit/allergies/allergy_line.dart';
 import '../../widgets/care/visit/documents_section.dart';
 import '../../widgets/care/visit/history_section.dart';
+import '../../widgets/care/visit/takeover_notice.dart';
 import '../../widgets/care/visit/visit_action_bar.dart';
 import '../../widgets/care/visit/visit_header.dart';
 import '../../widgets/care/visit/visit_section.dart';
@@ -80,6 +81,7 @@ class VisitScreen extends ConsumerWidget {
                           const SizedBox(height: AppSpacing.medium),
                           AllergyLine(patientId: v.patientId),
                           const SizedBox(height: AppSpacing.medium),
+                          TakeoverNotice(appointmentId: appointmentId),
                           VisitSection(appointmentId: appointmentId, visit: v),
                           const SizedBox(height: AppSpacing.medium),
                           HistorySection(patientId: v.patientId),

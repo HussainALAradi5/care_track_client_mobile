@@ -16,6 +16,10 @@ const treatmentsPath = '/hospitals/h1/sessions/s1/treatments';
 const completePath = '/hospitals/h1/sessions/s1/complete';
 const handoverPath = '/hospitals/h1/sessions/s1/handover';
 const candidatesPath = '/hospitals/h1/sessions/s1/handover-candidates';
+const freeDoctorsPath = '/hospitals/h1/sessions/s1/takeover-candidates';
+const takeoverPath = '/hospitals/h1/sessions/s1/takeover-request';
+const askTakeoverPath = '/hospitals/h1/sessions/s1/takeover-requests';
+const answerTakeoverPath = '/hospitals/h1/takeover-requests/tk1';
 const typesPath = '/hospitals/h1/treatment-types';
 const prescriptionsPath = '/hospitals/h1/sessions/s1/prescriptions';
 const cancelPrescriptionPath = '/hospitals/h1/prescriptions/rx1/cancel';
@@ -100,6 +104,19 @@ Map<String, dynamic> sessionJson({
   'patientName': 'Rana Patient',
 };
 
+/// TakeoverRequestDto as the server sends it.
+Map<String, dynamic> takeoverJson({String doctorId = 'u9', String doctorName = 'Omar Next'}) => {
+  'id': 'tk1',
+  'sessionId': 's1',
+  'askedDoctorId': doctorId,
+  'askedDoctorName': doctorName,
+  'askedById': 'u7',
+  'askedByName': 'Sara First',
+  'reason': 'I feel ill',
+  'status': 'WAITING',
+  'askedAt': '2026-11-05T09:06:00Z',
+};
+
 /// MyRoomCoverageDto as the server sends it.
 Map<String, dynamic> roomJson({String status = 'PLANNED', bool clockedIn = true}) => {
   'id': 'rc1',
@@ -177,6 +194,10 @@ class VisitServer {
   Map<String, dynamic>? session;
   List<Map<String, dynamic>> rooms;
   List<Map<String, dynamic>> candidates = [];
+
+  /// Doctors at work and free, and the request that waits for one of them.
+  List<Map<String, dynamic>> freeDoctors = [];
+  Map<String, dynamic>? takeover;
   final treatments = <Map<String, dynamic>>[];
   List<Map<String, dynamic>> prescriptions = [];
   List<Map<String, dynamic>> allergies = [];
@@ -225,6 +246,11 @@ class VisitServer {
       ),
       handoverPath => session = sessionJson(clinicianId: 'u9', clinicianName: 'Omar Next', version: 1),
       candidatesPath => candidates,
+      freeDoctorsPath => freeDoctors,
+      takeoverPath => takeover ?? const Failure(404, 'TAKEOVER_NOT_FOUND'),
+      askTakeoverPath => takeover = takeoverJson(),
+      '$answerTakeoverPath/accept' => _takeOver(),
+      '$answerTakeoverPath/decline' || '$answerTakeoverPath/withdraw' => _endTakeover(),
       typesPath => pageOf([treatmentTypeJson()]),
       prescriptionsPath when posting => _prescribe(r.data as Map<String, dynamic>),
       prescriptionsPath => pageOf(prescriptions),
@@ -266,6 +292,19 @@ class VisitServer {
       ]),
       _ => pageOf(const []),
     };
+  }
+
+  /// The signed-in doctor gets the visit and the room together.
+  Map<String, dynamic> _takeOver() {
+    takeover = null;
+    rooms = [roomJson(status: 'CHECKED_IN')];
+    return session = sessionJson(version: 1);
+  }
+
+  Map<String, dynamic> _endTakeover() {
+    final ended = takeover!;
+    takeover = null;
+    return ended;
   }
 
   Map<String, dynamic> _recordAllergy(RequestOptions r) {

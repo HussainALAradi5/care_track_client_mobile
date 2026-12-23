@@ -15,6 +15,7 @@ import '../../services/care/appointment_service.dart';
 import '../../services/care/booking_service.dart';
 import '../../services/care/care_team_service.dart';
 import '../../services/care/clinical_history_service.dart';
+import '../../services/care/takeover_service.dart';
 import '../../services/care/visit_service.dart';
 import '../../services/identity/enrollment_service.dart';
 import '../../services/identity/session_service.dart';
@@ -58,6 +59,7 @@ final enrollmentServiceProvider = Provider((ref) => EnrollmentService(ref.watch(
 final careTeamServiceProvider = Provider((ref) => CareTeamService(ref.watch(apiClientProvider)));
 final bookingServiceProvider = Provider((ref) => BookingService(ref.watch(apiClientProvider)));
 final appointmentServiceProvider = Provider((ref) => AppointmentService(ref.watch(apiClientProvider)));
+final takeoverServiceProvider = Provider((ref) => TakeoverService(ref.watch(apiClientProvider)));
 final visitServiceProvider = Provider((ref) => VisitService(ref.watch(apiClientProvider)));
 final clinicalHistoryServiceProvider = Provider((ref) => ClinicalHistoryService(ref.watch(apiClientProvider)));
 final allergyServiceProvider = Provider((ref) => AllergyService(ref.watch(apiClientProvider)));

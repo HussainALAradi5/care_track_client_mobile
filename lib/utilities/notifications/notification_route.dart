@@ -11,6 +11,7 @@ String? notificationRoute(NotificationLinkType type, {required bool staff, Strin
   NotificationLinkType.prescription => linkId == null ? RoutePaths.prescriptions : RoutePaths.prescription(linkId),
   // Always the doctor's work, also while they look at their own care.
   NotificationLinkType.testOrder => linkId == null ? RoutePaths.staffResults : RoutePaths.staffResult(linkId),
+  NotificationLinkType.visit => linkId == null ? RoutePaths.staffVisits : RoutePaths.staffVisit(linkId),
   NotificationLinkType.testResult => linkId == null ? RoutePaths.results : RoutePaths.result(linkId),
   NotificationLinkType.staffRequest => RoutePaths.staffRequests,
   NotificationLinkType.leaveRequest => RoutePaths.staffLeave,

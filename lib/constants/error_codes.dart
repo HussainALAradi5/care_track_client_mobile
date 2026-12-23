@@ -14,6 +14,7 @@ class ErrorCodes {
   static const staffClockInRequired = 'STAFF_CLOCK_IN_REQUIRED';
   static const versionConflict = 'VERSION_CONFLICT';
   static const sessionStateInvalid = 'SESSION_STATE_INVALID';
+  static const takeoverNotFound = 'TAKEOVER_NOT_FOUND';
   static const prescriptionAllergy = 'PRESCRIPTION_ALLERGY';
   static const attendanceNotAssigned = 'ATTENDANCE_NOT_ASSIGNED';
 }
