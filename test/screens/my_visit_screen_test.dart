@@ -63,7 +63,7 @@ void main() {
 
   testWidgets('an open visit shows only that it is in progress', (tester) async {
     final server = await pump(tester, VisitServer(session: sessionJson()), screen);
-    expect(find.text('Your visit is in progress. The summary appears here when it ends.'), findsOneWidget);
+    expect(find.text('This visit is in progress. The summary appears here when it ends.'), findsOneWidget);
     expect(server.requests.where((r) => r.path == treatmentsPath), isEmpty);
   });
 
@@ -78,7 +78,7 @@ void main() {
     visit.refuse.clear();
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Your visit is in progress'), findsOneWidget);
+    expect(find.textContaining('This visit is in progress'), findsOneWidget);
   });
 
   testWidgets('Visits opens a completed card, not one that has not started', (tester) async {

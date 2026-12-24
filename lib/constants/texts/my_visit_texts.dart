@@ -2,9 +2,9 @@
 class MyVisitTexts {
   const MyVisitTexts._();
 
-  static const title = 'Your visit';
+  static const title = 'Visit';
   static const open = 'See this visit';
-  static const inProgress = 'Your visit is in progress. The summary appears here when it ends.';
+  static const inProgress = 'This visit is in progress. The summary appears here when it ends.';
   static const notStarted = 'This visit has not started yet.';
   static const doctor = 'Doctor';
   static const hospital = 'Hospital';
