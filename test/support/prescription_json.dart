@@ -5,6 +5,9 @@ Map<String, dynamic> prescriptionItemJson({
   num quantity = 10,
   num collected = 0,
   String? allergyReason,
+  String control = 'ORDINARY',
+  num? collectNow,
+  String? restOn,
 }) => {
   'id': id,
   'code': 'RXI-1',
@@ -21,6 +24,9 @@ Map<String, dynamic> prescriptionItemJson({
   'remainingQuantity': quantity - collected,
   'isCollected': collected >= quantity,
   'allergyReason': allergyReason,
+  'control': control,
+  'collectNow': collectNow,
+  'restOn': restOn,
 };
 
 /// PrescriptionDto as the server sends it.
@@ -49,7 +55,12 @@ Map<String, dynamic> prescriptionJson({
 };
 
 /// MedicineDto as the server sends it.
-Map<String, dynamic> medicineJson({String id = 'med1', String name = 'Paracetamol', String strength = '500 mg'}) => {
+Map<String, dynamic> medicineJson({
+  String id = 'med1',
+  String name = 'Paracetamol',
+  String strength = '500 mg',
+  String control = 'ORDINARY',
+}) => {
   'id': id,
   'code': 'MED-1',
   'name': name,
@@ -68,4 +79,5 @@ Map<String, dynamic> medicineJson({String id = 'med1', String name = 'Paracetamo
   'authorizedCountryId': 'co1',
   'authorizationReference': 'A-1',
   'status': 'ACTIVE',
+  'control': control,
 };

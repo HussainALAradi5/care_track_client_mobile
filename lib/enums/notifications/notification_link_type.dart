@@ -29,7 +29,13 @@ enum NotificationLinkType {
   guardianships('GUARDIANSHIPS'),
 
   /// The person's own children.
-  myFamily('MY_FAMILY');
+  myFamily('MY_FAMILY'),
+
+  /// The person's own professional licence.
+  myLicence('MY_LICENCE'),
+
+  /// HR's list of licences, which only the website has.
+  licences('LICENCES');
 
   const NotificationLinkType(this.wire);
   final String wire;

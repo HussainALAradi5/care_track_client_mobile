@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/allergy_styles.dart';
 import '../../../constants/app_spacing.dart';
+import '../../../constants/control_styles.dart';
 import '../../../constants/texts/allergy_texts.dart';
 import '../../../constants/texts/prescription_texts.dart';
 import '../../../models/pharmacy/prescription_check.dart';
@@ -39,9 +40,11 @@ class PrescribeConfirmStep extends StatelessWidget {
           child: RecordCard(
             title: item.medicine!.label,
             meta: PrescriptionTexts.medicineNumber(index + 1),
+            status: controlStyles[item.medicine!.control],
             lines: [
               PrescriptionTexts.instructions(item.dose.trim(), item.route.trim(), item.frequency.trim()),
               PrescriptionTexts.supply(parseDays(item.days)!, parseAmount(item.amount)!),
+              if (item.isSemiControlled) PrescriptionTexts.semiControlledNote,
               ..._allergyLines(item),
             ],
           ),

@@ -20,6 +20,7 @@ import '../diagnostics/tests_to_review_controller.dart';
 import '../identity/care_mode_controller.dart';
 import '../identity/staff_context_controller.dart';
 import '../pharmacy/my_prescriptions_controller.dart';
+import '../workforce/my_licences_controller.dart';
 import '../workforce/my_rooms_controller.dart';
 import '../privacy/my_privacy_requests_controller.dart';
 import 'notification_inbox_controller.dart';
@@ -98,6 +99,8 @@ class NotificationOpener {
         _ref.invalidate(myRoomsProvider);
       case NotificationLinkType.myData:
         _ref.invalidate(myPrivacyRequestsProvider);
+      case NotificationLinkType.myLicence:
+        _ref.invalidate(myLicencesProvider);
       default:
     }
   }

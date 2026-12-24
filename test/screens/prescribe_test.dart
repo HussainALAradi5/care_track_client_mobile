@@ -116,6 +116,38 @@ void main() {
     expect(find.text('Nothing prescribed yet'), findsNothing);
   });
 
+  testWidgets('a controlled medicine is refused, a semi-controlled one says what it needs', (tester) async {
+    final visit = finishedVisit()
+      ..medicines = [
+        medicineJson(name: 'Morphine', strength: '10 mg', control: 'CONTROLLED'),
+        medicineJson(id: 'med2', name: 'Zopiclone', strength: '7.5 mg', control: 'SEMI_CONTROLLED'),
+      ];
+    final server = await pumpFinished(tester, visit);
+    await openForm(tester);
+    await chooseMedicine(tester, 'Morphine 10 mg');
+    await typeInstructions(tester);
+    expect(find.text("Prescribe this medicine on the Ministry of Health's own form."), findsOneWidget);
+    expect(tester.widget<FilledButton>(filled('Check the list')).onPressed, isNull);
+
+    await tester.tap(find.text('Morphine 10 mg'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Zopiclone 7.5 mg'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('at most one month at a time'), findsOneWidget);
+    await tester.tap(filled('Check the list'));
+    await tester.pumpAndSettle();
+    expect(find.text('Semi-controlled'), findsOneWidget);
+
+    visit.refuse['POST $prescriptionsPath'] = const Failure(409, 'BIRTH_DATE_REQUIRED');
+    await confirm(tester);
+    expect(find.textContaining('needs the date of birth'), findsOneWidget);
+    visit.refuse.clear();
+    await confirm(tester);
+    expect(sentTo(server), hasLength(2));
+    expect(find.byType(PrescribeForm), findsNothing);
+    expect(find.textContaining('Print the page to sign from the CareTrack website.'), findsOneWidget);
+  });
+
   testWidgets('the same medicine cannot be added twice', (tester) async {
     await pumpFinished(tester, finishedVisit());
     await writeOne(tester);

@@ -24,11 +24,11 @@ import 'prescribe_medicines_step.dart';
 Future<void> openPrescribeForm(BuildContext context, {required String appointmentId, required String patientId}) async {
   ProviderScope.containerOf(context, listen: false).invalidate(patientAllergiesProvider(patientId));
   final form = PrescribeForm(appointmentId: appointmentId, patientId: patientId);
-  final sent = await Navigator.of(
+  final saved = await Navigator.of(
     context,
     rootNavigator: true,
-  ).push<bool>(MaterialPageRoute(fullscreenDialog: true, builder: (_) => form));
-  if ((sent ?? false) && context.mounted) AppSnack.success(context, PrescriptionTexts.prescribed);
+  ).push<String>(MaterialPageRoute(fullscreenDialog: true, builder: (_) => form));
+  if (saved != null && context.mounted) AppSnack.success(context, saved);
 }
 
 /// Writes a prescription in two steps: the medicines, then the whole list to confirm. Neither goes on before every
@@ -76,7 +76,9 @@ class _PrescribeFormState extends ConsumerState<PrescribeForm> {
   }
 
   void _sent() {
-    if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context, true);
+    if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    final needsPaper = _confirming?.needsPaper ?? false;
+    Navigator.pop(context, needsPaper ? PrescriptionTexts.prescribedWithPaper : PrescriptionTexts.prescribed);
   }
 
   /// Back leaves the last step first, and nothing while the list is being sent.
@@ -132,7 +134,7 @@ class _PrescribeFormState extends ConsumerState<PrescribeForm> {
     // Keeps the visit loaded behind the form: a refusal reads it again and the next try sends its latest version.
     ref.watch(visitProvider(widget.appointmentId));
     final confirming = _confirming;
-    return PopScope<bool>(
+    return PopScope<String>(
       canPop: !_busy && confirming == null,
       onPopInvokedWithResult: (didPop, _) => _onPop(didPop),
       child: Scaffold(

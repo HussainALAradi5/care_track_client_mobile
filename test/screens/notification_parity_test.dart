@@ -114,6 +114,8 @@ void main() {
   test('leave and payslip rows now open their screens', () {
     expect(notificationRoute(NotificationLinkType.leaveRequest, staff: true), RoutePaths.staffLeave);
     expect(notificationRoute(NotificationLinkType.payslips, staff: true), RoutePaths.staffPayslips);
+    expect(notificationRoute(NotificationLinkType.myLicence, staff: true), RoutePaths.profile);
+    expect(notificationRoute(NotificationLinkType.licences, staff: true), isNull, reason: 'only on the website');
     expect(notificationRoute(NotificationLinkType.staffRequest, staff: true), RoutePaths.staffRequests);
   });
 

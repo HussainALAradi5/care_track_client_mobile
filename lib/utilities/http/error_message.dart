@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../constants/error_codes.dart';
 import '../../constants/texts/common_texts.dart';
 import '../../models/common/api_error.dart';
 import '../../models/common/user_facing_error.dart';
@@ -34,7 +35,10 @@ String errorMessageOf(Object? error) {
   if (error is DioException) {
     final api = ApiError.tryParse(error.response?.data);
     if (api != null) {
-      return CommonTexts.errorCodes[api.code] ?? (api.message.isEmpty ? CommonTexts.genericError : api.message);
+      final text = CommonTexts.errorCodes[api.code] ?? (api.message.isEmpty ? CommonTexts.genericError : api.message);
+      // Which medicines it is about: the screen may still show their old kind.
+      final isNamed = api.code == ErrorCodes.medicineControlled && api.reasons.isNotEmpty;
+      return isNamed ? '${api.reasons.join(', ')}: $text' : text;
     }
   }
   return CommonTexts.genericError;

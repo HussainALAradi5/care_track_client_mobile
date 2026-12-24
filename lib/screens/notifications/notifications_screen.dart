@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../constants/texts/guardian_texts.dart';
+import '../../constants/texts/licence_texts.dart';
 import '../../constants/texts/notification_texts.dart';
 import '../../constants/texts/privacy_texts.dart';
 import '../../controllers/notifications/notification_inbox_controller.dart';
@@ -18,6 +19,7 @@ import '../../widgets/notifications/notification_tile.dart';
 const _websiteOnly = {
   NotificationLinkType.privacyRequests: PrivacyTexts.answerOnWebsite,
   NotificationLinkType.guardianships: GuardianTexts.websiteOnly,
+  NotificationLinkType.licences: LicenceTexts.websiteOnly,
 };
 
 /// The signed-in person's inbox: live while open, with the read state shared by their devices.

@@ -52,6 +52,10 @@ class NotificationTexts {
     'PRIVACY_REQUEST_RECEIVED': 'New privacy request',
     'PRIVACY_REQUEST_DUE': 'Privacy request due soon',
     'PRIVACY_REQUEST_ANSWERED': 'Privacy request answered',
+    'LICENCE_EXPIRES_SOON': 'Your licence ends soon',
+    'LICENCE_EXPIRED': 'Your licence ended',
+    'STAFF_LICENCE_EXPIRES_SOON': "Somebody's licence ends soon",
+    'STAFF_LICENCE_EXPIRED': "Somebody's licence ended",
   };
 
   /// What the action of a toast says, by where it opens.
@@ -69,6 +73,7 @@ class NotificationTexts {
     NotificationLinkType.payslips: 'View payslips',
     NotificationLinkType.myData: 'View answer',
     NotificationLinkType.myFamily: 'Open My family',
+    NotificationLinkType.myLicence: 'View licence',
     NotificationLinkType.chatConversation: 'Open conversation',
   };
 }

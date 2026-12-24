@@ -12,6 +12,7 @@ class PrescriptionDraft {
   final bool keySpent;
 
   bool get isComplete => items.every((item) => item.isComplete);
+  bool get needsPaper => items.any((item) => item.isSemiControlled);
   bool get canAdd => items.length < PrescriptionRules.maxMedicines;
   bool get canRemove => items.length > 1;
 

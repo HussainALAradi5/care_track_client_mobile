@@ -25,6 +25,11 @@ class Prescription {
   /// For staff only: the server leaves it empty for the patient.
   final String? cancelReason;
 
+  /// Something semi-controlled can still be collected, which needs the paper the doctor signed.
+  bool get needsPaper =>
+      (status == PrescriptionStatus.issued || status == PrescriptionStatus.partiallyCollected) &&
+      items.any((item) => item.isSemiControlled && item.remainingQuantity > 0);
+
   factory Prescription.fromJson(Map<String, dynamic> json) => Prescription(
     id: json['id'] as String,
     hospitalName: json['hospitalName'] as String,

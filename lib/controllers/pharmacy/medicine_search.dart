@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/app_constants.dart';
+import '../../constants/control_styles.dart';
 import '../../constants/texts/prescription_texts.dart';
 import '../../dtos/common/page_request.dart';
 import '../../interfaces/ui/search_loader.dart';
@@ -24,7 +25,8 @@ final medicineSearchProvider = Provider<SearchLoader>((ref) {
       (m) => SearchOption(
         id: m.id,
         label: PrescriptionTexts.named(m.name, m.strength),
-        detail: '${PrescriptionTexts.forms[m.form]} · ${m.genericName}',
+        detail: [PrescriptionTexts.forms[m.form]!, m.genericName, ?controlStyles[m.control]?.label].join(' · '),
+        control: m.control,
       ),
     );
   };
