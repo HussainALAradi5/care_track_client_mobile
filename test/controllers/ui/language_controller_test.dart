@@ -1,17 +1,22 @@
 import 'package:care_track_client_mobile/app.dart';
 import 'package:care_track_client_mobile/constants/app_constants.dart';
 import 'package:care_track_client_mobile/controllers/auth/auth_controller.dart';
+import 'package:care_track_client_mobile/controllers/care/patient_context_controller.dart';
 import 'package:care_track_client_mobile/controllers/core/service_providers.dart';
 import 'package:care_track_client_mobile/controllers/ui/language_controller.dart';
 import 'package:care_track_client_mobile/enums/identity/user_type.dart';
 import 'package:care_track_client_mobile/enums/ui/app_language.dart';
 import 'package:care_track_client_mobile/l10n/texts.dart';
 import 'package:care_track_client_mobile/models/identity/session_user.dart';
+import 'package:care_track_client_mobile/services/api/api_client.dart';
 import 'package:care_track_client_mobile/utilities/time/dates.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../support/api_harness.dart';
 
 /// Signed out until [enter]; remembers which languages were saved to the account.
 class FakeAuth extends AuthController {
@@ -35,7 +40,11 @@ void main() {
   late FakeAuth auth;
   late SharedPreferences preferences;
 
-  Future<ProviderContainer> open({Map<String, Object> stored = const {}, bool isOffered = true}) async {
+  Future<ProviderContainer> open({
+    Map<String, Object> stored = const {},
+    bool isOffered = true,
+    List<Override> overrides = const [],
+  }) async {
     SharedPreferences.setMockInitialValues(stored);
     preferences = await SharedPreferences.getInstance();
     auth = FakeAuth();
@@ -44,6 +53,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(preferences),
         arabicOfferedProvider.overrideWithValue(isOffered),
         authControllerProvider.overrideWith(() => auth),
+        ...overrides,
       ],
     );
     addTearDown(container.dispose);
@@ -92,6 +102,22 @@ void main() {
       ..isRefusing = true;
     expect(await container.read(languageProvider.notifier).choose(AppLanguage.arabic), isFalse);
     expect(container.read(languageProvider), AppLanguage.arabic);
+  });
+
+  test('asks for names in the language of the app, and again when it changes', () async {
+    final server = FakeServer((_) => pageOf([]));
+    final container = await open(
+      overrides: [apiClientProvider.overrideWith((_) => ApiClient(FakeTokens(), dio: dioFor(server)))],
+    );
+    auth.enter();
+    container.listen(patientContextProvider, (_, _) {});
+    await container.read(patientContextProvider.future);
+    expect(server.requests.last.headers['Accept-Language'], 'en');
+
+    await container.read(languageProvider.notifier).choose(AppLanguage.arabic);
+    await container.read(patientContextProvider.future);
+    expect(server.requests.last.path, server.requests.first.path);
+    expect(server.requests.last.headers['Accept-Language'], 'ar');
   });
 
   test('Arabic dates have Arabic names and the digits 0-9, and dates for the server never change', () async {

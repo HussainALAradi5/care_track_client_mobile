@@ -5,6 +5,7 @@ import '../../models/workforce/my_attendance_today.dart';
 import '../../models/workforce/work_attendance.dart';
 import '../core/service_providers.dart';
 import '../identity/staff_context_controller.dart';
+import '../ui/language_controller.dart';
 
 /// The selected Hospital; null signed out, so every attendance view resets then.
 final attendanceHospitalIdProvider = Provider<String?>((ref) => ref.watch(selectedStaffHospitalProvider)?.hospitalId);
@@ -13,6 +14,8 @@ final attendanceHospitalIdProvider = Provider<String?>((ref) => ref.watch(select
 class AttendanceTodayController extends AsyncNotifier<MyAttendanceToday?> {
   @override
   Future<MyAttendanceToday?> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final hospitalId = ref.watch(attendanceHospitalIdProvider);
     return hospitalId == null ? null : ref.read(attendanceServiceProvider).today(hospitalId);
   }
@@ -77,6 +80,7 @@ final attendanceHistoryProvider = FutureProvider<List<WorkAttendance>>((ref) asy
 
 /// Managers: their people here today. Empty for anyone else, whom the server refuses.
 final teamTodayProvider = FutureProvider<List<DayAttendanceRow>>((ref) async {
+  ref.watch(languageProvider);
   final hospitalId = ref.watch(attendanceHospitalIdProvider);
   if (hospitalId == null) return const [];
   try {

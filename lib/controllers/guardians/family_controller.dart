@@ -5,12 +5,16 @@ import '../../models/guardians/child_in_care.dart';
 import '../../models/guardians/my_child.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
+import '../ui/language_controller.dart';
 
 /// The children the signed-in person looks after or asked for.
 class FamilyController extends AsyncNotifier<List<MyChild>> {
   @override
-  Future<List<MyChild>> build() async =>
-      ref.watch(signedInUserIdProvider) == null ? const [] : await ref.read(familyServiceProvider).children();
+  Future<List<MyChild>> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
+    return ref.watch(signedInUserIdProvider) == null ? const [] : await ref.read(familyServiceProvider).children();
+  }
 
   Future<List<MyChild>> refresh() {
     ref.invalidateSelf();

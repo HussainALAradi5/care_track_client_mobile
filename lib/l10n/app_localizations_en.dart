@@ -4000,6 +4000,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverErrorAppointmentNotFound => 'Appointment not found.';
 
   @override
+  String get serverErrorArabicNameExists => 'Another entry has this Arabic name.';
+
+  @override
+  String get serverErrorArabicNameInvalid => 'Write the name with Arabic letters, up to 200 characters.';
+
+  @override
+  String get serverErrorArabicNameTargetNotFound => 'This entry was not found.';
+
+  @override
   String get serverErrorAssignmentCodeExists => 'Assignment code exists.';
 
   @override

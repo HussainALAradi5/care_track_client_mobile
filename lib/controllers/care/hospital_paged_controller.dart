@@ -6,6 +6,7 @@ import '../../dtos/common/page_request.dart';
 import '../../models/common/page_result.dart';
 import '../../models/common/paged_items.dart';
 import 'patient_context_controller.dart';
+import '../ui/language_controller.dart';
 
 /// A paged list for one Hospital: loads the first page, reloads when the Hospital changes, and appends further
 /// pages on demand. Subclasses say how to fetch one page; staff lists also say which Hospital (see [watchHospitalId]).
@@ -22,6 +23,8 @@ abstract class HospitalPagedController<T> extends AsyncNotifier<PagedItems<T>> {
 
   @override
   Future<PagedItems<T>> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final hospitalId = watchHospitalId();
     final loadFor = (hospitalId, ref.watch(carePatientIdProvider));
     // Riverpod keeps the last value through a reload and its failure; the rows of another Hospital or another person

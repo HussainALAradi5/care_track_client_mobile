@@ -7484,6 +7484,24 @@ abstract class AppLocalizations {
   /// **'Appointment not found.'**
   String get serverErrorAppointmentNotFound;
 
+  /// No description provided for @serverErrorArabicNameExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Another entry has this Arabic name.'**
+  String get serverErrorArabicNameExists;
+
+  /// No description provided for @serverErrorArabicNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the name with Arabic letters, up to 200 characters.'**
+  String get serverErrorArabicNameInvalid;
+
+  /// No description provided for @serverErrorArabicNameTargetNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry was not found.'**
+  String get serverErrorArabicNameTargetNotFound;
+
   /// No description provided for @serverErrorAssignmentCodeExists.
   ///
   /// In en, this message translates to:

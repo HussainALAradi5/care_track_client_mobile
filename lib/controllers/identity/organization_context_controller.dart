@@ -5,12 +5,15 @@ import '../../models/identity/organization_context.dart';
 import '../../models/identity/staff_organization.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
+import '../ui/language_controller.dart';
 
 /// The accountant's Organizations with their permission codes, and the selected one, remembered between launches.
 /// Other accounts get an empty context without a call.
 class OrganizationContextController extends AsyncNotifier<OrganizationContext> {
   @override
   Future<OrganizationContext> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final user = await ref.watch(authControllerProvider.future);
     if (user == null || !user.userType.isAccountant) {
       return const OrganizationContext(organizations: [], selectedId: null);
