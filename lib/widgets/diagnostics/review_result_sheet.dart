@@ -20,7 +20,7 @@ Future<void> reviewResult(BuildContext context, TestOrderKey test) async {
 }
 
 /// Marks a result as read, with a note for the patient. It shows the version being reviewed, so after a refusal the
-/// doctor sees the latest one here before trying again; the note stays.
+/// doctor sees the latest one here before trying again; the note stays, and waits until they say they read the new version.
 class ReviewResultSheet extends ConsumerStatefulWidget {
   const ReviewResultSheet({super.key, required this.test});
 
@@ -31,7 +31,7 @@ class ReviewResultSheet extends ConsumerStatefulWidget {
 }
 
 class _ReviewResultSheetState extends ConsumerState<ReviewResultSheet> {
-  late final _note = TextEditingController(text: ref.read(testReviewNoteProvider(widget.test.orderId)));
+  late final _note = TextEditingController(text: ref.read(testReviewNoteProvider(widget.test.orderId)).text);
 
   @override
   void dispose() {
@@ -58,11 +58,15 @@ class _ReviewResultSheetState extends ConsumerState<ReviewResultSheet> {
     final provider = testOrderProvider(widget.test);
     final loaded = ref.watch(provider);
     final order = loaded.value;
+    final notes = testReviewNoteProvider(widget.test.orderId);
+    final version = order?.latest?.version;
+    final needsReview = order != null && order.needsReview;
+    final isOutdated = needsReview && ref.watch(notes).isOutdated(version);
     return FormSheet(
       title: TestTexts.review,
       submitLabel: TestTexts.reviewDone,
       submitIcon: Icons.check_rounded,
-      onSubmit: order == null || !order.needsReview ? null : () => _review(order),
+      onSubmit: needsReview && !isOutdated ? () => _review(order) : null,
       children: [
         AsyncBody<TestOrder>(value: loaded, onRetry: () => ref.invalidate(provider), data: _shown),
         LongTextField(
@@ -70,8 +74,19 @@ class _ReviewResultSheetState extends ConsumerState<ReviewResultSheet> {
           label: TestTexts.noteForPatient,
           helper: TestTexts.noteHint,
           maxLength: TestRules.reviewNoteMax,
-          onChanged: ref.read(testReviewNoteProvider(widget.test.orderId).notifier).set,
+          onChanged: (text) => ref.read(notes.notifier).write(text, shown: version),
         ),
+        if (isOutdated) ...[
+          Semantics(
+            liveRegion: true,
+            child: Text(TestTexts.noteOutdated, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ),
+          OutlinedButton.icon(
+            onPressed: () => ref.read(notes.notifier).readAgain(version),
+            icon: const Icon(Icons.done_rounded),
+            label: const Text(TestTexts.readAgain),
+          ),
+        ],
       ],
     );
   }

@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../constants/realtime.dart';
 import '../../models/chat/chat_message.dart';
 import '../../models/chat/chat_reaction.dart';
 import '../../models/chat/chat_thread_state.dart';
 import '../../models/chat/message_history.dart';
 import '../core/service_providers.dart';
 
-/// What can be done to a message already in the thread: edit, delete, react, its edit history.
+/// What can be done to a message already in the thread: edit, delete, react, its edit history. A change always goes over
+/// REST: only its answer says whether it was accepted, while a live one that came too fast gets none.
 mixin ChatThreadActions on Notifier<ChatThreadState> {
   String get conversationId;
 
@@ -27,7 +27,7 @@ mixin ChatThreadActions on Notifier<ChatThreadState> {
     );
   }
 
-  /// Always over REST: only its answer says whether the new text was accepted, and until then the composer keeps it.
+  /// The composer keeps the new text until the server accepted it.
   Future<void> edit(ChatMessage message, String text) async {
     final edited = await ref.read(chatServiceProvider).edit(conversationId, message.id, text);
     if (!ref.mounted) return;
@@ -35,18 +35,14 @@ mixin ChatThreadActions on Notifier<ChatThreadState> {
     if (state.editing?.id == message.id) setEditing(null);
   }
 
-  /// Live when the channel is up, in which case the frame brings the change back; over REST otherwise.
   Future<void> remove(ChatMessage message) async {
-    final body = {'conversationId': conversationId, 'messageId': message.id};
-    if (ref.read(realtimeChannelProvider).publish(Realtime.chatDelete, body)) return;
     await ref.read(chatServiceProvider).delete(conversationId, message.id);
-    applyDeleted(message.id);
+    if (ref.mounted) applyDeleted(message.id);
   }
 
   Future<void> react(ChatMessage message, String? emoji) async {
-    final body = {'conversationId': conversationId, 'messageId': message.id, 'emoji': emoji};
-    if (ref.read(realtimeChannelProvider).publish(Realtime.chatReact, body)) return;
-    applyReaction(message.id, await ref.read(chatServiceProvider).react(conversationId, message.id, emoji));
+    final reactions = await ref.read(chatServiceProvider).react(conversationId, message.id, emoji);
+    if (ref.mounted) applyReaction(message.id, reactions);
   }
 
   Future<void> toggleHistory(ChatMessage message) async {

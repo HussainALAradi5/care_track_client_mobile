@@ -7,8 +7,6 @@ class Realtime {
   static const chatQueue = '/user/queue/chat';
   static const chatErrorsQueue = '/user/queue/chat-errors';
   static const chatSend = '/app/chat/send';
-  static const chatDelete = '/app/chat/delete';
-  static const chatReact = '/app/chat/react';
   static const chatTyping = '/app/chat/typing';
   static const authorizationHeader = 'Authorization';
   static const bearerPrefix = 'Bearer ';

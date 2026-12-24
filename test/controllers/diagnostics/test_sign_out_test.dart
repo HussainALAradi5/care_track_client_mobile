@@ -24,13 +24,13 @@ void main() {
     await c.read(myTestsProvider.future);
     expect(c.read(myTestsProvider).value?.items, hasLength(1));
     c.read(testOrderDraftProvider('a1').notifier).setQuestion('Diabetes?');
-    c.read(testReviewNoteProvider('to1').notifier).set('Eat less sugar');
+    c.read(testReviewNoteProvider('to1').notifier).write('Eat less sugar', shown: 1);
 
     await (c.read(authControllerProvider.notifier) as FixedAuth).signOutLocally();
     await c.pump();
     await c.read(myTestsProvider.future);
     expect(c.read(testOrderDraftProvider('a1')).question, isEmpty);
-    expect(c.read(testReviewNoteProvider('to1')), isEmpty);
+    expect(c.read(testReviewNoteProvider('to1')).text, isEmpty);
     expect(c.read(myTestsProvider).value?.items, isEmpty);
   });
 }
