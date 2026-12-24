@@ -122,6 +122,10 @@ class CommonTexts {
     'SHIFT_STARTED': 'This shift has already started, so it stays on record.',
     'SHIFT_IN_USE': 'Visits or room cover are booked in this shift. Move or cancel them first.',
     'CLINICIAN_NOT_FOUND': 'This person is not an active doctor or nurse.',
+    'SIGN_IN_AGAIN': 'Sign in again to save your data.',
+    'PRIVACY_REQUEST_ALREADY_WAITING':
+        'You already have a request of this kind. You can send another after the answer.',
+    'PRIVACY_REQUEST_STATE_INVALID': 'This request was already answered or withdrawn.',
     'SIGN_UP_REQUIRED': 'This sign-in has no CareTrack account yet. Finish signing up to use the app.',
     'SIGN_UP_ALREADY_DONE': 'This sign-in already has a CareTrack account.',
     'INVITATION_EMAIL_UNVERIFIED': 'Verify your email from your inbox, then sign in again.',

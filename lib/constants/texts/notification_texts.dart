@@ -49,6 +49,9 @@ class NotificationTexts {
     'TAKEOVER_ASKED': 'Asked to take over a visit',
     'TAKEOVER_ACCEPTED': 'Visit taken over',
     'TAKEOVER_DECLINED': 'Takeover declined',
+    'PRIVACY_REQUEST_RECEIVED': 'New privacy request',
+    'PRIVACY_REQUEST_DUE': 'Privacy request due soon',
+    'PRIVACY_REQUEST_ANSWERED': 'Privacy request answered',
   };
 
   /// What the action of a toast says, by where it opens.
@@ -64,6 +67,7 @@ class NotificationTexts {
     NotificationLinkType.leaveRequest: 'View leave',
     NotificationLinkType.staffRequest: 'View request',
     NotificationLinkType.payslips: 'View payslips',
+    NotificationLinkType.myData: 'View answer',
     NotificationLinkType.chatConversation: 'Open conversation',
   };
 }

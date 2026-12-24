@@ -4,6 +4,7 @@ import '../../constants/app_spacing.dart';
 import '../../constants/texts/profile_texts.dart';
 import '../../widgets/identity/profile/places_section.dart';
 import '../../widgets/identity/profile/preferences_section.dart';
+import '../../widgets/identity/profile/privacy_section.dart';
 import '../../widgets/identity/profile/profile_header.dart';
 import '../../widgets/identity/profile/security_section.dart';
 import '../../widgets/notifications/preferences/notification_preferences_section.dart';
@@ -29,6 +30,8 @@ class ProfileScreen extends StatelessWidget {
         NotificationPreferencesSection(),
         SizedBox(height: AppSpacing.medium),
         SecuritySection(),
+        SizedBox(height: AppSpacing.medium),
+        PrivacySection(),
       ],
     ),
   );

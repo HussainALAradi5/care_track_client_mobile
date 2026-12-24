@@ -36,6 +36,7 @@ import '../../services/chat/chat_service.dart';
 import '../../services/files/device_file_access.dart';
 import '../../services/files/stored_file_service.dart';
 import '../../interfaces/files/file_access.dart';
+import '../../services/privacy/privacy_service.dart';
 import '../../services/realtime/stomp_realtime_channel.dart';
 import '../../config/app_config.dart';
 import '../../interfaces/realtime/realtime_channel.dart';
@@ -79,6 +80,7 @@ final fileAccessProvider = Provider<FileAccess>((ref) => const DeviceFileAccess(
 final realtimeChannelProvider = Provider<RealtimeChannel>(
   (ref) => StompRealtimeChannel(ref.watch(authServiceProvider), AppConfig.realtimeUrl),
 );
+final privacyServiceProvider = Provider((ref) => PrivacyService(ref.watch(apiClientProvider)));
 final staffOrganizationServiceProvider = Provider((ref) => StaffOrganizationService(ref.watch(apiClientProvider)));
 final accountingServiceProvider = Provider((ref) => AccountingService(ref.watch(apiClientProvider)));
 final prescriptionServiceProvider = Provider((ref) => PrescriptionService(ref.watch(apiClientProvider)));

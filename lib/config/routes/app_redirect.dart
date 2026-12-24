@@ -4,6 +4,7 @@ import '../../constants/route_paths.dart';
 import '../../controllers/auth/auth_controller.dart';
 import '../../controllers/auth/pending_sign_up_controller.dart';
 import '../../controllers/identity/care_mode_controller.dart';
+import '../../controllers/privacy/due_notices_controller.dart';
 
 /// Where someone at [at] belongs; null keeps them there. Signed-out people only see sign-in, or the Finish signing up
 /// form when their sign-in has no account yet; signed-in people never see either. Patients get the patient tabs,
@@ -18,9 +19,14 @@ String? appRedirect(Ref ref, String at) {
     final allowed = ref.read(pendingSignUpProvider) ? RoutePaths.signUp : RoutePaths.signIn;
     return at == allowed ? null : allowed;
   }
+  // The privacy notice comes before everything else until it is read.
+  if (ref.read(dueNoticesProvider).value?.isNotEmpty ?? false) {
+    return at == RoutePaths.privacyNotice ? null : RoutePaths.privacyNotice;
+  }
   // The inbox and the person's own account open over any side of the app.
   if (at == RoutePaths.notifications ||
       at == RoutePaths.profile ||
+      at == RoutePaths.privacy ||
       at == RoutePaths.hospitals ||
       at.startsWith(RoutePaths.chat)) {
     return null;
@@ -32,7 +38,12 @@ String? appRedirect(Ref ref, String at) {
     // A staff member on My care may still act on a sick note in My leave.
     if (user.userType.isStaff && at == RoutePaths.staffLeave) return null;
     final leaves =
-        onStaffRoute || onBooksRoute || at == RoutePaths.signIn || at == RoutePaths.signUp || at == RoutePaths.splash;
+        onStaffRoute ||
+        onBooksRoute ||
+        at == RoutePaths.signIn ||
+        at == RoutePaths.signUp ||
+        at == RoutePaths.splash ||
+        at == RoutePaths.privacyNotice;
     return leaves ? RoutePaths.home : null;
   }
   if (user.userType.isAccountant) return onBooksRoute ? null : RoutePaths.books;

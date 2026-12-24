@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../constants/texts/notification_texts.dart';
+import '../../constants/texts/privacy_texts.dart';
 import '../../controllers/notifications/notification_inbox_controller.dart';
 import '../../controllers/notifications/notification_live_controller.dart';
 import '../../controllers/notifications/notification_opener.dart';
 import '../../controllers/notifications/unread_count_controller.dart';
+import '../../enums/notifications/notification_link_type.dart';
 import '../../models/notifications/app_notification.dart';
+import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/notifications/notification_tile.dart';
 
@@ -55,6 +58,11 @@ class NotificationsScreen extends ConsumerWidget {
 
   Future<void> _open(BuildContext context, WidgetRef ref, AppNotification notification) async {
     final path = await ref.read(notificationOpenerProvider).open(notification);
-    if (path != null && context.mounted) context.go(path);
+    if (!context.mounted) return;
+    if (path != null) {
+      context.go(path);
+    } else if (notification.linkType == NotificationLinkType.privacyRequests) {
+      AppSnack.success(context, PrivacyTexts.answerOnWebsite);
+    }
   }
 }

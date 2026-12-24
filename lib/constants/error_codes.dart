@@ -2,6 +2,7 @@
 class ErrorCodes {
   const ErrorCodes._();
 
+  static const signInAgain = 'SIGN_IN_AGAIN';
   static const signUpRequired = 'SIGN_UP_REQUIRED';
   static const invitationNotFound = 'INVITATION_NOT_FOUND';
   static const residenceRequired = 'RESIDENCE_REQUIRED';

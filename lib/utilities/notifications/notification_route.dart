@@ -1,7 +1,7 @@
 import '../../constants/route_paths.dart';
 import '../../enums/notifications/notification_link_type.dart';
 
-/// The screen a notification opens.
+/// The screen a notification opens; null for what only the website has.
 String? notificationRoute(NotificationLinkType type, {required bool staff, String? linkId}) => switch (type) {
   NotificationLinkType.booking => staff ? RoutePaths.staffQueue : RoutePaths.requests,
   NotificationLinkType.appointment ||
@@ -16,5 +16,7 @@ String? notificationRoute(NotificationLinkType type, {required bool staff, Strin
   NotificationLinkType.staffRequest => RoutePaths.staffRequests,
   NotificationLinkType.leaveRequest => RoutePaths.staffLeave,
   NotificationLinkType.payslips => RoutePaths.staffPayslips,
+  NotificationLinkType.myData => RoutePaths.privacy,
+  NotificationLinkType.privacyRequests => null,
   NotificationLinkType.chatConversation => linkId == null ? RoutePaths.chat : RoutePaths.chatThread(linkId),
 };

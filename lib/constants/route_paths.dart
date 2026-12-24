@@ -17,6 +17,8 @@ class RoutePaths {
   static const find = '/find';
   static const hospitals = '/hospitals';
   static const profile = '/profile';
+  static const privacy = '/privacy';
+  static const privacyNotice = '/privacy-notice';
   static const notifications = '/notifications';
   static const chat = '/chat';
   static String chatThread(String id) => '/chat/$id';

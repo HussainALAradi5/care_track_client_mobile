@@ -39,6 +39,13 @@ class Endpoints {
   static const notificationsReadAll = '/notifications/read-all';
   static const notificationPreferences = '/notifications/preferences';
   static String notificationRead(String id) => '/notifications/$id/read';
+  static const privacyNotices = '/privacy/notices';
+  static const privacyNoticesDue = '/privacy/notices/due';
+  static String privacyNoticeRead(String organizationId) => '/privacy/notices/$organizationId/read';
+  static String privacyCopy(String hospitalId) => '/privacy/hospitals/$hospitalId/copy';
+  static const privacyRequests = '/privacy/requests';
+  static const myPrivacyRequests = '/privacy/requests/mine';
+  static String withdrawPrivacyRequest(String id) => '/privacy/requests/$id/withdraw';
   static const myStaffHospitals = '/auth/me/hospitals';
   static const myOrganizations = '/auth/me/organizations';
   static const myHospitals = '/patients/me/hospitals';
