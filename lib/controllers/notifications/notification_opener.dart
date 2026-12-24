@@ -1,5 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../ui/app_toast_controller.dart';
+import '../guardians/person_switch.dart';
+import '../guardians/family_controller.dart';
+import '../../constants/texts/family_texts.dart';
+import '../../models/ui/app_toast.dart';
+import '../../models/guardians/my_child.dart';
+import '../../models/guardians/child_in_care.dart';
 import '../../constants/route_paths.dart';
 import '../../enums/notifications/notification_link_type.dart';
 import '../../models/notifications/app_notification.dart';
@@ -17,6 +24,17 @@ import '../workforce/my_rooms_controller.dart';
 import '../privacy/my_privacy_requests_controller.dart';
 import 'notification_inbox_controller.dart';
 
+/// About somebody's care as a patient: opened as the person it is about.
+const _asPatient = {
+  NotificationLinkType.appointment,
+  NotificationLinkType.booking,
+  NotificationLinkType.prescription,
+  NotificationLinkType.testResult,
+  NotificationLinkType.payment,
+  NotificationLinkType.refund,
+  NotificationLinkType.myData,
+};
+
 const _ownCare = {NotificationLinkType.prescription, NotificationLinkType.testResult};
 
 /// Always work, also for staff who look at their own care.
@@ -30,10 +48,14 @@ class NotificationOpener {
 
   Future<String?> open(AppNotification notification) async {
     final isStaff = _ref.read(authControllerProvider).value?.userType.isStaff ?? false;
-    final ownCare = _ownCare.contains(notification.linkType);
+    final isChild = notification.aboutPatientId != null && _asPatient.contains(notification.linkType);
+    final ownCare = isChild || _ownCare.contains(notification.linkType);
     final work = _work.contains(notification.linkType);
     final staffSide = isStaff && !ownCare && (work || !_ref.read(careModeProvider));
     final path = notificationRoute(notification.linkType, staff: staffSide, linkId: notification.linkId);
+    if (!staffSide && _asPatient.contains(notification.linkType) && !await _selectPerson(notification.aboutPatientId)) {
+      return RoutePaths.family;
+    }
     _selectHospital(notification.hospitalId, staffSide);
     _forget(notification.linkType);
     await _ref.read(notificationInboxProvider.notifier).markRead(notification);
@@ -42,6 +64,21 @@ class NotificationOpener {
       await _ref.read(careModeProvider.notifier).set(ownCare);
     }
     return path;
+  }
+
+  /// The child the news is about, else the person themself. False when they no longer look after the child.
+  Future<bool> _selectPerson(String? childId) async {
+    ChildInCare? child;
+    if (childId != null) {
+      final children = await _ref.read(familyProvider.future).catchError((Object _) => const <MyChild>[]);
+      child = ChildInCare.of(children).where((person) => person.id == childId).firstOrNull;
+      if (child == null) {
+        _ref.read(appToastProvider.notifier).show(const AppToast(message: FamilyTexts.accessEnded));
+        return false;
+      }
+    }
+    await _ref.read(personSwitchProvider.notifier).switchTo(child);
+    return true;
   }
 
   /// One already open may have changed since, so it is read again.

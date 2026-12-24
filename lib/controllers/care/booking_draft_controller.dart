@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../guardians/acting_controller.dart';
 import '../../constants/texts/common_texts.dart';
 import '../../dtos/care/create_booking_request.dart';
 import '../../models/care/booking_draft.dart';
@@ -16,7 +17,10 @@ const _lastStep = 3;
 /// The booking wizard: Hospital → doctor → day and time → review and send.
 class BookingDraftController extends Notifier<BookingDraft> {
   @override
-  BookingDraft build() => BookingDraft();
+  BookingDraft build() {
+    ref.watch(carePatientIdProvider);
+    return BookingDraft();
+  }
 
   bool get canContinue {
     final draft = state;

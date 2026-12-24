@@ -36,6 +36,9 @@ Future<void> choose(WidgetTester tester, String field, String row) async {
 Future<void> fillRequired(WidgetTester tester) async {
   await tester.tap(find.text('Female'));
   await tester.tap(find.text('Married'));
+  await tester.tap(find.text('Date of birth'), warnIfMissed: false);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('OK'));
   await tester.pumpAndSettle();
   await choose(tester, 'Nationality', 'Bahrain');
   await choose(tester, 'Country you live in', 'Bahrain');
@@ -52,7 +55,7 @@ void main() {
     final server = await pumpScreen(tester, const SignUpScreen(), accepting);
     await tester.tap(find.widgetWithText(FilledButton, 'Finish signing up'));
     await tester.pumpAndSettle();
-    expect(find.text('Required'), findsNWidgets(6));
+    expect(find.text('Required'), findsNWidgets(7));
     expect(find.text('Enter your address.'), findsOneWidget);
     expect(find.text('Fill in the highlighted fields first.'), findsOneWidget);
     expect(server.requests.where((r) => r.path == '/auth/sign-up'), isEmpty);
@@ -65,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(server.lastTo('/auth/sign-up').data, {
       'phoneNumber': null,
-      'dateOfBirth': null,
+      'dateOfBirth': '${DateTime.now().year - 30}-01-01',
       'gender': 'FEMALE',
       'maritalStatus': 'MARRIED',
       'nationalityCountryId': 'c1',
@@ -98,6 +101,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('This sign-in already has a CareTrack account.'), findsOneWidget);
     expect(find.byType(SignUpScreen), findsOneWidget);
+  });
+
+  testWidgets('somebody too young reads who can add them instead', (tester) async {
+    await pumpScreen(
+      tester,
+      const SignUpScreen(),
+      (r) => r.path == '/auth/sign-up' ? const Failure(403, 'UNDER_AGE') : catalog(r),
+    );
+    await fillRequired(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Finish signing up'));
+    await tester.pumpAndSettle();
+    expect(find.text('A parent or guardian looks after your care here'), findsOneWidget);
+    expect(find.text('Nationality'), findsNothing);
+    expect(find.text('Use another account'), findsOneWidget);
   });
 
   testWidgets('a mistyped mobile number is flagged', (tester) async {

@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 
 import 'allergy_json.dart';
 import 'api_harness.dart';
+import 'family_json.dart';
 import 'pictures.dart';
 import 'prescription_json.dart';
 import 'test_order_json.dart';
@@ -30,6 +31,8 @@ const cancelTestPath = '$testPath/cancel';
 const reviewTestPath = '$testPath/review';
 const toReviewPath = '/hospitals/h1/test-orders/to-review';
 const testTypesPath = '/hospitals/h1/test-types';
+const contactsPath = '/hospitals/h1/patients/p1/contacts';
+const hidingPath = '$visitPath/hide-from-guardians';
 const medicalPath = '/hospitals/h1/patients/p1/medical-history';
 const familyPath = '/hospitals/h1/patients/p1/family-history';
 const allergiesPath = '/hospitals/h1/patients/p1/allergies';
@@ -222,6 +225,15 @@ class VisitServer {
   final refuse = <String, Failure>{};
   bool offline = false;
 
+  Map<String, Object?> contacts = adultContactsJson;
+  String? hiddenBecause;
+
+  Map<String, Object?> _hiding(RequestOptions r) {
+    if (r.method == 'POST') hiddenBecause = (r.data as Map<String, dynamic>)['reason'] as String;
+    if (r.method == 'DELETE') hiddenBecause = null;
+    return {'hidden': hiddenBecause != null, 'reason': hiddenBecause, 'hiddenAt': null, 'canChange': true};
+  }
+
   Object? answer(RequestOptions r) {
     final held = hold.remove('${r.method} ${r.path}');
     if (held != null) return held.then((_) => answer(r));
@@ -274,6 +286,8 @@ class VisitServer {
         testTypeJson(id: 'type2', name: 'Chest X-ray', kind: 'IMAGING', preparation: null),
       ]),
       medicalPath when posting => medicalJson(id: 'm2', condition: (r.data as Map)['condition'] as String),
+      contactsPath => contacts,
+      hidingPath => _hiding(r),
       medicalPath => pageOf([medicalJson()]),
       familyPath => pageOf([familyJson()]),
       allergiesPath when posting => _recordAllergy(r),

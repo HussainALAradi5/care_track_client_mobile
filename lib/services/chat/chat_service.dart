@@ -53,10 +53,11 @@ class ChatService {
     required String hospitalId,
     required ConversationKind kind,
     String? targetUserId,
+    String? patientId,
   }) async => Conversation.fromJson(
     await _api.post(
       Endpoints.chatConversations,
-      body: {'hospitalId': hospitalId, 'kind': kind.wire, 'targetUserId': targetUserId},
+      body: {'hospitalId': hospitalId, 'kind': kind.wire, 'targetUserId': targetUserId, 'patientId': patientId},
     ),
   );
 

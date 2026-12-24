@@ -68,6 +68,7 @@ class NotificationTexts {
     NotificationLinkType.staffRequest: 'View request',
     NotificationLinkType.payslips: 'View payslips',
     NotificationLinkType.myData: 'View answer',
+    NotificationLinkType.myFamily: 'Open My family',
     NotificationLinkType.chatConversation: 'Open conversation',
   };
 }

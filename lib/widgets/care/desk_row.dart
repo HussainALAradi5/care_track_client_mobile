@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../guardians/child_badge.dart';
 import '../../constants/status_styles.dart';
 import '../../constants/texts/staff_texts.dart';
 import '../../enums/ui/button_variant.dart';
@@ -41,6 +42,7 @@ class DeskRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(a.patientName, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
+                      ChildBadge(birthDate: a.patientDateOfBirth),
                       Text(
                         '${visitTime(a.startsAt, a.endsAt)} · ${StaffTexts.withClinician(clinicianLabel(a))}',
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),

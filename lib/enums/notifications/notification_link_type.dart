@@ -23,7 +23,13 @@ enum NotificationLinkType {
   privacyRequests('PRIVACY_REQUESTS'),
 
   /// The person's own data and requests.
-  myData('MY_DATA');
+  myData('MY_DATA'),
+
+  /// The reception's list of guardians, which only the website has.
+  guardianships('GUARDIANSHIPS'),
+
+  /// The person's own children.
+  myFamily('MY_FAMILY');
 
   const NotificationLinkType(this.wire);
   final String wire;

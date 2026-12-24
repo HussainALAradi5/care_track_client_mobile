@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../guardians/acting_controller.dart';
 import '../../constants/app_constants.dart';
 import '../../dtos/common/page_request.dart';
 import '../../models/common/page_result.dart';
@@ -17,14 +18,16 @@ abstract class HospitalPagedController<T> extends AsyncNotifier<PagedItems<T>> {
   /// The same Hospital read once, for loading further pages.
   String? readHospitalId() => ref.read(selectedHospitalProvider)?.id;
 
-  String? _loadedFor;
+  (String?, String?)? _loadedFor;
 
   @override
   Future<PagedItems<T>> build() async {
     final hospitalId = watchHospitalId();
-    // Riverpod keeps the last value through a reload and its failure; another Hospital's rows must not stay.
-    if (hospitalId != _loadedFor && state.hasValue) state = AsyncData(PagedItems<T>.notLoaded());
-    _loadedFor = hospitalId;
+    final loadFor = (hospitalId, ref.watch(carePatientIdProvider));
+    // Riverpod keeps the last value through a reload and its failure; the rows of another Hospital or another person
+    // must not stay.
+    if (loadFor != _loadedFor && state.hasValue) state = AsyncData(PagedItems<T>.notLoaded());
+    _loadedFor = loadFor;
     if (hospitalId == null) return PagedItems<T>(items: const [], nextPage: 0, hasNext: false);
     return _toItems(await fetch(hospitalId, const PageRequest(page: 0, pageSize: AppConstants.pageSize)), const []);
   }

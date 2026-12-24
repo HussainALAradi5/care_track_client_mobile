@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../constants/texts/guardian_texts.dart';
 import '../../constants/texts/notification_texts.dart';
 import '../../constants/texts/privacy_texts.dart';
 import '../../controllers/notifications/notification_inbox_controller.dart';
@@ -13,6 +14,11 @@ import '../../models/notifications/app_notification.dart';
 import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/notifications/notification_tile.dart';
+
+const _websiteOnly = {
+  NotificationLinkType.privacyRequests: PrivacyTexts.answerOnWebsite,
+  NotificationLinkType.guardianships: GuardianTexts.websiteOnly,
+};
 
 /// The signed-in person's inbox: live while open, with the read state shared by their devices.
 class NotificationsScreen extends ConsumerWidget {
@@ -57,12 +63,14 @@ class NotificationsScreen extends ConsumerWidget {
   }
 
   Future<void> _open(BuildContext context, WidgetRef ref, AppNotification notification) async {
+    // Taken first: news about a child switches the person, which closes this screen.
+    final router = GoRouter.of(context);
     final path = await ref.read(notificationOpenerProvider).open(notification);
-    if (!context.mounted) return;
     if (path != null) {
-      context.go(path);
-    } else if (notification.linkType == NotificationLinkType.privacyRequests) {
-      AppSnack.success(context, PrivacyTexts.answerOnWebsite);
+      router.go(path);
+    } else if (context.mounted) {
+      final hint = _websiteOnly[notification.linkType];
+      if (hint != null) AppSnack.success(context, hint);
     }
   }
 }

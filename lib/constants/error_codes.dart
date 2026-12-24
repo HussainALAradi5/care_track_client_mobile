@@ -2,6 +2,8 @@
 class ErrorCodes {
   const ErrorCodes._();
 
+  static const actingNotAllowed = 'ACTING_NOT_ALLOWED';
+  static const underAge = 'UNDER_AGE';
   static const signInAgain = 'SIGN_IN_AGAIN';
   static const signUpRequired = 'SIGN_UP_REQUIRED';
   static const invitationNotFound = 'INVITATION_NOT_FOUND';

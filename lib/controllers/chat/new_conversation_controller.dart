@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../constants/texts/chat_texts.dart';
 import '../../constants/chat_constants.dart';
 import '../../dtos/common/page_request.dart';
 import '../../enums/chat/conversation_kind.dart';
@@ -7,23 +8,23 @@ import '../../interfaces/ui/search_loader.dart';
 import '../../models/chat/chat_contact.dart';
 import '../../models/chat/chat_hospital.dart';
 import '../../models/ui/search_option.dart';
-import '../auth/auth_controller.dart';
+import '../guardians/acting_controller.dart';
 import '../core/service_providers.dart';
 import 'chat_conversations_controller.dart';
 
 /// The Hospitals where the caller may chat; empty signed out.
 final chatHospitalsProvider = FutureProvider.autoDispose<List<ChatHospital>>((ref) async {
-  if (ref.watch(signedInUserIdProvider) == null) return const [];
+  if (ref.watch(carePatientIdProvider) == null) return const [];
   return ref.read(chatServiceProvider).hospitals();
 });
 
 /// The contact picker: which Hospital, and starting a conversation with someone found there.
 class NewConversationController extends Notifier<ChatHospital?> {
-  final _kinds = <String, ConversationKind>{};
+  final _found = <String, ChatContact>{};
 
   @override
   ChatHospital? build() {
-    ref.watch(signedInUserIdProvider);
+    ref.watch(carePatientIdProvider);
     return null;
   }
 
@@ -44,23 +45,28 @@ class NewConversationController extends Notifier<ChatHospital?> {
             ),
           );
       return contacts.map((ChatContact c) {
-        _kinds[c.userId] = c.kind;
-        return SearchOption(id: c.userId, label: c.name, detail: c.kind.label);
+        // One guardian can be there for several children.
+        final id = '${c.userId}/${c.patientId}';
+        final child = c.patientName;
+        _found[id] = c;
+        return SearchOption(id: id, label: c.name, detail: child == null ? c.kind.label : ChatTexts.guardianOf(child));
       });
     };
   }
 
   /// Starts or reopens a conversation; the returned id is opened.
-  Future<String> startWith(SearchOption contact) =>
-      _start(_kinds[contact.id] ?? ConversationKind.staff, targetUserId: contact.id);
+  Future<String> startWith(SearchOption option) {
+    final contact = _found[option.id]!;
+    return _start(contact.kind, targetUserId: contact.userId, patientId: contact.patientId);
+  }
 
   /// Asks patient support, which the server assigns.
   Future<String> startSupport() => _start(ConversationKind.patientSupport);
 
-  Future<String> _start(ConversationKind kind, {String? targetUserId}) async {
+  Future<String> _start(ConversationKind kind, {String? targetUserId, String? patientId}) async {
     final conversation = await ref
         .read(chatServiceProvider)
-        .start(hospitalId: state!.hospitalId, kind: kind, targetUserId: targetUserId);
+        .start(hospitalId: state!.hospitalId, kind: kind, targetUserId: targetUserId, patientId: patientId);
     ref.read(chatConversationsProvider.notifier).upsert(conversation);
     return conversation.id;
   }

@@ -48,6 +48,16 @@ class Endpoints {
   static String withdrawPrivacyRequest(String id) => '/privacy/requests/$id/withdraw';
   static const myStaffHospitals = '/auth/me/hospitals';
   static const myOrganizations = '/auth/me/organizations';
+  // Children and guardians
+  static const myChildren = '/guardians/me/children';
+  static String stopGuardianship(String guardianshipId) => '$myChildren/$guardianshipId/end';
+  static const myNextOfKin = '/patients/me/next-of-kin';
+  static const myBirthDate = '/patients/me/birth-date';
+  static String patientContacts(String hospitalId, String patientId) =>
+      '/hospitals/$hospitalId/patients/$patientId/contacts';
+  static String visitHiding(String hospitalId, String appointmentId) =>
+      '/hospitals/$hospitalId/appointments/$appointmentId/hide-from-guardians';
+
   static const myHospitals = '/patients/me/hospitals';
   static const enrollMe = '/patients/me/hospitals';
   static String myCareTeam(String hospitalId) => '/hospitals/$hospitalId/patients/me/care-team';

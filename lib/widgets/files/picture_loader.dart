@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/texts/file_texts.dart';
-import '../../controllers/auth/auth_controller.dart';
+import '../../controllers/guardians/acting_controller.dart';
 import '../../controllers/files/picture_controller.dart';
 import '../../models/files/stored_file.dart';
 import 'decoded_picture.dart';
@@ -25,7 +25,7 @@ class PictureLoader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userId = ref.watch(signedInUserIdProvider);
+    final userId = ref.watch(carePatientIdProvider);
     if (userId == null) return const SizedBox.shrink();
     final provider = pictureProvider((userId: userId, path: file.path));
     void retry() => ref.invalidate(provider);

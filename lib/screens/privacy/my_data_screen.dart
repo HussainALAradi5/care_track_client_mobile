@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../widgets/guardians/acting_bar.dart';
+import '../../models/identity/enrolled_hospital.dart';
+import '../../controllers/guardians/acting_controller.dart';
+import '../../controllers/care/patient_context_controller.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/texts/privacy_texts.dart';
 import '../../controllers/privacy/my_privacy_requests_controller.dart';
@@ -25,8 +29,9 @@ class MyDataScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final requests = ref.read(myPrivacyRequestsProvider.notifier);
+    final child = ref.watch(childInCareProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text(PrivacyTexts.title)),
+      appBar: AppBar(title: Text(child == null ? PrivacyTexts.title : PrivacyTexts.titleOf(child.name))),
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(privacyNoticesProvider);
@@ -35,6 +40,7 @@ class MyDataScreen extends ConsumerWidget {
         child: ListView(
           padding: AppSpacing.page,
           children: [
+            const ActingBar(),
             AsyncBody<List<PrivacyNotice>>(
               value: ref.watch(privacyNoticesProvider),
               onRetry: () => ref.invalidate(privacyNoticesProvider),
@@ -46,13 +52,26 @@ class MyDataScreen extends ConsumerWidget {
     );
   }
 
-  Widget _sections(BuildContext context, WidgetRef ref, List<PrivacyNotice> notices) {
+  Widget _sections(BuildContext context, WidgetRef ref, List<PrivacyNotice> own) {
     const gap = SizedBox(height: AppSpacing.medium);
+    final child = ref.watch(childInCareProvider);
+    // For a child: only the Organizations whose hospitals let the person act, and those hospitals.
+    final notices = [
+      for (final notice in own)
+        if (child == null || child.organizationIds.contains(notice.organizationId)) notice,
+    ];
+    final hospitals = child == null
+        ? [for (final notice in notices) ...notice.hospitals]
+        : [
+            for (final h in ref.watch(patientContextProvider).value?.hospitals ?? const <EnrolledHospital>[])
+              (id: h.id, name: h.name),
+          ];
     final requests = ref.read(myPrivacyRequestsProvider.notifier);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DataCopySection(hospitals: [for (final notice in notices) ...notice.hospitals]),
+        gap,
+        DataCopySection(hospitals: hospitals),
         if (notices.isNotEmpty) ...[
           gap,
           PrivacyRequestForm(organizations: notices),

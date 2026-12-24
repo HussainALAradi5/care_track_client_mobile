@@ -12,6 +12,7 @@ class Booking {
     required this.status,
     required this.version,
     this.patientName = '',
+    this.patientDateOfBirth,
     this.clinicianName = '',
     this.rejectionReason,
   });
@@ -25,6 +26,7 @@ class Booking {
   final BookingStatus status;
   final int version;
   final String patientName;
+  final DateTime? patientDateOfBirth;
   final String clinicianName;
   final String? rejectionReason;
 
@@ -40,6 +42,9 @@ class Booking {
     status: BookingStatus.fromWire(json['status'] as String),
     version: (json['version'] as num).toInt(),
     patientName: json['patientName'] as String? ?? '',
+    patientDateOfBirth: json['patientDateOfBirth'] == null
+        ? null
+        : DateTime.parse(json['patientDateOfBirth'] as String),
     clinicianName: json['clinicianName'] as String? ?? '',
     rejectionReason: json['rejectionReason'] as String?,
   );

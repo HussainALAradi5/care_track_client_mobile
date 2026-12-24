@@ -11,6 +11,7 @@ class AppNotification {
     required this.hospitalId,
     required this.read,
     required this.createdAt,
+    this.aboutPatientId,
   });
 
   final String id;
@@ -24,6 +25,9 @@ class AppNotification {
   final bool read;
   final DateTime createdAt;
 
+  /// The child, when the person hears about it as a guardian.
+  final String? aboutPatientId;
+
   AppNotification copyWith({required bool read}) => AppNotification(
     id: id,
     type: type,
@@ -33,6 +37,7 @@ class AppNotification {
     hospitalId: hospitalId,
     read: read,
     createdAt: createdAt,
+    aboutPatientId: aboutPatientId,
   );
 
   factory AppNotification.fromJson(Map<String, dynamic> json) => AppNotification(
@@ -44,5 +49,6 @@ class AppNotification {
     hospitalId: json['hospitalId'] as String?,
     read: json['read'] as bool,
     createdAt: DateTime.parse(json['createdAt'] as String),
+    aboutPatientId: json['aboutPatientId'] as String?,
   );
 }

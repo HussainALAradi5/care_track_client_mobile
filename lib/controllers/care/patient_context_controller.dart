@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../guardians/acting_controller.dart';
 import '../../constants/app_constants.dart';
 import '../../dtos/common/page_request.dart';
 import '../../models/care/patient_context.dart';
@@ -7,10 +8,16 @@ import '../../models/identity/enrolled_hospital.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
 
-/// The patient's Hospitals and the selected one, remembered between launches.
+/// The Hospitals of the person the screens are for and the selected one, remembered between launches.
 class PatientContextController extends AsyncNotifier<PatientContext> {
+  String? _loadedFor;
+
   @override
   Future<PatientContext> build() async {
+    final patientId = ref.watch(carePatientIdProvider);
+    // Riverpod keeps the last value through a reload; another person's hospitals must not stay.
+    if (patientId != _loadedFor) state = const AsyncLoading();
+    _loadedFor = patientId;
     final user = await ref.watch(authControllerProvider.future);
     if (user == null) return const PatientContext(hospitals: [], selectedId: null);
     final page = await ref
@@ -33,6 +40,8 @@ class PatientContextController extends AsyncNotifier<PatientContext> {
     final current = state.value;
     if (current == null || current.selectedId == hospitalId) return;
     state = AsyncData(PatientContext(hospitals: current.hospitals, selectedId: hospitalId));
+    // Remembered for the person themself only.
+    if (ref.read(childInCareProvider) != null) return;
     await ref.read(sharedPreferencesProvider).setString(AppConstants.hospitalKey, hospitalId);
   }
 }

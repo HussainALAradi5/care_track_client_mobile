@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../controllers/guardians/acting_controller.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/document_texts.dart';
@@ -24,7 +25,9 @@ class SickNoteUse extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final works = ref.watch(authControllerProvider).value?.userType.isStaff ?? false;
+    final isStaff = ref.watch(authControllerProvider).value?.userType.isStaff ?? false;
+    // A child's sick note is not the person's own leave.
+    final works = isStaff && ref.watch(childInCareProvider) == null;
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.medium),

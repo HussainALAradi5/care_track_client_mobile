@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../widgets/guardians/acting_bar.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/chat_texts.dart';
@@ -42,6 +43,8 @@ class NewConversationScreen extends ConsumerWidget {
             : ListView(
                 padding: AppSpacing.page,
                 children: [
+                  const ActingBar(),
+                  const SizedBox(height: AppSpacing.medium),
                   DropdownButtonFormField<ChatHospital>(
                     initialValue: chosen,
                     decoration: const InputDecoration(labelText: ChatTexts.chooseHospital),
