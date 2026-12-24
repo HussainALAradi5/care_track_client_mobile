@@ -103,6 +103,9 @@ class PrescriptionDraftController extends Notifier<PrescriptionDraft> {
     try {
       return await ref.read(prescriptionServiceProvider).issue(hospitalId, sessionId, request, requestKey: key);
     } catch (error) {
+      if (apiErrorCodeOf(error) == ErrorCodes.birthDateRequired) {
+        throw const UserFacingError(PrescriptionTexts.birthDateNeeded);
+      }
       // Elsewhere this code is about a booking request someone else decided.
       if (apiErrorCodeOf(error) != ErrorCodes.idempotencyConflict) rethrow;
       if (ref.mounted && state.requestKey == key) state = state.copyWith(keySpent: true);

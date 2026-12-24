@@ -18,6 +18,7 @@ String? notificationRoute(NotificationLinkType type, {required bool staff, Strin
   NotificationLinkType.payslips => RoutePaths.staffPayslips,
   NotificationLinkType.myData => RoutePaths.privacy,
   NotificationLinkType.myFamily => RoutePaths.family,
-  NotificationLinkType.privacyRequests || NotificationLinkType.guardianships => null,
+  NotificationLinkType.myLicence => RoutePaths.profile,
+  NotificationLinkType.privacyRequests || NotificationLinkType.guardianships || NotificationLinkType.licences => null,
   NotificationLinkType.chatConversation => linkId == null ? RoutePaths.chat : RoutePaths.chatThread(linkId),
 };

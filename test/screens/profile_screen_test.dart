@@ -6,6 +6,8 @@ import 'package:care_track_client_mobile/enums/identity/user_type.dart';
 import 'package:care_track_client_mobile/models/identity/session_user.dart';
 import 'package:care_track_client_mobile/screens/identity/profile_screen.dart';
 import 'package:care_track_client_mobile/widgets/common/pickers/picker_style_sheet.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -45,6 +47,48 @@ void main() {
     await tester.tap(find.text('My care'));
     await tester.pumpAndSettle();
     expect(find.text('Patient Hospital'), findsOneWidget);
+  });
+
+  testWidgets('a doctor reads their own licence, a patient has none', (tester) async {
+    Map<String, dynamic> answer(RequestOptions r) => switch (r.path) {
+      '/auth/me/hospitals' => pageOf([
+        {
+          'hospitalId': 'h1',
+          'organizationId': 'o1',
+          'code': 'H1',
+          'name': 'Dev Hospital',
+          'administrator': false,
+          'permissions': <String>[],
+        },
+      ]),
+      '/organizations/o1/employees/u2/licence' => {
+        'userId': 'u2',
+        'userType': 'DOCTOR',
+        'state': 'EXPIRES_SOON',
+        'number': 'NHRA-1',
+        'issuedOn': '2026-01-01',
+        'expiresOn': '2027-01-20',
+        'mayPrescribeSemiControlled': true,
+      },
+      _ => hospitals(),
+    };
+    await pumpScreen(
+      tester,
+      const ProfileScreen(),
+      answer,
+      overrides: [authControllerProvider.overrideWith(() => FixedAuth(doctor))],
+    );
+    for (final text in ['Ends soon', 'NHRA-1', '20 Jan 2027', 'May prescribe semi-controlled medicines']) {
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+    await tester.pumpWidget(const SizedBox());
+    await pumpScreen(
+      tester,
+      const ProfileScreen(),
+      answer,
+      overrides: [authControllerProvider.overrideWith(() => FixedAuth(patient))],
+    );
+    expect(find.text('Professional licence'), findsNothing);
   });
 
   testWidgets('a failed hospital list shows the error with a retry', (tester) async {

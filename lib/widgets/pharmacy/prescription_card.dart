@@ -39,6 +39,10 @@ class PrescriptionCard extends StatelessWidget {
         const SizedBox(height: AppSpacing.small),
         if (reason != null) ...[Text(PrescriptionTexts.cancelReason(reason)), const SizedBox(height: AppSpacing.small)],
         PrescriptionMedicines(prescription: prescription, forStaff: true),
+        if (prescription.needsPaper) ...[
+          const SizedBox(height: AppSpacing.small),
+          Text(PrescriptionTexts.printOnWebsite, style: theme.textTheme.bodySmall),
+        ],
         if (onCancel != null)
           Align(
             alignment: AlignmentDirectional.centerEnd,

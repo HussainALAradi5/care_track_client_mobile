@@ -223,6 +223,10 @@ class VisitServer {
   /// The next answer to a "METHOD path" waits for this.
   final hold = <String, Future<void>>{};
   final refuse = <String, Failure>{};
+  List<Map<String, dynamic>> medicines = [
+    medicineJson(),
+    medicineJson(id: 'med2', name: 'Ibuprofen', strength: '400 mg'),
+  ];
   bool offline = false;
 
   Map<String, Object?> contacts = adultContactsJson;
@@ -269,7 +273,7 @@ class VisitServer {
       cancelPrescriptionPath => (prescriptions = [
         prescriptionJson(status: 'CANCELLED', cancelReason: (r.data as Map<String, dynamic>)['reason'] as String),
       ]).first,
-      medicinesPath => pageOf([medicineJson(), medicineJson(id: 'med2', name: 'Ibuprofen', strength: '400 mg')]),
+      medicinesPath => pageOf(medicines),
       testsPath when posting => _order(r),
       testsPath => pageOf(tests),
       toReviewPath => pageOf([

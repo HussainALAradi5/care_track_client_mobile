@@ -29,6 +29,7 @@ import '../../services/identity/staff_hospital_service.dart';
 import '../../services/identity/staff_organization_service.dart';
 import '../../services/workforce/attendance_service.dart';
 import '../../services/workforce/leave_service.dart';
+import '../../services/workforce/licence_service.dart';
 import '../../services/workforce/payslip_service.dart';
 import '../../services/workforce/team_service.dart';
 import '../../services/workforce/room_coverage_service.dart';
@@ -78,6 +79,7 @@ final clinicalHistoryServiceProvider = Provider((ref) => ClinicalHistoryService(
 final allergyServiceProvider = Provider((ref) => AllergyService(ref.watch(apiClientProvider)));
 final roomCoverageServiceProvider = Provider((ref) => RoomCoverageService(ref.watch(apiClientProvider)));
 final staffHospitalServiceProvider = Provider((ref) => StaffHospitalService(ref.watch(apiClientProvider)));
+final licenceServiceProvider = Provider((ref) => LicenceService(ref.watch(apiClientProvider)));
 final leaveServiceProvider = Provider((ref) => LeaveService(ref.watch(apiClientProvider)));
 final payslipServiceProvider = Provider((ref) => PayslipService(ref.watch(apiClientProvider)));
 final teamServiceProvider = Provider((ref) => TeamService(ref.watch(apiClientProvider)));

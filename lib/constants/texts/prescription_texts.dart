@@ -31,6 +31,13 @@ class PrescriptionTexts {
   static const confirmHint = 'The patient is notified when you prescribe.';
   static const change = 'Change the list';
   static const prescribed = 'Prescription saved. The patient was notified.';
+  static const prescribedWithPaper =
+      'Prescription saved. The patient was notified. Print the page to sign from the CareTrack website.';
+  static const printOnWebsite = 'Print the page to sign from the CareTrack website.';
+  static const semiControlledNote =
+      'Given for at most one month at a time. The patient needs their ID card and the signed paper.';
+  static const birthDateNeeded = 'A semi-controlled medicine needs the date of birth. Ask the reception to add it.';
+  static const controlledRefused = "Prescribe this medicine on the Ministry of Health's own form.";
   static const alreadySaved = 'This was already saved. Check the list.';
 
   static const cancel = 'Cancel prescription';
@@ -68,6 +75,13 @@ class PrescriptionTexts {
         'Some medicine is left to collect at a pharmacy of the hospital. Bring your ID.',
     PrescriptionStatus.cancelled: 'Cancelled by your doctor. Do not collect it.',
   };
+
+  /// Instead of the lines above while something semi-controlled is left to collect.
+  static const semiControlledHint =
+      'Collect it at a pharmacy of the hospital. Bring your ID card and the signed paper from your doctor.';
+  static String collectNow(num amount) =>
+      amount == 0 ? 'Nothing today' : '${formatAmount(amount)} can be collected now';
+  static String restOn(String day) => 'The rest from $day';
 
   static const forms = {
     MedicineForm.tablet: 'Tablet',

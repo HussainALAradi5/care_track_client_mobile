@@ -1,3 +1,4 @@
+import '../../enums/pharmacy/medicine_control.dart';
 import '../../enums/pharmacy/medicine_form.dart';
 
 /// Server PrescriptionItemDto: one medicine of a prescription, how to take it, and how much was collected.
@@ -14,6 +15,9 @@ class PrescriptionItem {
     required this.quantity,
     required this.collectedQuantity,
     required this.remainingQuantity,
+    required this.control,
+    this.collectNow,
+    this.restOn,
     this.allergyReason,
   });
 
@@ -30,9 +34,18 @@ class PrescriptionItem {
   final num quantity;
   final num collectedQuantity;
   final num remainingQuantity;
+  final MedicineControl control;
+
+  /// The most that may be collected today, for a semi-controlled medicine that is not all collected; else null.
+  final num? collectNow;
+
+  /// The day more may be collected; null when nothing waits.
+  final DateTime? restOn;
 
   /// Why the doctor prescribed it despite an allergy. For staff only: the server leaves it empty for the patient.
   final String? allergyReason;
+
+  bool get isSemiControlled => control == MedicineControl.semiControlled;
 
   factory PrescriptionItem.fromJson(Map<String, dynamic> json) => PrescriptionItem(
     id: json['id'] as String,
@@ -46,6 +59,9 @@ class PrescriptionItem {
     quantity: json['quantity'] as num,
     collectedQuantity: json['collectedQuantity'] as num,
     remainingQuantity: json['remainingQuantity'] as num,
+    control: MedicineControl.fromWire(json['control'] as String),
+    collectNow: json['collectNow'] as num?,
+    restOn: json['restOn'] == null ? null : DateTime.parse(json['restOn'] as String),
     allergyReason: json['allergyReason'] as String?,
   );
 }

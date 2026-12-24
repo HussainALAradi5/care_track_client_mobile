@@ -147,6 +147,9 @@ class Endpoints {
   static String myAttendance(String hospitalId) => '/hospitals/$hospitalId/attendance/me';
   static String attendanceDay(String hospitalId) => '/hospitals/$hospitalId/attendance/day';
 
+  static String licence(String organizationId, String userId) =>
+      '/organizations/$organizationId/employees/$userId/licence';
+
   // Leave (one Organization's)
   static String myLeave(String organizationId) => '/organizations/$organizationId/leave/mine';
   static String leaveRequests(String organizationId) => '/organizations/$organizationId/leave/requests';

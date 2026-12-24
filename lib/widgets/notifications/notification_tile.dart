@@ -43,6 +43,7 @@ class NotificationTile extends StatelessWidget {
     NotificationLinkType.payslips => Icons.receipt_long_outlined,
     NotificationLinkType.privacyRequests || NotificationLinkType.myData => Icons.privacy_tip_outlined,
     NotificationLinkType.guardianships || NotificationLinkType.myFamily => Icons.family_restroom_outlined,
+    NotificationLinkType.myLicence || NotificationLinkType.licences => Icons.verified_outlined,
     NotificationLinkType.chatConversation => Icons.forum_outlined,
   };
 }

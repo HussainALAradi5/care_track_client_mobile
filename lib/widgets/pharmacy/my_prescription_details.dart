@@ -18,7 +18,9 @@ class MyPrescriptionDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hint = PrescriptionTexts.patientHints[prescription.status];
+    final hint = prescription.needsPaper
+        ? PrescriptionTexts.semiControlledHint
+        : PrescriptionTexts.patientHints[prescription.status];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

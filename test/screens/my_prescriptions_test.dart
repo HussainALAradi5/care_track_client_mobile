@@ -122,6 +122,32 @@ void main() {
     expect(find.text(_waiting), findsNothing);
   });
 
+  testWidgets('a semi-controlled medicine says what to bring, what to collect now and when the rest', (tester) async {
+    final semi = prescriptionItemJson(
+      name: 'Zopiclone',
+      quantity: 60,
+      collected: 30,
+      control: 'SEMI_CONTROLLED',
+      collectNow: 0,
+      restOn: '2026-12-20',
+    );
+    final server = PatientServer([
+      prescriptionJson(status: 'PARTIALLY_COLLECTED', items: [semi]),
+    ]);
+    await pumpAt(tester, server, RoutePaths.prescription('rx1'));
+    expect(find.text('Semi-controlled'), findsOneWidget);
+    expect(find.textContaining('the signed paper from your doctor'), findsOneWidget);
+    expect(find.text('Nothing today · The rest from 20 Dec 2026'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    server.prescriptions = [
+      prescriptionJson(status: 'CANCELLED', items: [semi]),
+    ];
+    await pumpAt(tester, server, RoutePaths.prescription('rx1'));
+    expect(find.text('Cancelled by your doctor. Do not collect it.'), findsOneWidget);
+    expect(find.textContaining('The rest from'), findsNothing);
+  });
+
   testWidgets('collected and cancelled keep the medicines readable', (tester) async {
     final server = PatientServer([prescriptionJson(status: 'COLLECTED')]);
     await pumpAt(tester, server, RoutePaths.prescription('rx1'));

@@ -9,6 +9,8 @@ const _words = {
   'PRESCRIPTION_DUPLICATE_MEDICINE': 'This medicine is already on the prescription.',
   'MEDICINE_NOT_AUTHORIZED_AT_HOSPITAL': "This medicine can't be prescribed at this hospital.",
   'PRESCRIPTION_STATE_INVALID': "This prescription can't be changed any more.",
+  'LICENCE_REQUIRED': 'Semi-controlled medicines need a valid licence that allows them. Ask HR.',
+  'MEDICINE_CONTROLLED': "Only possible on the Ministry of Health's own form.",
   'PICKUP_ALREADY_ATTENDED': 'This patient is being served at a pharmacy now.',
 };
 
