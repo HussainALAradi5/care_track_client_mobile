@@ -15,5 +15,8 @@ class AppConfig {
     defaultValue: 'http://localhost:8081/realms/caretrack',
   );
   static const authClientId = String.fromEnvironment('AUTH_CLIENT_ID', defaultValue: 'caretrack-mobile');
+
+  /// Arabic is offered. Off until somebody who speaks it well has checked the words.
+  static const arabic = bool.fromEnvironment('ARABIC');
   static const allowInsecureConnections = bool.fromEnvironment('AUTH_ALLOW_HTTP', defaultValue: true);
 }

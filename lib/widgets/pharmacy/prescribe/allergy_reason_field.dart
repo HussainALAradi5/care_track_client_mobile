@@ -62,7 +62,7 @@ class _AllergyReasonFieldState extends ConsumerState<AllergyReasonField> {
         TextButton.icon(
           onPressed: () => _save(_reason.text),
           icon: const Icon(Icons.check_rounded),
-          label: const Text(AllergyTexts.reasonKeep),
+          label: Text(AllergyTexts.reasonKeep),
         ),
       ],
     ],

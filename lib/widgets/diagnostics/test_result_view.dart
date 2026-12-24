@@ -29,7 +29,7 @@ class TestResultView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.small,
       children: [
-        if (result.isUrgent) const StatusChip(status: TestStyles.urgentResult),
+        if (result.isUrgent) StatusChip(status: TestStyles.urgentResult),
         Text(TestTexts.sentBy(result.sentByName, shortDateTime(result.sentAt)), style: quiet),
         if (result.correctionReason case final reason?) Text(TestTexts.correctedBecause(reason)),
         for (final value in result.values) ResultValueRow(value: value),

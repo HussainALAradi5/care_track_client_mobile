@@ -1,3 +1,5 @@
+import '../../constants/texts/common_texts.dart';
+
 const _monthsInYear = 12;
 
 /// Doctors say the age of the youngest in months.
@@ -15,6 +17,5 @@ int ageOn(DateTime birthDate, DateTime day) => _monthsOn(birthDate, day) ~/ _mon
 /// "7 years", or "5 months" in the first two years.
 String ageText(DateTime birthDate, DateTime day) {
   final months = _monthsOn(birthDate, day);
-  final (count, unit) = months < _saidInMonths ? (months, 'month') : (months ~/ _monthsInYear, 'year');
-  return '$count $unit${count == 1 ? '' : 's'}';
+  return months < _saidInMonths ? CommonTexts.months(months) : CommonTexts.years(months ~/ _monthsInYear);
 }

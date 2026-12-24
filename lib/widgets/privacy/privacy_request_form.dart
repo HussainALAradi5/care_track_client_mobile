@@ -57,7 +57,7 @@ class _PrivacyRequestFormState extends ConsumerState<PrivacyRequestForm> {
           DropdownButtonFormField<String>(
             initialValue: _chosen,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: PrivacyTexts.organization),
+            decoration: InputDecoration(labelText: PrivacyTexts.organization),
             items: [
               for (final organization in widget.organizations)
                 DropdownMenuItem(value: organization.organizationId, child: Text(organization.organizationName)),
@@ -70,7 +70,7 @@ class _PrivacyRequestFormState extends ConsumerState<PrivacyRequestForm> {
           key: ValueKey(_kind),
           initialValue: _kind,
           isExpanded: true,
-          decoration: const InputDecoration(labelText: PrivacyTexts.kind),
+          decoration: InputDecoration(labelText: PrivacyTexts.kind),
           items: [
             for (final entry in PrivacyTexts.kinds.entries)
               DropdownMenuItem(value: entry.key, child: Text(entry.value)),
@@ -79,7 +79,7 @@ class _PrivacyRequestFormState extends ConsumerState<PrivacyRequestForm> {
         ),
         if (_kind == PrivacyRequestKind.stopUse) ...[
           const SizedBox(height: AppSpacing.small),
-          const Text(PrivacyTexts.stopUseHint),
+          Text(PrivacyTexts.stopUseHint),
         ],
         const SizedBox(height: AppSpacing.medium),
         TextField(
@@ -87,7 +87,7 @@ class _PrivacyRequestFormState extends ConsumerState<PrivacyRequestForm> {
           minLines: 2,
           maxLines: 5,
           maxLength: PrivacyRules.detailsMax,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             labelText: PrivacyTexts.details,
             helperText: PrivacyTexts.detailsHint,
             helperMaxLines: 2,

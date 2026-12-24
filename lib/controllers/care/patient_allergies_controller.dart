@@ -45,7 +45,7 @@ class PatientAllergiesController extends AsyncNotifier<AllergyOverview?> {
   /// The server decides the state, so every try is followed by a load, also when its answer was lost and it may be saved.
   Future<void> _change(Future<Object?> Function(String hospitalId) call) async {
     final hospitalId = ref.read(visitHospitalIdProvider);
-    if (hospitalId == null) throw const UserFacingError(CommonTexts.genericError);
+    if (hospitalId == null) throw UserFacingError(CommonTexts.genericError);
     try {
       await call(hospitalId);
     } finally {

@@ -35,7 +35,7 @@ class VisitController extends AsyncNotifier<Visit?> {
     final session = ref.read(visitServiceProvider).ofAppointment(hospitalId, appointmentId);
     await Future.wait<Object?>([appointment, session]);
     final (a, s) = (await appointment, await session);
-    if (a == null && s == null) throw const UserFacingError(CommonTexts.forbidden);
+    if (a == null && s == null) throw UserFacingError(CommonTexts.forbidden);
     return Visit(appointment: a, session: s);
   }
 
@@ -64,7 +64,7 @@ class VisitController extends AsyncNotifier<Visit?> {
     } catch (error) {
       // Elsewhere this code is about cancelling; here it can only mean the patient is not checked in.
       if (apiErrorCodeOf(error) != ErrorCodes.appointmentStateInvalid) rethrow;
-      throw const UserFacingError(VisitTexts.patientNotArrived);
+      throw UserFacingError(VisitTexts.patientNotArrived);
     }
   });
 
@@ -118,7 +118,7 @@ class VisitController extends AsyncNotifier<Visit?> {
               .recordTreatment(hospitalId, session.id, request, requestKey: requestKey);
         } catch (error) {
           if (apiErrorCodeOf(error) != ErrorCodes.idempotencyConflict) rethrow;
-          throw const UserFacingError(VisitTexts.treatmentAlreadySaved);
+          throw UserFacingError(VisitTexts.treatmentAlreadySaved);
         }
       },
       () async {

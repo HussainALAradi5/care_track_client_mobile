@@ -21,7 +21,7 @@ class VisitHidingLine extends ConsumerWidget {
   final String appointmentId;
 
   Future<void> _hide(BuildContext context, WidgetRef ref) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: GuardianTexts.hideTitle,
       message: GuardianTexts.hideMessage,
       confirmLabel: GuardianTexts.hide,
@@ -39,7 +39,7 @@ class VisitHidingLine extends ConsumerWidget {
   }
 
   Future<void> _show(BuildContext context, WidgetRef ref) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: GuardianTexts.showTitle,
       message: GuardianTexts.showMessage,
       confirmLabel: GuardianTexts.show,

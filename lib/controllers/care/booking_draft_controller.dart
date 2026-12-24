@@ -55,7 +55,7 @@ class BookingDraftController extends Notifier<BookingDraft> {
     final draft = state;
     final slot = draft.slot;
     if (hospital == null || draft.clinicianId == null || slot == null) {
-      throw const UserFacingError(CommonTexts.genericError);
+      throw UserFacingError(CommonTexts.genericError);
     }
     if (!isValidBookingInterval(slot.startsAt, slot.endsAt, DateTime.now())) {
       state = draft.copyWith(step: 2, slot: () => null);

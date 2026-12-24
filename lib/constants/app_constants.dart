@@ -1,9 +1,11 @@
+import '../l10n/texts.dart';
+
 /// App-wide limits and keys.
 class AppConstants {
   const AppConstants._();
 
   static const appName = 'CareTrack';
-  static const tagline = 'Your care, one calm timeline.';
+  static String get tagline => texts.appTagline;
   static const pageSize = 20;
   static const searchPageSize = 20;
 
@@ -22,6 +24,10 @@ class AppConstants {
   static const minimumSpinner = Duration(milliseconds: 300);
   static const doneTickVisible = Duration(milliseconds: 1200);
 
+  static const languageKey = 'caretrack.language';
+
+  /// A choice made while signed out, which still has to reach the account.
+  static const languageChosenKey = 'caretrack.languageChosen';
   static const themeModeKey = 'caretrack.themeMode';
   static const hospitalKey = 'caretrack.hospital';
   static const staffHospitalKey = 'caretrack.staffHospital';

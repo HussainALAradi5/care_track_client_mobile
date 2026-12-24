@@ -1,36 +1,38 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
+
 /// Text of the document screens: the patient's documents and the clinician's visits.
 class DocumentTexts {
   const DocumentTexts._();
 
-  static const navDocuments = 'Documents';
-  static const navVisits = 'Visits';
+  static String get navDocuments => texts.documentNavDocuments;
+  static String get navVisits => texts.documentNavVisits;
 
-  static const myDocumentsTitle = 'Documents';
-  static const myDocumentsSubtitle = 'Reports, certificates and letters your care team issued.';
-  static const myDocumentsEmpty = 'No documents yet.';
-  static const myDocumentsEmptyHint = 'Documents your doctor or nurse issues after a visit appear here.';
-  static String issuedBy(String name) => 'Issued by $name';
+  static String get myDocumentsTitle => texts.documentMyDocumentsTitle;
+  static String get myDocumentsSubtitle => texts.documentMyDocumentsSubtitle;
+  static String get myDocumentsEmpty => texts.documentMyDocumentsEmpty;
+  static String get myDocumentsEmptyHint => texts.documentMyDocumentsEmptyHint;
+  static String issuedBy(String name) => texts.documentIssuedBy(isolate(name));
 
-  static const visitsTitle = 'My visits';
-  static const visitsSubtitle = 'Your visits here and the documents written for them. Write documents on the web.';
-  static const visitsEmpty = 'No visits yet.';
-  static const visitsEmptyHint = 'Visits booked with you at this hospital show here.';
-  static const visitDocuments = 'Documents of this visit';
-  static const noDocuments = 'No documents for this visit yet.';
-  static const notArrived = 'Documents can be written once the patient has arrived.';
+  static String get visitsTitle => texts.documentVisitsTitle;
+  static String get visitsSubtitle => texts.documentVisitsSubtitle;
+  static String get visitsEmpty => texts.documentVisitsEmpty;
+  static String get visitsEmptyHint => texts.documentVisitsEmptyHint;
+  static String get visitDocuments => texts.documentVisitDocuments;
+  static String get noDocuments => texts.documentNoDocuments;
+  static String get notArrived => texts.documentNotArrived;
 
   static const sickLeaveKind = 'SICK_LEAVE';
-  static String restLine(String from, String to) => 'Rest from $from to $to';
-  static const useForLeave = 'Use for my leave';
-  static const useForLeaveHint =
-      'Ask for sick leave where you work with this note attached. Your employer sees who issued it and the days, never its content.';
+  static String restLine(String from, String to) => texts.documentRestLine(isolate(from), isolate(to));
+  static String get useForLeave => texts.documentUseForLeave;
+  static String get useForLeaveHint => texts.documentUseForLeaveHint;
 
-  static const kinds = {
-    'SICK_LEAVE': 'Sick leave',
-    'MEDICAL_REPORT': 'Medical report',
-    'ATTENDANCE_CERTIFICATE': 'Attendance certificate',
-    'FITNESS_CERTIFICATE': 'Fitness certificate',
-    'REFERRAL_NOTE': 'Referral note',
-    'GENERAL_LETTER': 'Letter',
+  static Map<String, String> get kinds => {
+    'SICK_LEAVE': texts.documentKindsSickLeave,
+    'MEDICAL_REPORT': texts.documentKindsMedicalReport,
+    'ATTENDANCE_CERTIFICATE': texts.documentKindsAttendanceCertificate,
+    'FITNESS_CERTIFICATE': texts.documentKindsFitnessCertificate,
+    'REFERRAL_NOTE': texts.documentKindsReferralNote,
+    'GENERAL_LETTER': texts.documentKindsGeneralLetter,
   };
 }

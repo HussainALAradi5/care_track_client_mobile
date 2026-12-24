@@ -36,7 +36,7 @@ class TestsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = visit.session;
     if (session == null) {
-      return const SectionCard(
+      return SectionCard(
         title: TestTexts.title,
         icon: Icons.science_rounded,
         children: [Text(TestTexts.visitNotStarted)],
@@ -72,7 +72,7 @@ class TestsSection extends ConsumerWidget {
           FilledButton.tonalIcon(
             onPressed: () => openOrderTestsForm(context, appointmentId: appointmentId),
             icon: const Icon(Icons.add_rounded),
-            label: const Text(TestTexts.order),
+            label: Text(TestTexts.order),
           ),
         ],
       ],

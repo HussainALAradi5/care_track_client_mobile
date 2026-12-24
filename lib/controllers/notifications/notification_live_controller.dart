@@ -36,7 +36,7 @@ final notificationLiveProvider = Provider<void>((ref) {
             .read(appToastProvider.notifier)
             .show(
               AppToast(
-                message: live.notification.title,
+                message: live.notification.sentence,
                 actionLabel: NotificationTexts.actionLabels[live.notification.linkType],
                 notification: live.notification,
               ),

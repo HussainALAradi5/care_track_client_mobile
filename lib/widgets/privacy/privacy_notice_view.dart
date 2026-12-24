@@ -5,6 +5,8 @@ import '../../constants/texts/privacy_texts.dart';
 import '../../models/privacy/privacy_notice.dart';
 import '../../models/ui/filter_option.dart';
 import '../common/inputs/filter_chips.dart';
+import '../../l10n/texts.dart';
+import '../../enums/ui/app_language.dart';
 
 /// The privacy notice in English or Arabic, with who answers for the data in each Organization.
 class PrivacyNoticeView extends StatefulWidget {
@@ -18,7 +20,7 @@ class PrivacyNoticeView extends StatefulWidget {
 }
 
 class _PrivacyNoticeViewState extends State<PrivacyNoticeView> {
-  bool _isArabic = false;
+  late bool _isArabic = texts.localeName == AppLanguage.arabic.code;
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +33,9 @@ class _PrivacyNoticeViewState extends State<PrivacyNoticeView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FilterChips<bool>(
-          options: const [
+          options: [
             FilterOption(value: false, label: PrivacyTexts.english),
-            FilterOption(value: true, label: PrivacyTexts.arabic),
+            const FilterOption(value: true, label: PrivacyTexts.arabic),
           ],
           selected: _isArabic,
           onSelected: (value) => setState(() => _isArabic = value ?? false),

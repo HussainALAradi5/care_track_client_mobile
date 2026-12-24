@@ -1,28 +1,29 @@
+import '../../l10n/texts.dart';
 import '../../enums/ui/picker_style.dart';
 
 /// Text of the date and time pickers and of the Picker style setting.
 class PickerTexts {
   const PickerTexts._();
 
-  static const done = 'Done';
-  static const cancel = 'Cancel';
-  static const previousMonth = 'Previous month';
-  static const nextMonth = 'Next month';
-  static const pickerStyle = 'Picker style';
-  static const pickerStyleHint = 'How date and time pickers look for you, on every device you sign in on.';
-  static const saved = 'Picker style saved.';
-  static const deviceDefault = 'Device default';
-  static const deviceDefaultHint = 'Follow this phone';
+  static String get done => texts.pickerDone;
+  static String get cancel => texts.pickerCancel;
+  static String get previousMonth => texts.pickerPreviousMonth;
+  static String get nextMonth => texts.pickerNextMonth;
+  static String get pickerStyle => texts.pickerPickerStyle;
+  static String get pickerStyleHint => texts.pickerPickerStyleHint;
+  static String get saved => texts.pickerSaved;
+  static String get deviceDefault => texts.pickerDeviceDefault;
+  static String get deviceDefaultHint => texts.pickerDeviceDefaultHint;
 
   static String label(PickerStyle style) => switch (style) {
     PickerStyle.iphone => 'iPhone',
-    PickerStyle.android => 'Android',
-    PickerStyle.smooth => 'Smooth',
+    PickerStyle.android => texts.pickerLabel,
+    PickerStyle.smooth => texts.pickerLabel2,
   };
 
   static String hint(PickerStyle style) => switch (style) {
-    PickerStyle.iphone => 'Scrolling wheels',
-    PickerStyle.android => 'Material calendar and clock',
-    PickerStyle.smooth => 'CareTrack\'s animated calendar',
+    PickerStyle.iphone => texts.pickerHint,
+    PickerStyle.android => texts.pickerHint2,
+    PickerStyle.smooth => texts.pickerHint3,
   };
 }

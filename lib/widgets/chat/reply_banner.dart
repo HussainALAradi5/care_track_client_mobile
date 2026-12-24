@@ -23,7 +23,7 @@ class ReplyBanner extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
-          TextButton(onPressed: onCancel, child: const Text(ChatTexts.cancel)),
+          TextButton(onPressed: onCancel, child: Text(ChatTexts.cancel)),
         ],
       ),
     );

@@ -107,7 +107,7 @@ class _PrescribeFormState extends ConsumerState<PrescribeForm> {
         AllergyGate(patientId: widget.patientId, check: check, draft: draft),
         FilledButton(
           onPressed: draft.isComplete && check.allows(draft) ? () => _goTo(draft.keepingReasons(check.isMatch)) : null,
-          child: const Text(PrescriptionTexts.checkList),
+          child: Text(PrescriptionTexts.checkList),
         ),
       ];
     }
@@ -122,7 +122,7 @@ class _PrescribeFormState extends ConsumerState<PrescribeForm> {
         onDone: _sent,
         onError: _refused,
       ),
-      TextButton(onPressed: _busy ? null : () => _goTo(null), child: const Text(PrescriptionTexts.change)),
+      TextButton(onPressed: _busy ? null : () => _goTo(null), child: Text(PrescriptionTexts.change)),
     ];
   }
 
@@ -144,7 +144,7 @@ class _PrescribeFormState extends ConsumerState<PrescribeForm> {
             onPressed: _busy ? null : () => Navigator.pop(context),
             icon: const Icon(Icons.close_rounded),
           ),
-          title: const Text(PrescriptionTexts.prescribe),
+          title: Text(PrescriptionTexts.prescribe),
         ),
         body: SafeArea(
           child: Column(

@@ -30,9 +30,7 @@ class PictureLoader extends ConsumerWidget {
     final provider = pictureProvider((userId: userId, path: file.path));
     void retry() => ref.invalidate(provider);
     return switch (ref.watch(provider)) {
-      AsyncValue(isLoading: true) => frame(
-        const Center(child: CircularProgressIndicator(semanticsLabel: FileTexts.loading)),
-      ),
+      AsyncValue(isLoading: true) => frame(Center(child: CircularProgressIndicator(semanticsLabel: FileTexts.loading))),
       AsyncValue(:final error?) => PictureFailure(error: error, onRetry: retry),
       AsyncValue(:final value?) => DecodedPicture(
         bytes: value,

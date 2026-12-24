@@ -1,3 +1,5 @@
+import '../../../utilities/text/isolate.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../constants/app_spacing.dart';
@@ -16,10 +18,12 @@ class DepartmentTile extends StatelessWidget {
     return ExpansionTile(
       initiallyExpanded: true,
       title: Text(d.name),
-      subtitle: Text([?d.hospitalName, TeamTexts.people(d.members.length)].join(' · ')),
-      childrenPadding: const EdgeInsets.only(left: AppSpacing.medium),
+      subtitle: Text(
+        [if (d.hospitalName case final name?) isolate(name), TeamTexts.people(d.members.length)].join(' · '),
+      ),
+      childrenPadding: const EdgeInsetsDirectional.only(start: AppSpacing.medium),
       children: [
-        if (d.members.isEmpty) const ListTile(title: Text(TeamTexts.noOne)),
+        if (d.members.isEmpty) ListTile(title: Text(TeamTexts.noOne)),
         for (final m in d.members)
           ListTile(
             dense: true,

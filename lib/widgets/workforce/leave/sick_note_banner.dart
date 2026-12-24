@@ -35,7 +35,7 @@ class SickNoteBanner extends StatelessWidget {
               ],
             ),
           ),
-          TextButton(onPressed: onRemove, child: const Text(LeaveTexts.removeSickNote)),
+          TextButton(onPressed: onRemove, child: Text(LeaveTexts.removeSickNote)),
         ],
       ),
     );

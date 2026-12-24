@@ -57,7 +57,7 @@ class LeaveForm extends ConsumerWidget {
         DropdownButtonFormField<String>(
           key: ValueKey(draft.leaveTypeId),
           initialValue: draft.leaveTypeId,
-          decoration: const InputDecoration(labelText: LeaveTexts.type),
+          decoration: InputDecoration(labelText: LeaveTexts.type),
           items: [for (final b in balances) DropdownMenuItem(value: b.leaveTypeId, child: Text(b.name))],
           onChanged: form.setType,
         ),
@@ -79,7 +79,7 @@ class LeaveForm extends ConsumerWidget {
         TextField(
           key: ValueKey(draft.sickNote == null && draft.start == null ? 'empty' : 'filled'),
           maxLength: LeaveRules.noteMax,
-          decoration: const InputDecoration(labelText: LeaveTexts.reason),
+          decoration: InputDecoration(labelText: LeaveTexts.reason),
           onChanged: form.setReason,
         ),
         if (form.chosenDays > 0) Text(LeaveTexts.days(form.chosenDays)),

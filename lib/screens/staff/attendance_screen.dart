@@ -51,7 +51,7 @@ class AttendanceScreen extends ConsumerWidget {
       subtitle: AttendanceTexts.subtitle,
       onRefresh: controller.refresh,
       children: notAssigned
-          ? const [EmptyState(icon: Icons.info_rounded, title: AttendanceTexts.notAssigned)]
+          ? [EmptyState(icon: Icons.info_rounded, title: AttendanceTexts.notAssigned)]
           : [
               AsyncBody<MyAttendanceToday?>(
                 value: today,

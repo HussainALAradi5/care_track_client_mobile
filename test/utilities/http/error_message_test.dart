@@ -1,7 +1,10 @@
 import 'package:care_track_client_mobile/constants/texts/common_texts.dart';
+import 'package:care_track_client_mobile/constants/texts/server_error_texts.dart';
+import 'package:care_track_client_mobile/l10n/texts.dart';
 import 'package:care_track_client_mobile/models/common/user_facing_error.dart';
 import 'package:care_track_client_mobile/utilities/http/error_message.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 DioException _api(String code, [String message = 'Server text']) {
@@ -17,6 +20,14 @@ void main() {
   test('prefers friendly text for a known code, else the server message', () {
     expect(errorMessageOf(_api('CANCELLATION_WINDOW_CLOSED')), CommonTexts.errorCodes['CANCELLATION_WINDOW_CLOSED']);
     expect(errorMessageOf(_api('SOMETHING_NEW', 'Explained by server')), 'Explained by server');
+  });
+
+  test('has words for the rarer codes, and never English words in Arabic', () {
+    expect(errorMessageOf(_api('ACCOUNT_NOT_FOUND')), 'Account not found.');
+    addTearDown(() => useTexts(const Locale('en')));
+    useTexts(const Locale('ar'));
+    expect(errorMessageOf(_api('ACCOUNT_NOT_FOUND')), ServerErrorTexts.messages['ACCOUNT_NOT_FOUND']);
+    expect(errorMessageOf(_api('SOMETHING_NEW')), CommonTexts.genericError);
   });
 
   test('too many requests says how long to wait', () {

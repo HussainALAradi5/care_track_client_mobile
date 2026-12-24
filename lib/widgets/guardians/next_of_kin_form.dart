@@ -10,6 +10,7 @@ import '../../models/guardians/next_of_kin.dart';
 import '../../validations/identity/phone.dart';
 import '../common/buttons/app_button.dart';
 import '../common/feedback/app_snack.dart';
+import '../../utilities/text/digits.dart';
 
 /// Name, relationship and phone number of the next of kin, starting from what is [stored].
 class NextOfKinForm extends ConsumerStatefulWidget {
@@ -55,13 +56,13 @@ class _NextOfKinFormState extends ConsumerState<NextOfKinForm> {
           controller: _name,
           maxLength: FamilyRules.nameMax,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: FamilyTexts.kinName),
+          decoration: InputDecoration(labelText: FamilyTexts.kinName),
           onChanged: changed,
         ),
         TextField(
           controller: _relationship,
           maxLength: FamilyRules.relationshipMax,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             labelText: FamilyTexts.kinRelationship,
             helperText: FamilyTexts.kinRelationshipHint,
           ),
@@ -71,6 +72,9 @@ class _NextOfKinFormState extends ConsumerState<NextOfKinForm> {
         TextField(
           controller: _phone,
           keyboardType: TextInputType.phone,
+          textDirection: TextDirection.ltr,
+          textAlign: Directionality.of(context) == TextDirection.rtl ? TextAlign.right : TextAlign.left,
+          inputFormatters: const [LatinDigitsFormatter()],
           decoration: InputDecoration(
             labelText: FamilyTexts.kinPhone,
             helperText: FamilyTexts.kinPhoneHint,

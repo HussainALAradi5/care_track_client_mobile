@@ -1,22 +1,23 @@
+import '../../l10n/texts.dart';
+
 /// Text of My team and My department.
 class TeamTexts {
   const TeamTexts._();
 
-  static const navTeam = 'Team';
-  static const teamTitle = 'My team';
-  static const teamSubtitle = 'The people who report to you, and the people who report to them.';
-  static const teamEmpty = 'No one reports to you';
-  static const teamEmptyHint =
-      "When you manage a department, or HR sets you as someone's manager, your team shows here.";
-  static String reports(int count) => count == 1 ? '1 report' : '$count reports';
+  static String get navTeam => texts.teamNavTeam;
+  static String get teamTitle => texts.teamTeamTitle;
+  static String get teamSubtitle => texts.teamTeamSubtitle;
+  static String get teamEmpty => texts.teamTeamEmpty;
+  static String get teamEmptyHint => texts.teamTeamEmptyHint;
+  static String reports(int count) => texts.teamReports(count);
 
-  static const navDepartment = 'Department';
-  static const departmentTitle = 'My department';
-  static const departmentSubtitle = 'Your colleagues in the departments you work in, and the departments under them.';
-  static const departmentEmpty = 'Not linked to a department';
-  static const departmentEmptyHint = 'HR links you to a position in a department; your colleagues then show here.';
-  static String people(int count) => count == 1 ? '1 person' : '$count people';
-  static const you = 'You';
-  static const main = 'Main';
-  static const noOne = 'No one here yet.';
+  static String get navDepartment => texts.teamNavDepartment;
+  static String get departmentTitle => texts.teamDepartmentTitle;
+  static String get departmentSubtitle => texts.teamDepartmentSubtitle;
+  static String get departmentEmpty => texts.teamDepartmentEmpty;
+  static String get departmentEmptyHint => texts.teamDepartmentEmptyHint;
+  static String people(int count) => texts.teamPeople(count);
+  static String get you => texts.teamYou;
+  static String get main => texts.teamMain;
+  static String get noOne => texts.teamNoOne;
 }

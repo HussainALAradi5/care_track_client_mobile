@@ -1,45 +1,48 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
 import '../../enums/workforce/staff_request_type.dart';
 
 /// Text of the My requests screen.
 class StaffRequestTexts {
   const StaffRequestTexts._();
 
-  static const nav = 'Requests';
-  static const title = 'My requests';
-  static const subtitle = 'Ask HR for a letter, a certificate, a correction or anything else that is not leave.';
-  static const newRequest = 'New request';
-  static const type = 'What do you need?';
-  static const details = 'Details';
-  static const detailsHint = 'For example who the letter is for, or what should be corrected.';
-  static const send = 'Send to HR';
-  static const sent = 'Your request was sent to HR.';
-  static const empty = 'No requests yet.';
-  static const emptyHint = 'Your requests to HR show up here.';
-  static const cancel = 'Cancel request';
-  static const cancelTitle = 'Cancel this request?';
-  static const cancelBody = 'HR will no longer see it as waiting.';
-  static const cancelled = 'Request cancelled.';
-  static String raised(String when) => 'Raised $when';
-  static String decidedBy(String name) => 'By $name';
+  static String get nav => texts.staffRequestNav;
+  static String get title => texts.staffRequestTitle;
+  static String get subtitle => texts.staffRequestSubtitle;
+  static String get newRequest => texts.staffRequestNewRequest;
+  static String get type => texts.staffRequestType;
+  static String get details => texts.staffRequestDetails;
+  static String get detailsHint => texts.staffRequestDetailsHint;
+  static String get send => texts.staffRequestSend;
+  static String get sent => texts.staffRequestSent;
+  static String get empty => texts.staffRequestEmpty;
+  static String get emptyHint => texts.staffRequestEmptyHint;
+  static String get cancel => texts.staffRequestCancel;
+  static String get cancelTitle => texts.staffRequestCancelTitle;
+  static String get cancelBody => texts.staffRequestCancelBody;
+  static String get cancelled => texts.staffRequestCancelled;
+  static String raised(String when) => texts.staffRequestRaised(isolate(when));
+  static String decidedBy(String name) => texts.staffRequestDecidedBy(isolate(name));
 
-  static const navHr = 'Staff requests';
-  static const hrTitle = 'Staff requests';
-  static const hrSubtitle = 'What the people at your hospitals ask HR for. Approve or reject what is waiting.';
-  static const hrEmpty = 'No staff requests here';
-  static const hrEmptyHint = 'Try another status.';
-  static const all = 'All';
-  static const approve = 'Approve';
-  static const reject = 'Reject';
-  static String approved(String name) => "$name's request approved.";
-  static String rejected(String name) => "$name's request rejected.";
-  static const rejectTitle = 'Reject this request?';
-  static String rejectMessage(String name, String type) => '$name asked for: $type. Say why it is rejected.';
-  static const rejectReason = 'Why';
+  static String get navHr => texts.staffRequestNavHr;
+  static String get hrTitle => texts.staffRequestHrTitle;
+  static String get hrSubtitle => texts.staffRequestHrSubtitle;
+  static String get hrEmpty => texts.staffRequestHrEmpty;
+  static String get hrEmptyHint => texts.staffRequestHrEmptyHint;
+  static String get all => texts.staffRequestAll;
+  static String get approve => texts.staffRequestApprove;
+  static String get reject => texts.staffRequestReject;
+  static String approved(String name) => texts.staffRequestApproved(isolate(name));
+  static String rejected(String name) => texts.staffRequestRejected(isolate(name));
+  static String get rejectTitle => texts.staffRequestRejectTitle;
+  static String rejectMessage(String name, String type) =>
+      texts.staffRequestRejectMessage(isolate(name), isolate(type));
+  static String get rejectReason => texts.staffRequestRejectReason;
 
-  static const types = {
-    StaffRequestType.employmentLetter: 'Employment letter',
-    StaffRequestType.salaryCertificate: 'Salary certificate',
-    StaffRequestType.dataCorrection: 'Data correction',
-    StaffRequestType.general: 'General HR request',
+  static Map<StaffRequestType, String> get types => {
+    StaffRequestType.employmentLetter: texts.staffRequestTypesEmploymentLetter,
+    StaffRequestType.salaryCertificate: texts.staffRequestTypesSalaryCertificate,
+    StaffRequestType.dataCorrection: texts.staffRequestTypesDataCorrection,
+    StaffRequestType.general: texts.staffRequestTypesGeneral,
   };
 }

@@ -59,7 +59,7 @@ class StaffRequestsScreen extends ConsumerWidget {
           options: [
             for (final status in StaffRequestStatus.values)
               FilterOption(value: status, label: StatusStyles.staffRequest[status]!.label),
-            const FilterOption<StaffRequestStatus>(value: null, label: StaffRequestTexts.all),
+            FilterOption<StaffRequestStatus>(value: null, label: StaffRequestTexts.all),
           ],
           selected: ref.watch(staffRequestStatusFilterProvider),
           onSelected: ref.read(staffRequestStatusFilterProvider.notifier).set,

@@ -89,9 +89,14 @@ class SignedIn extends AuthController {
   Future<SessionUser?> build() async => const SessionUser(userId: 'u1', name: 'Sara Ali', userType: UserType.patient);
 }
 
-Map<String, dynamic> row(String id, {bool read = false, String title = 'Your booking is confirmed'}) => {
+Map<String, dynamic> row(
+  String id, {
+  bool read = false,
+  String title = 'Your booking is confirmed',
+  String type = 'BOOKING_CONFIRMED',
+}) => {
   'id': id,
-  'type': 'BOOKING_CONFIRMED',
+  'type': type,
   'titleKey': 'notifications.bookingConfirmed',
   'title': title,
   'linkType': 'PAYSLIPS',
@@ -202,7 +207,7 @@ void main() {
   ) async {
     final (_, channel) = await pumpInbox(tester, items: [row('n1')], unread: 1);
 
-    final message = {'notification': row('n2', title: 'Your refund was recorded'), 'quiet': false};
+    final message = {'notification': row('n2', type: 'REFUND_RECORDED'), 'quiet': false};
     channel.push(Realtime.notificationsQueue, message);
     channel.push(Realtime.notificationsQueue, message);
     await tester.pumpAndSettle();

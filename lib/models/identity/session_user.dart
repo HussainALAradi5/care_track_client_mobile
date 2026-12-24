@@ -1,6 +1,7 @@
 import '../../enums/identity/care_state.dart';
 import '../../enums/identity/user_type.dart';
 import '../../enums/ui/picker_style.dart';
+import '../../enums/ui/app_language.dart';
 
 /// GET /api/auth/me (LoginSessionDto).
 class SessionUser {
@@ -10,6 +11,7 @@ class SessionUser {
     required this.userType,
     this.username,
     this.pickerStyle,
+    this.language,
     this.careState = CareState.ready,
     this.adultAge = 18,
   });
@@ -21,6 +23,9 @@ class SessionUser {
 
   /// The person's date and time picker look; null follows the device's platform.
   final PickerStyle? pickerStyle;
+
+  /// Null when they never chose one.
+  final AppLanguage? language;
 
   /// Whether the person can use the app for their own care.
   final CareState careState;
@@ -36,6 +41,7 @@ class SessionUser {
     userType: userType,
     username: username,
     pickerStyle: pickerStyle,
+    language: language,
     careState: careState,
     adultAge: adultAge,
   );
@@ -46,6 +52,7 @@ class SessionUser {
     userType: UserType.fromWire(json['userType'] as String),
     username: json['username'] as String?,
     pickerStyle: PickerStyle.fromWire(json['pickerStyle'] as String?),
+    language: AppLanguage.fromWire(json['language'] as String?),
     careState: CareState.fromWire(json['careState'] as String?),
     adultAge: (json['adultAge'] as num?)?.toInt() ?? 18,
   );

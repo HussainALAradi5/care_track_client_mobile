@@ -52,7 +52,7 @@ class QueueScreen extends ConsumerWidget {
   }
 
   Future<void> _reject(BuildContext context, QueueController controller, Booking booking) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: StaffTexts.rejectTitle,
       message: StaffTexts.rejectBody,
       confirmLabel: StaffTexts.reject,

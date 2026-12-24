@@ -24,7 +24,7 @@ class HistorySection extends StatelessWidget {
   Widget build(BuildContext context) => SectionCard(
     title: AttendanceTexts.historyTitle,
     children: [
-      if (days.isEmpty) const Text(AttendanceTexts.noHistory),
+      if (days.isEmpty) Text(AttendanceTexts.noHistory),
       for (final day in days)
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.small),

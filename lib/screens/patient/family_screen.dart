@@ -90,7 +90,7 @@ class _FamilyScreenState extends ConsumerState<FamilyScreen> {
     final current = ref.watch(childInCareProvider)?.id;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text(FamilyTexts.title)),
+      appBar: AppBar(title: Text(FamilyTexts.title)),
       body: Column(
         children: [
           const ActingBar(),
@@ -115,7 +115,7 @@ class _FamilyScreenState extends ConsumerState<FamilyScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (children.isEmpty)
-                          const EmptyState(
+                          EmptyState(
                             icon: GuardianStyles.family,
                             title: FamilyTexts.emptyTitle,
                             hint: FamilyTexts.emptyHint,

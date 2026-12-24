@@ -2,13 +2,13 @@ import '../../constants/texts/common_texts.dart';
 
 /// Text of a confirmation or reason sheet.
 class ConfirmConfig {
-  const ConfirmConfig({
+  ConfirmConfig({
     required this.title,
     required this.message,
     required this.confirmLabel,
-    this.keepLabel = CommonTexts.keep,
+    String? keepLabel,
     this.danger = false,
-  });
+  }) : keepLabel = keepLabel ?? CommonTexts.keep;
 
   final String title;
   final String message;

@@ -1,0 +1,2282 @@
+{
+  "@@locale": "en",
+  "accountingNavBooks": "Books",
+  "accountingNavJournal": "Journal",
+  "accountingNavReports": "Reports",
+  "accountingNoOrganization": "Your account has no organization-wide role yet.",
+  "accountingNoOrganizationHint": "An administrator grants the accountant role for an organization.",
+  "accountingLockedTitle": "Not available for your role",
+  "accountingLockedHint": "Ask an administrator if you need this screen.",
+  "accountingBooksTitle": "Books",
+  "accountingBooksSubtitle": "How the month is going, next to the month before.",
+  "accountingNotSetUp": "The books are not set up yet",
+  "accountingNotSetUpHint": "Set them up on the web: it creates the chart of accounts and opens this year.",
+  "accountingRevenue": "Revenue",
+  "accountingExpenses": "Expenses",
+  "accountingNetResult": "Net result",
+  "accountingCashAndBank": "Cash and bank",
+  "accountingEntriesPosted": "Entries posted",
+  "accountingDrafts": "Drafts waiting",
+  "accountingVersus": "vs {month}",
+  "@accountingVersus": {
+    "placeholders": {
+      "month": {
+        "type": "Object"
+      }
+    }
+  },
+  "accountingTopRevenue": "Largest revenue",
+  "accountingTopExpenses": "Largest expenses",
+  "accountingNothingYet": "Nothing posted this month yet.",
+  "accountingJournalTitle": "Journal",
+  "accountingJournalSubtitle": "Posted entries and drafts, newest first. Write and post them on the web.",
+  "accountingJournalEmpty": "No journal entries yet.",
+  "accountingAllHospitals": "Whole organization",
+  "accountingDebit": "Debit",
+  "accountingCredit": "Credit",
+  "accountingDraft": "Draft",
+  "accountingPosted": "Posted",
+  "accountingReversed": "Reversed",
+  "accountingReportsTitle": "Reports",
+  "accountingReportsSubtitle": "Statements from posted entries, up to today (income this year).",
+  "accountingTrialBalance": "Trial balance",
+  "accountingIncomeStatement": "Income statement",
+  "accountingBalanceSheet": "Balance sheet",
+  "allergyTitle": "Allergies",
+  "allergyNoneKnown": "No known allergies",
+  "allergyNotAsked": "Nobody has asked about allergies",
+  "allergyNotAskedMine": "Tell your doctor or nurse about any allergy.",
+  "allergyLoadFailed": "Allergies could not be loaded",
+  "allergyRecorded": "Allergies: {active}",
+  "@allergyRecorded": {
+    "placeholders": {
+      "active": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyConfirmedBy": "Asked by {name} on {day}",
+  "@allergyConfirmedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyRecordedBy": "Recorded by {name} on {day}",
+  "@allergyRecordedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyAdd": "Add allergy",
+  "allergyAdded": "Allergy recorded.",
+  "allergyKind": "What is it?",
+  "allergyKindsIngredient": "Medicine ingredient",
+  "allergyKindsGroup": "Group of ingredients",
+  "allergyKindsWritten": "Not a medicine",
+  "allergyChooseIngredient": "Choose an ingredient",
+  "allergyChooseGroup": "Choose a group",
+  "allergyName": "Name",
+  "allergyWrittenHint": "A written name, such as latex, can't be compared with medicines.",
+  "allergyReaction": "Reaction (optional)",
+  "allergySeverity": "Severity",
+  "allergySeveritiesMild": "Mild",
+  "allergySeveritiesModerate": "Moderate",
+  "allergySeveritiesSevere": "Severe",
+  "allergySeveritiesUnknown": "Severity unknown",
+  "allergyClose": "Close allergy",
+  "allergyCloseHint": "For an allergy that was wrong or is over. It stops blocking medicines and stays readable.",
+  "allergyReason": "Reason",
+  "allergyClosed": "Closed",
+  "allergyClosedDone": "Allergy closed.",
+  "allergyClosedBy": "Closed by {name} on {day}",
+  "@allergyClosedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyCloseReason": "Reason: {reason}",
+  "@allergyCloseReason": {
+    "placeholders": {
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyConfirmNone": "Confirm no known allergies",
+  "allergyConfirmNoneHint": "Only when the patient was asked and knows of none. Your name is saved with the answer.",
+  "allergyConfirmedNone": "No known allergies confirmed.",
+  "allergyMatch": "Allergy: {allergies}",
+  "@allergyMatch": {
+    "placeholders": {
+      "allergies": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyRelated": "Related to an allergy: {allergies}",
+  "@allergyRelated": {
+    "placeholders": {
+      "allergies": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyNoIngredients": "Not checked: this medicine has no ingredients yet",
+  "allergyNotCheckedNotAsked": "Not checked: nobody has asked this patient about allergies",
+  "allergyNoMatch": "Matches no recorded allergy",
+  "allergyNoMatch2": "No match found, but not compared: {written}",
+  "@allergyNoMatch2": {
+    "placeholders": {
+      "written": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyCheckFailed": "This medicine could not be checked",
+  "allergyWhyNeeded": "Why is this medicine still needed?",
+  "allergyWhyNeededHint": "The pharmacist sees this too.",
+  "allergyReasonOutdated": "You wrote this before another allergy was recorded. Read the allergies again.",
+  "allergyReasonKeep": "Reason still applies",
+  "allergyPrescribedAnyway": "Prescribed despite an allergy: {reason}",
+  "@allergyPrescribedAnyway": {
+    "placeholders": {
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "allergyChecking": "Allergies are being checked. You can prescribe after that.",
+  "allergyCannotCheck": "Allergies can't be checked now, so nothing can be prescribed.",
+  "allergyReasonNeeded": "Write why each medicine that matches an allergy is still needed, or change it.",
+  "appointmentListTitle": "Appointments",
+  "appointmentEmpty": "No appointments yet.",
+  "appointmentEmptyHint": "When the hospital confirms a request, it becomes an appointment.",
+  "appointmentCancel": "Cancel",
+  "appointmentCancelTitle": "Cancel this appointment?",
+  "appointmentCancelBody": "Tell the hospital why, so they can offer the time to someone else.",
+  "appointmentCancelConfirm": "Cancel appointment",
+  "appointmentCancelReason": "Reason",
+  "appointmentCancelled": "Appointment cancelled.",
+  "appointmentCancelWindow": "Free cancellation",
+  "appointmentCancelWindowClosed": "Cancellation closed",
+  "appointmentStepRequested": "Requested",
+  "appointmentStepConfirmed": "Confirmed",
+  "appointmentStepCheckedIn": "Checked in",
+  "appointmentStepCompleted": "Visit completed",
+  "appointmentStepCancelled": "Cancelled",
+  "appointmentStepMissed": "Missed",
+  "appointmentStepNotSeen": "Not seen",
+  "attendanceNav": "Attendance",
+  "attendanceTitle": "Attendance",
+  "attendanceSubtitle": "Clock in when you start and out when you leave, at the hospital you work at.",
+  "attendanceNotAssigned": "You do not work at this hospital, so there is nothing to clock in to here.",
+  "attendanceNoHours": "Your hospital has not set its working hours yet.",
+  "attendanceOffDay": "Today is not a working day here.",
+  "attendanceOnShift": "You have a shift today at {time}.",
+  "@attendanceOnShift": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceOnLeave": "You are on {type} today.",
+  "@attendanceOnLeave": {
+    "placeholders": {
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceClockIn": "Clock in",
+  "attendanceClockOut": "Clock out",
+  "attendanceClockedIn": "Clocked in. Have a good day.",
+  "attendanceClockedOut": "Clocked out. See you next time.",
+  "attendanceInAt": "In at {time}",
+  "@attendanceInAt": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceOutAt": "Out at {time}",
+  "@attendanceOutAt": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceLate": "{minutes} late",
+  "@attendanceLate": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceWorked": "{minutes} worked",
+  "@attendanceWorked": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceHistoryTitle": "Last two weeks",
+  "attendanceNoHistory": "No days yet.",
+  "attendanceTeamTitle": "My team today",
+  "attendanceTeamLead": "The people who report to you at this hospital.",
+  "attendanceExpected": "Expected {time}",
+  "@attendanceExpected": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceHoursMinutes": "{hours} h {rest} min",
+  "@attendanceHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "Object"
+      },
+      "rest": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceMinutes": "{minutes} min",
+  "@attendanceMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "attendanceWeekDays1": "Sun",
+  "attendanceWeekDays2": "Mon",
+  "attendanceWeekDays3": "Tue",
+  "attendanceWeekDays4": "Wed",
+  "attendanceWeekDays5": "Thu",
+  "attendanceWeekDays6": "Fri",
+  "attendanceWeekDays7": "Sat",
+  "bookingWizardTitle": "Book a visit",
+  "bookingStepHospital": "Hospital",
+  "bookingStepClinician": "Doctor",
+  "bookingStepTime": "Time",
+  "bookingStepReview": "Review",
+  "bookingNoHospitals": "You are not enrolled at a hospital yet.",
+  "bookingNoHospitalsHint": "Find a hospital near you and register as a patient, or ask its reception.",
+  "bookingNoCareTeam": "No doctor is assigned to you here yet.",
+  "bookingNoCareTeamHint": "Your hospital assigns a care team before you can book.",
+  "bookingDuration": "Length",
+  "bookingMinutes": "{m} min",
+  "@bookingMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "Object"
+      }
+    }
+  },
+  "bookingNoSlots": "No free times left on this day.",
+  "bookingReviewNote": "This is a request. The hospital confirms it if the doctor is on shift.",
+  "bookingSubmit": "Send request",
+  "bookingSubmitted": "Request sent. You will see it here once staff decide.",
+  "bookingListTitle": "My requests",
+  "bookingEmptyList": "No booking requests yet.",
+  "bookingEmptyListHint": "Book a visit and it will show up here.",
+  "bookingBookNow": "Book a visit",
+  "bookingWithdraw": "Withdraw",
+  "bookingCancelTitle": "Withdraw this request?",
+  "bookingCancelBody": "The hospital will no longer see it.",
+  "bookingCancelled": "Request withdrawn.",
+  "bookingRejectedBecause": "Reason given",
+  "bookingBack": "Back",
+  "bookingNext": "Continue",
+  "careModeLabel": "Show",
+  "careModeWork": "Work",
+  "careModeCare": "My care",
+  "careModeRegister": "Register as a patient here",
+  "careModeRegistered": "Registered here",
+  "careModeDone": "You are registered as a patient at {hospital}.",
+  "@careModeDone": {
+    "placeholders": {
+      "hospital": {
+        "type": "Object"
+      }
+    }
+  },
+  "careModeFindHospitals": "Find a hospital",
+  "careModeBackToApp": "Back to CareTrack",
+  "careModeHospitals": "Hospitals near you",
+  "careModeNoResidence": "We do not know where you live yet",
+  "careModeNoResidenceHint": "Use Find a hospital to search every hospital by country and city, and register there.",
+  "chatTitle": "Messages",
+  "chatEmpty": "No conversations yet",
+  "chatEmptyHint": "Start one with someone at your hospital.",
+  "chatNewConversation": "New conversation",
+  "chatChooseHospital": "Hospital",
+  "chatSearchPeople": "Search people",
+  "chatAbout": "{name} · about {child}",
+  "@chatAbout": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "child": {
+        "type": "Object"
+      }
+    }
+  },
+  "chatGuardianOf": "Guardian of {child}",
+  "@chatGuardianOf": {
+    "placeholders": {
+      "child": {
+        "type": "Object"
+      }
+    }
+  },
+  "chatPatientSupport": "Message patient support",
+  "chatNoContacts": "Nobody you can reach yet",
+  "chatTyping": "is typing",
+  "chatAttach": "Attach a file",
+  "chatCheckingFile": "Checking the file",
+  "chatUploadFailed": "Could not upload this file",
+  "chatRemoveUpload": "Remove",
+  "chatEdit": "Edit",
+  "chatDelete": "Delete",
+  "chatHistoryTitle": "Earlier versions",
+  "chatMute": "Mute",
+  "chatUnmute": "Unmute",
+  "chatHide": "Hide conversation",
+  "chatNoRecipients": "Nobody in this conversation can receive messages now.",
+  "chatDuplicateKey": "This message could not be sent. Please write it again.",
+  "chatNotAtHospital": "You are not part of this hospital.",
+  "chatSeconds": "{seconds, plural, =1{You are sending very fast. Your message goes out in 1 second.} other{You are sending very fast. Your message goes out in {seconds} seconds.}}",
+  "@chatSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "chatKindsStaff": "Colleague",
+  "chatKindsPatientCare": "Care team",
+  "chatKindsPatientSupport": "Patient support",
+  "chatOpen": "Open messages",
+  "chatComposerHint": "Write a message",
+  "chatSend": "Send",
+  "chatReply": "Reply",
+  "chatReplyingTo": "Replying to",
+  "chatCancel": "Cancel",
+  "chatSending": "Sending...",
+  "chatNotSent": "Not sent",
+  "chatRetry": "Retry",
+  "chatDeleted": "This message was deleted",
+  "chatEdited": "edited",
+  "chatAttachments": "Attachment",
+  "chatLoadOlder": "Show earlier messages",
+  "chatLoadFailed": "Could not load this conversation.",
+  "chatDelivered": "Delivered",
+  "chatRead": "Read",
+  "chatSent": "Sent",
+  "commonLoading": "Loading…",
+  "commonRetry": "Try again",
+  "commonGenericError": "Something went wrong. Please try again.",
+  "commonOffline": "You are offline. Check your connection.",
+  "commonSessionExpired": "Your session expired. Please sign in again.",
+  "commonForbidden": "You do not have access to this.",
+  "commonSignIn": "Sign in",
+  "commonSignOut": "Sign out",
+  "commonSignInIntro": "Sign in with your hospital account to see and book your visits.",
+  "commonSignInFailed": "Sign-in did not complete. Please try again.",
+  "commonSeconds": "{seconds, plural, =1{Too many requests. Try again in 1 second.} other{Too many requests. Try again in {seconds} seconds.}}",
+  "@commonSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "commonYears": "{years, plural, =1{1 year} other{{years} years}}",
+  "@commonYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "commonMonths": "{months, plural, =1{1 month} other{{months} months}}",
+  "@commonMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "commonShortMinutes": "{minutes} min",
+  "@commonShortMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonShortHours": "{hours} h {minutes} min",
+  "@commonShortHours": {
+    "placeholders": {
+      "hours": {
+        "type": "Object"
+      },
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonShortDays": "{days} d {hours} h",
+  "@commonShortDays": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      },
+      "hours": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonLanguage": "Language",
+  "commonLanguageHint": "Used on every device you sign in on.",
+  "commonLanguageNotSaved": "The language could not be saved to your account. It is used on this device.",
+  "commonKeep": "Keep it",
+  "commonClose": "Close",
+  "commonToggleTheme": "Switch light or dark theme",
+  "commonHospital": "Hospital",
+  "commonLoadMore": "Load more",
+  "commonNavHome": "Overview",
+  "commonNavBook": "Book",
+  "commonNavRequests": "Requests",
+  "commonNavVisits": "Visits",
+  "commonErrorCodesActingNotAllowed": "You cannot do this for this child here.",
+  "commonErrorCodesBirthDateKnown": "Your birth date is already known. Ask your hospital to correct it.",
+  "commonErrorCodesBirthDateRequired": "A birth date is needed first.",
+  "commonErrorCodesChildIsAdult": "This person is old enough to manage their own care.",
+  "commonErrorCodesGuardianshipExists": "You already asked for this child at this hospital.",
+  "commonErrorCodesGuardianshipLimit": "There are too many waiting requests, or this child already has four guardians.",
+  "commonErrorCodesGuardianshipNotFound": "This request is not there any more.",
+  "commonErrorCodesGuardianshipStateInvalid": "This request was already decided or has ended.",
+  "commonErrorCodesUnderAge": "A parent or guardian looks after your care here.",
+  "commonErrorCodesVisitHidingInvalid": "Only a visit of a child can be hidden from the guardians.",
+  "commonErrorCodesRateLimited": "Too many requests. Try again in a moment.",
+  "commonErrorCodesSchedulingNotReady": "This hospital does not take online bookings yet.",
+  "commonErrorCodesBookingIntervalInvalid": "Choose a future time of at most two hours.",
+  "commonErrorCodesClinicianNotAssigned": "This doctor is not on your care team any more.",
+  "commonErrorCodesClinicianHospitalRoleRequired": "This doctor cannot take bookings here right now.",
+  "commonErrorCodesCancellationWindowClosed": "The cancellation window for this appointment has closed.",
+  "commonErrorCodesVersionConflict": "This changed meanwhile. The latest version is now shown.",
+  "commonErrorCodesBookingStateInvalid": "This request can no longer be changed.",
+  "commonErrorCodesAppointmentStateInvalid": "This appointment can no longer be changed.",
+  "commonErrorCodesBookingOverlap": "You already have a waiting request at this time.",
+  "commonErrorCodesSlotUnavailable": "This time is already taken. Please choose another.",
+  "commonErrorCodesCheckInWindowClosed": "Check-in opens 30 minutes before the visit and closes when it ends.",
+  "commonErrorCodesNoShowTooEarly": "A missed visit can be recorded 30 minutes after it ends.",
+  "commonErrorCodesNotSeenTooEarly": "The consultation can still start; try again after the late-start grace.",
+  "commonErrorCodesClinicianOffShift": "The doctor has no shift covering this time. Add one on the Shifts tab first, or decline.",
+  "commonErrorCodesCareAssignmentEnded": "This doctor is no longer on the patient's care team.",
+  "commonErrorCodesClinicianRoleEnded": "This doctor no longer takes consultations here.",
+  "commonErrorCodesPatientAccountInactive": "The patient's account is not active.",
+  "commonErrorCodesIdempotencyConflict": "This request was already decided by someone else.",
+  "commonErrorCodesIdempotencyKeyInvalid": "The request could not be sent safely. Please try again.",
+  "commonErrorCodesLeaveBalanceExceeded": "Not enough days of this leave left this year.",
+  "commonErrorCodesLeaveDatesInvalid": "Choose days within one year, at most 90 days, starting no more than 30 days ago.",
+  "commonErrorCodesLeaveOverlap": "You already have leave requested or approved on some of these days.",
+  "commonErrorCodesLeaveStateInvalid": "This leave request can no longer be changed.",
+  "commonErrorCodesLeaveNotEmployed": "Leave is for people employed in this organization.",
+  "commonErrorCodesLeaveDeciderInvalid": "Only their manager or HR decides this request.",
+  "commonErrorCodesSickNoteInUse": "This sick note is already on another leave request.",
+  "commonErrorCodesSickNoteNotFound": "This sick note was not found among your documents.",
+  "commonErrorCodesAttendanceAlreadyIn": "You already clocked in today.",
+  "commonErrorCodesAttendanceNotIn": "Clock in first.",
+  "commonErrorCodesAttendanceOnLeave": "You are on approved leave today.",
+  "commonErrorCodesAttendanceUseShift": "You have a shift today; clock in to the shift.",
+  "commonErrorCodesClockInWindowClosed": "Clock-in opens 30 minutes before the shift and closes when it ends.",
+  "commonErrorCodesAttendanceAlreadyRecorded": "You have already clocked in to this shift.",
+  "commonErrorCodesAttendanceNotFound": "Clock in to this shift first.",
+  "commonErrorCodesAttendanceStateInvalid": "You have already clocked out of this shift.",
+  "commonErrorCodesRoomCheckOutRequired": "Check out of your room first, then clock out.",
+  "commonErrorCodesShiftNotFound": "This shift is no longer on the schedule.",
+  "commonErrorCodesHospitalInactive": "This hospital is not active right now.",
+  "commonErrorCodesStaffRequestStateInvalid": "This staff request can no longer be changed.",
+  "commonErrorCodesStaffRequestSelfDecision": "HR decides this request, never the person who raised it.",
+  "commonErrorCodesStaffRequestNoteRequired": "Say why the request is rejected.",
+  "commonErrorCodesStaffRequestDuplicate": "You already have a waiting request of this type.",
+  "commonErrorCodesStaffRequestNotEmployed": "Staff requests are for people employed in this organization.",
+  "commonErrorCodesMediaNotFound": "This file is not available.",
+  "commonErrorCodesMediaSizeInvalid": "This file is empty or larger than 10 MB.",
+  "commonErrorCodesMediaTypeInvalid": "Only PNG, JPEG and PDF files can be added.",
+  "commonErrorCodesMediaUnavailable": "This file has not been checked yet.",
+  "commonErrorCodesMediaUnsafe": "This file may be harmful and was not saved.",
+  "commonErrorCodesChatAttachmentInvalid": "This attachment cannot be used here.",
+  "commonErrorCodesChatNoActiveRecipient": "Nobody in this conversation can receive messages now.",
+  "commonErrorCodesChatNotAtHospital": "You are not part of this hospital.",
+  "commonErrorCodesStaffClockInRequired": "Clock in to your shift first.",
+  "commonErrorCodesCoverageWindowClosed": "This room is not yours at this time.",
+  "commonErrorCodesRoomOccupiedByStaff": "Another clinician is still in this room.",
+  "commonErrorCodesCoverageStateInvalid": "This room has already been checked in or out.",
+  "commonErrorCodesRoomInactive": "This room is not in use.",
+  "commonErrorCodesRoomCoverageRequired": "Check in to your room first.",
+  "commonErrorCodesRoomOccupiedByPatient": "Finish the visit already open in this room first.",
+  "commonErrorCodesSessionStartWindowClosed": "This visit can't be started now.",
+  "commonErrorCodesSessionAlreadyExists": "This visit has already started.",
+  "commonErrorCodesSessionStateInvalid": "This visit is already finished.",
+  "commonErrorCodesSessionHandoverRequired": "Finish the visit or hand it over before leaving the room.",
+  "commonErrorCodesSuccessorRoomCoverageRequired": "The other doctor has to check in to this room first.",
+  "commonErrorCodesSuccessorNotFree": "This doctor is not free now: in another room or visit, not at work, or not on the care team.",
+  "commonErrorCodesTakeoverAlreadyWaiting": "Another doctor was already asked. Withdraw that request first.",
+  "commonErrorCodesTakeoverNotFound": "This request is no longer waiting.",
+  "commonErrorCodesTakeoverNotNeeded": "The planned time in this room is over. The next doctor can check in to the room and get the visit.",
+  "commonErrorCodesTakeoverStateInvalid": "This request is no longer waiting.",
+  "commonErrorCodesTreatmentTypeInactive": "This treatment is no longer offered.",
+  "commonErrorCodesSessionNotCompleted": "Finish the visit before prescribing.",
+  "commonErrorCodesPrescriptionDuplicateMedicine": "This medicine is already on the prescription.",
+  "commonErrorCodesMedicineNotAuthorizedAtHospital": "This medicine can't be prescribed at this hospital.",
+  "commonErrorCodesPrescriptionStateInvalid": "This prescription can't be changed any more.",
+  "commonErrorCodesLicenceRequired": "Semi-controlled medicines need a valid licence that allows them. Ask HR.",
+  "commonErrorCodesMedicineControlled": "Only possible on the Ministry of Health's own form.",
+  "commonErrorCodesPickupAlreadyAttended": "This patient is being served at a pharmacy now.",
+  "commonErrorCodesPrescriptionAllergy": "Not saved: a medicine matches an allergy. Write why it is still needed, or change it.",
+  "commonErrorCodesAllergyExists": "This allergy is already recorded.",
+  "commonErrorCodesAllergyActive": "This patient has an active allergy. The latest list is now shown.",
+  "commonErrorCodesAllergyClosed": "This allergy was already closed.",
+  "commonErrorCodesAllergyLimitReached": "This patient already has 100 allergies recorded.",
+  "commonErrorCodesAllergyNotFound": "This allergy was not found.",
+  "commonErrorCodesAllergyInvalid": "Choose one ingredient or group, or write a name.",
+  "commonErrorCodesIngredientNotFound": "This is no longer on the hospital's list. Choose another.",
+  "commonErrorCodesTestOrderDuplicate": "This test is already ordered for this visit and is not done yet.",
+  "commonErrorCodesTestOrderNotFound": "This test was not found.",
+  "commonErrorCodesTestOrderStateInvalid": "This test changed meanwhile. The latest is now shown.",
+  "commonErrorCodesTestResultReviewed": "Another doctor already reviewed this result.",
+  "commonErrorCodesTestTypeInactive": "A chosen test is no longer offered. Remove it, or choose another.",
+  "commonErrorCodesTestTypeNotFound": "This test is no longer on the list.",
+  "commonErrorCodesShiftOverlap": "This person already has a shift that overlaps this time.",
+  "commonErrorCodesShiftIntervalInvalid": "A shift must start in the future and last at most 24 hours.",
+  "commonErrorCodesShiftStarted": "This shift has already started, so it stays on record.",
+  "commonErrorCodesShiftInUse": "Visits or room cover are booked in this shift. Move or cancel them first.",
+  "commonErrorCodesClinicianNotFound": "This person is not an active doctor or nurse.",
+  "commonErrorCodesSignInAgain": "Sign in again to save your data.",
+  "commonErrorCodesPrivacyRequestAlreadyWaiting": "You already have a request of this kind. You can send another after the answer.",
+  "commonErrorCodesPrivacyRequestStateInvalid": "This request was already answered or withdrawn.",
+  "commonErrorCodesSignUpRequired": "This sign-in has no CareTrack account yet. Finish signing up to use the app.",
+  "commonErrorCodesSignUpAlreadyDone": "This sign-in already has a CareTrack account.",
+  "commonErrorCodesInvitationEmailUnverified": "Verify your email from your inbox, then sign in again.",
+  "commonErrorCodesResidenceCityInvalid": "Choose a city in the country you live in.",
+  "commonErrorCodesHospitalNotFound": "This hospital is no longer available. Please choose another.",
+  "documentNavDocuments": "Documents",
+  "documentNavVisits": "Visits",
+  "documentMyDocumentsTitle": "Documents",
+  "documentMyDocumentsSubtitle": "Reports, certificates and letters your care team issued.",
+  "documentMyDocumentsEmpty": "No documents yet.",
+  "documentMyDocumentsEmptyHint": "Documents your doctor or nurse issues after a visit appear here.",
+  "documentIssuedBy": "Issued by {name}",
+  "@documentIssuedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "documentVisitsTitle": "My visits",
+  "documentVisitsSubtitle": "Your visits here and the documents written for them. Write documents on the web.",
+  "documentVisitsEmpty": "No visits yet.",
+  "documentVisitsEmptyHint": "Visits booked with you at this hospital show here.",
+  "documentVisitDocuments": "Documents of this visit",
+  "documentNoDocuments": "No documents for this visit yet.",
+  "documentNotArrived": "Documents can be written once the patient has arrived.",
+  "documentRestLine": "Rest from {from} to {to}",
+  "@documentRestLine": {
+    "placeholders": {
+      "from": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "Object"
+      }
+    }
+  },
+  "documentUseForLeave": "Use for my leave",
+  "documentUseForLeaveHint": "Ask for sick leave where you work with this note attached. Your employer sees who issued it and the days, never its content.",
+  "documentKindsSickLeave": "Sick leave",
+  "documentKindsMedicalReport": "Medical report",
+  "documentKindsAttendanceCertificate": "Attendance certificate",
+  "documentKindsFitnessCertificate": "Fitness certificate",
+  "documentKindsReferralNote": "Referral note",
+  "documentKindsGeneralLetter": "Letter",
+  "familyTitle": "My family",
+  "familySubtitle": "Look after the care of your children, and say whom the hospital can call.",
+  "familyForPerson": "For: {name}",
+  "@familyForPerson": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyMe": "Me",
+  "familyWhoTitle": "Who are these pages for?",
+  "familyActingFor": "You are looking after {name}, {age}",
+  "@familyActingFor": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "age": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyBackToMe": "Back to me",
+  "familyCareOf": "Care of {name}",
+  "@familyCareOf": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyChildrenTitle": "Children",
+  "familyAdd": "Add a child",
+  "familyAddHospital": "Add a hospital",
+  "familyOpen": "Open",
+  "familyOpenNow": "Open now",
+  "familyStop": "Stop looking after",
+  "familyWithdraw": "Withdraw",
+  "familyStopTitle": "Stop looking after this child?",
+  "familyStopMessage": "You will no longer see the care of {name} at {hospital}. To come back, the hospital has to check your papers again.",
+  "@familyStopMessage": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "hospital": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyWithdrawTitle": "Withdraw this request?",
+  "familyWithdrawMessage": "The hospital will no longer check your request for {name}.",
+  "@familyWithdrawMessage": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyStopped": "Done. You can add the child again any time.",
+  "familyEmptyTitle": "No children yet",
+  "familyEmptyHint": "Add a child to book and follow their care.",
+  "familyWaiting": "Bring your ID and the birth certificate or court paper to the reception of {hospital}.",
+  "@familyWaiting": {
+    "placeholders": {
+      "hospital": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyAskHospital": "Ask {hospital} if you have questions.",
+  "@familyAskHospital": {
+    "placeholders": {
+      "hospital": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyUntil": "You can look after this child until {day}.",
+  "@familyUntil": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyAccessEnded": "You can no longer act for this child. These are your own pages.",
+  "familyNoHospitalHint": "Add a hospital for this child in My family.",
+  "familyAddLead": "The hospital checks your ID and the birth certificate or court paper before you see anything.",
+  "familyHospitalTitle": "Add a hospital for {name}",
+  "@familyHospitalTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyChildName": "Child's full name",
+  "familyChildNameHint": "As on the birth certificate",
+  "familyBirthDate": "Birth date",
+  "familyGender": "Gender",
+  "familyRelationship": "You are the",
+  "familyHospital": "Hospital",
+  "familyHospitalPlaceholder": "Type to find a hospital",
+  "familySend": "Send request",
+  "familySent": "Sent. Bring your papers to the reception of {hospital}.",
+  "@familySent": {
+    "placeholders": {
+      "hospital": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyKinTitle": "Next of kin",
+  "familyKinLeadMe": "Whom should the hospital call about you?",
+  "familyKinLeadChild": "Whom should the hospital call about {name}?",
+  "@familyKinLeadChild": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyKinName": "Name",
+  "familyKinRelationship": "Relationship",
+  "familyKinRelationshipHint": "For example brother or friend",
+  "familyKinPhone": "Mobile number",
+  "familyKinPhoneHint": "With the country code, for example +97333123456",
+  "familyKinPhoneInvalid": "Start with + and the country code, digits only.",
+  "familySave": "Save",
+  "familySaved": "Saved.",
+  "familyBirthTitle": "When were you born?",
+  "familyBirthLead": "We need your birth date before you use CareTrack for your own care. It can be entered once; afterwards only your hospital can correct it.",
+  "familyBirthChoose": "Choose your birth date",
+  "familyBirthSave": "Save and continue",
+  "familyBirthConfirmTitle": "Is this your birth date?",
+  "familyBirthConfirmMessage": "You entered {day}. You cannot change it yourself afterwards.",
+  "@familyBirthConfirmMessage": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyBirthConfirm": "Yes, save it",
+  "familyBirthChange": "No, change it",
+  "familyUnderAgeTitle": "A parent or guardian looks after your care here",
+  "familyUnderAgeLead": "CareTrack is for people from {age} years. Your parent or guardian can add you in their own account and bring their papers to the hospital's reception.\n\nIs your birth date wrong? Ask the reception of your hospital to correct it.",
+  "@familyUnderAgeLead": {
+    "placeholders": {
+      "age": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyUnderAgeSignUp": "You are too young for your own account, and nothing was saved. Your parent or guardian can add you in their own account and bring their papers to the hospital's reception.",
+  "filePicture": "Picture {number} of {count}",
+  "@filePicture": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "fileLoading": "Loading the picture",
+  "fileBroken": "This picture cannot be shown.",
+  "fileSavePdf": "Save PDF",
+  "fileSave": "Save",
+  "fileSaved": "File saved.",
+  "guardianChild": "Child, {age}",
+  "@guardianChild": {
+    "placeholders": {
+      "age": {
+        "type": "Object"
+      }
+    }
+  },
+  "guardianContacts": "Whom to call",
+  "guardianNoGuardians": "No guardian is confirmed at this hospital.",
+  "guardianNextOfKin": "Next of kin",
+  "guardianNoNextOfKin": "No next of kin was named.",
+  "guardianNoPhone": "no phone number",
+  "guardianHide": "Hide from guardians",
+  "guardianHideTitle": "Hide this visit from the guardians?",
+  "guardianHideMessage": "They still see that there was an appointment, but not its summary, results, prescriptions or documents, and get no news about it. Allergies always stay visible, for the child’s safety. Only the care team sees the reason.",
+  "guardianHideReason": "Reason, for the care team only",
+  "guardianHidden": "Hidden from the guardians: {reason}",
+  "@guardianHidden": {
+    "placeholders": {
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "guardianHiddenDone": "The guardians no longer see what was written in this visit.",
+  "guardianShow": "Show to guardians",
+  "guardianShowTitle": "Show this visit to the guardians?",
+  "guardianShowMessage": "They will see the visit and everything that belongs to it.",
+  "guardianShown": "The guardians see this visit again.",
+  "guardianWebsiteOnly": "Open the CareTrack website to check this request.",
+  "historySection": "History",
+  "historyOpen": "Open history",
+  "historyEmpty": "No history recorded yet",
+  "historyAdd": "Add to history",
+  "historyAdded": "Added to the history.",
+  "historyKind": "Whose history?",
+  "historyCondition": "Condition",
+  "historyDescription": "Details (optional)",
+  "historyStatus": "Status",
+  "historyOnset": "Since (optional)",
+  "historyNoOnset": "Not known",
+  "historyRelative": "Relative",
+  "historySince": "Since {day}",
+  "@historySince": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "historyRecorded": "Recorded {day}",
+  "@historyRecorded": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "historyReported": "Reported {day}",
+  "@historyReported": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "historyKindsMedical": "Patient",
+  "historyKindsFamily": "Family",
+  "historyHeadingsMedical": "Medical history",
+  "historyHeadingsFamily": "Family history",
+  "historyRelativesParent": "Parent",
+  "historyRelativesSibling": "Sibling",
+  "historyRelativesChild": "Child",
+  "historyRelativesGrandparent": "Grandparent",
+  "historyRelativesOther": "Other relative",
+  "homeGreeting": "Hello",
+  "homeGreeting2": "Hello, {name}",
+  "@homeGreeting2": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "homeSubtitle": "Here is where things stand today.",
+  "homeOpenRequests": "Waiting",
+  "homeUpcoming": "Upcoming",
+  "homeCompleted": "Completed",
+  "homeNextVisit": "Next visit",
+  "homeNoNextVisit": "No visit booked",
+  "homeNoNextVisitHint": "Request a time with the care team and it will appear here once confirmed.",
+  "homeJourney": "Visit journey",
+  "hospitalNearTitle": "Hospitals near you",
+  "hospitalNearSubtitle": "Hospitals and clinics in your city first, then those serving it. See who is open now before you go.",
+  "hospitalFilterLabel": "Opening",
+  "hospitalAll": "All",
+  "hospitalClosesAt": "Closes at {time}",
+  "@hospitalClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "hospitalOpensAt": "Opens {when}",
+  "@hospitalOpensAt": {
+    "placeholders": {
+      "when": {
+        "type": "Object"
+      }
+    }
+  },
+  "hospitalToday": "today",
+  "hospitalEmptyTitle": "No hospital matches",
+  "hospitalEmptyHint": "Try another filter, or ask your hospital to record where you live.",
+  "hospitalFindTitle": "Find a hospital",
+  "hospitalFindSubtitle": "Choose a country and a city to see the hospitals and clinics there, whether they are open now, and whether a visit is free.",
+  "hospitalCountry": "Country",
+  "hospitalAnyCountry": "Any country",
+  "hospitalCity": "City",
+  "hospitalAnyCity": "Any city in this country",
+  "hospitalTypeLabel": "Public or private",
+  "hospitalPublicAndPrivate": "Public and private",
+  "hospitalFindEmpty": "No hospital matches these filters.",
+  "hospitalFindEmptyHint": "Try another city or turn off a filter.",
+  "hospitalSignInToBook": "Sign in to book a visit",
+  "leaveNav": "Leave",
+  "leaveNavRequests": "Leave requests",
+  "leaveTitle": "My leave",
+  "leaveSubtitle": "Your leave this year, and asking for more. Your manager or HR decides.",
+  "leaveNotEmployed": "Leave is for people employed in this organization.",
+  "leaveNoTypes": "Your organization has no leave types yet. HR adds them.",
+  "leaveAllowed": "{days} days a year",
+  "@leaveAllowed": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveNoLimit": "No limit",
+  "leaveTaken": "{days} taken",
+  "@leaveTaken": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveWaiting": "{days} waiting",
+  "@leaveWaiting": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveLeft": "{days} left",
+  "@leaveLeft": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "leavePaid": "Paid",
+  "leaveUnpaid": "Unpaid",
+  "leaveAskTitle": "Ask for leave",
+  "leaveType": "Leave type",
+  "leaveStart": "First day",
+  "leaveEnd": "Last day",
+  "leaveReason": "Reason (optional)",
+  "leaveChooseDay": "Choose a day",
+  "leaveDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@leaveDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveTooLong": "At most 90 days at a time.",
+  "leaveOneYear": "Keep the first and last day in the same year.",
+  "leaveNotEnough": "Only {left} days of this leave left this year.",
+  "@leaveNotEnough": {
+    "placeholders": {
+      "left": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveAsk": "Ask for leave",
+  "leaveAsked": "Your request was sent to your manager.",
+  "leaveSickNoteAttached": "Sick note from {hospital}, by {doctor}",
+  "@leaveSickNoteAttached": {
+    "placeholders": {
+      "hospital": {
+        "type": "Object"
+      },
+      "doctor": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveSickNoteHint": "Your employer sees who issued it and the days, never its content.",
+  "leaveRemoveSickNote": "Remove",
+  "leaveMineTitle": "My requests",
+  "leaveNoRequests": "No leave asked for this year.",
+  "leaveToDecideTitle": "To decide",
+  "leaveToDecideLead": "Requests from the people who report to you.",
+  "leaveApprove": "Approve",
+  "leaveReject": "Reject",
+  "leaveCancel": "Cancel",
+  "leaveApproved": "{name}'s leave approved.",
+  "@leaveApproved": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveRejected": "{name}'s leave rejected.",
+  "@leaveRejected": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveCancelled": "Leave cancelled.",
+  "leaveRejectTitle": "Reject this leave?",
+  "leaveRejectMessage": "{name} asked for {days}. Say why it is rejected.",
+  "@leaveRejectMessage": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveRejectReason": "Why",
+  "leaveCancelTitle": "Cancel this leave?",
+  "leaveCancelMessage": "The {days} go back to the balance.",
+  "@leaveCancelMessage": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveDecidedBy": "By {name}",
+  "@leaveDecidedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveSickNote": "Sick note: {hospital} · {doctor}",
+  "@leaveSickNote": {
+    "placeholders": {
+      "hospital": {
+        "type": "Object"
+      },
+      "doctor": {
+        "type": "Object"
+      }
+    }
+  },
+  "leaveRequestsTitle": "Leave requests",
+  "leaveRequestsSubtitle": "Everyone's leave in the organization. Approve or reject what is waiting.",
+  "leaveStatus": "Status",
+  "leaveAll": "All",
+  "leaveRequestsEmpty": "No leave requests here",
+  "leaveRequestsEmptyHint": "Try another status.",
+  "licenceTitle": "Professional licence",
+  "licenceNone": "No licence entered yet.",
+  "licenceNumber": "Licence number",
+  "licenceIssuedOn": "Issued on",
+  "licenceExpiresOn": "Last day",
+  "licenceMayPrescribe": "May prescribe semi-controlled medicines",
+  "licenceMayNotPrescribe": "May not prescribe semi-controlled medicines",
+  "licenceAskHr": "HR enters and renews it.",
+  "licenceWebsiteOnly": "Open the CareTrack website to see the licences.",
+  "myVisitTitle": "Visit",
+  "myVisitOpen": "See this visit",
+  "myVisitInProgress": "This visit is in progress. The summary appears here when it ends.",
+  "myVisitNotStarted": "This visit has not started yet.",
+  "myVisitDoctor": "Doctor",
+  "myVisitHospital": "Hospital",
+  "myVisitRoom": "Room",
+  "myVisitTime": "Time",
+  "myVisitSummary": "Doctor's summary",
+  "myVisitTreatments": "Treatments",
+  "myVisitNoTreatments": "No treatments were recorded",
+  "myVisitOpenDocuments": "Open documents",
+  "notificationTitle": "Notifications",
+  "notificationEmpty": "Nothing new",
+  "notificationEmptyHint": "Updates about your bookings, visits and requests appear here.",
+  "notificationMarkAllRead": "Mark all as read",
+  "notificationOpenInbox": "Open notifications",
+  "notificationUnread": "Unread",
+  "notificationStillSending": "Something is still being saved. Open this from your notifications when it is done.",
+  "notificationPreferencesTitle": "Notifications",
+  "notificationPreferencesHint": "Choose how each kind of news reaches you. Your inbox always keeps a copy.",
+  "notificationPreferencesProviderNote": "In the app works now; push and email are saved for when they are connected.",
+  "notificationInApp": "In the app",
+  "notificationPush": "Push",
+  "notificationEmail": "Email",
+  "notificationQuietHoursOn": "Use quiet hours",
+  "notificationQuietHoursHint": "During quiet hours nothing pops up; your inbox still fills. Times follow the hospital clock.",
+  "notificationQuietStart": "From",
+  "notificationQuietEnd": "To",
+  "notificationPreferencesSave": "Save notification settings",
+  "notificationPreferencesSaved": "Notification settings saved.",
+  "notificationTypeLabelsBookingConfirmed": "Booking confirmed",
+  "notificationTypeLabelsBookingRejected": "Booking declined",
+  "notificationTypeLabelsAppointmentCancelled": "Appointment cancelled",
+  "notificationTypeLabelsPrescriptionReady": "New prescription",
+  "notificationTypeLabelsPrescriptionCancelled": "Prescription cancelled",
+  "notificationTypeLabelsPaymentRecorded": "Payment recorded",
+  "notificationTypeLabelsRefundRecorded": "Refund recorded",
+  "notificationTypeLabelsLeaveApproved": "Leave approved",
+  "notificationTypeLabelsLeaveRejected": "Leave declined",
+  "notificationTypeLabelsStaffRequestApproved": "HR request approved",
+  "notificationTypeLabelsStaffRequestRejected": "HR request declined",
+  "notificationTypeLabelsPayslipApproved": "Payslip approved",
+  "notificationTypeLabelsChatMessage": "New message",
+  "notificationTypeLabelsTestResultSent": "Test result to review",
+  "notificationTypeLabelsTestResultUrgent": "Urgent test result",
+  "notificationTypeLabelsTestStopped": "Test could not be done",
+  "notificationTypeLabelsTestResultReviewed": "Your result is ready",
+  "notificationTypeLabelsTakeoverAsked": "Asked to take over a visit",
+  "notificationTypeLabelsTakeoverAccepted": "Visit taken over",
+  "notificationTypeLabelsTakeoverDeclined": "Takeover declined",
+  "notificationTypeLabelsPrivacyRequestReceived": "New privacy request",
+  "notificationTypeLabelsPrivacyRequestDue": "Privacy request due soon",
+  "notificationTypeLabelsPrivacyRequestAnswered": "Privacy request answered",
+  "notificationTypeLabelsGuardianshipAsked": "New request for a child",
+  "notificationTypeLabelsGuardianshipDecided": "Request for a child answered",
+  "notificationTypeLabelsGuardianshipEnded": "Access to a child's care ended",
+  "notificationTypeLabelsChildGrowsUp": "A child is growing up",
+  "notificationTypeLabelsLicenceExpiresSoon": "Your licence ends soon",
+  "notificationTypeLabelsLicenceExpired": "Your licence ended",
+  "notificationTypeLabelsStaffLicenceExpiresSoon": "Somebody's licence ends soon",
+  "notificationTypeLabelsStaffLicenceExpired": "Somebody's licence ended",
+  "notificationActionLabelsAppointment": "View appointment",
+  "notificationActionLabelsBooking": "View booking",
+  "notificationActionLabelsPrescription": "View prescription",
+  "notificationActionLabelsTestOrder": "View test",
+  "notificationActionLabelsTestResult": "View result",
+  "notificationActionLabelsVisit": "Open visit",
+  "notificationActionLabelsPayment": "View visits",
+  "notificationActionLabelsRefund": "View visits",
+  "notificationActionLabelsLeaveRequest": "View leave",
+  "notificationActionLabelsStaffRequest": "View request",
+  "notificationActionLabelsPayslips": "View payslips",
+  "notificationActionLabelsMyData": "View answer",
+  "notificationActionLabelsMyFamily": "Open My family",
+  "notificationActionLabelsMyLicence": "View licence",
+  "notificationActionLabelsChatConversation": "Open conversation",
+  "payslipNav": "Payslips",
+  "payslipTitle": "My payslips",
+  "payslipSubtitle": "Your pay each month, once HR approves it.",
+  "payslipEmptyTitle": "No payslips yet",
+  "payslipEmptyHint": "They appear here after HR approves a month's payroll.",
+  "payslipNet": "Net pay",
+  "payslipBasic": "Basic",
+  "payslipAllowances": "Allowances",
+  "payslipDeductions": "Deductions",
+  "payslipAdjustments": "Adjustments",
+  "payslipLines": "Details",
+  "payslipDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@payslipDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "payslipUnpaidLeave": "Unpaid leave: {days}",
+  "@payslipUnpaidLeave": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "payslipAbsent": "Absent: {days}",
+  "@payslipAbsent": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "pickerDone": "Done",
+  "pickerCancel": "Cancel",
+  "pickerPreviousMonth": "Previous month",
+  "pickerNextMonth": "Next month",
+  "pickerPickerStyle": "Picker style",
+  "pickerPickerStyleHint": "How date and time pickers look for you, on every device you sign in on.",
+  "pickerSaved": "Picker style saved.",
+  "pickerDeviceDefault": "Device default",
+  "pickerDeviceDefaultHint": "Follow this phone",
+  "pickerLabel": "Android",
+  "pickerLabel2": "Smooth",
+  "pickerHint": "Scrolling wheels",
+  "pickerHint2": "Material calendar and clock",
+  "pickerHint3": "CareTrack's animated calendar",
+  "prescriptionTitle": "Prescriptions",
+  "prescriptionOne": "Prescription",
+  "prescriptionVisitNotFinished": "You can prescribe once the visit is finished.",
+  "prescriptionNothingPrescribed": "Nothing prescribed yet",
+  "prescriptionPrescribe": "Prescribe",
+  "prescriptionMedicineNumber": "Medicine {number}",
+  "@prescriptionMedicineNumber": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "prescriptionMedicine": "Medicine",
+  "prescriptionChooseMedicine": "Choose a medicine",
+  "prescriptionAlreadyOnList": "This medicine is already on the prescription.",
+  "prescriptionDose": "Dose",
+  "prescriptionRoute": "How to take it",
+  "prescriptionFrequency": "How often",
+  "prescriptionDays": "Days",
+  "prescriptionDaysRule": "From 1 to {maxDays}",
+  "@prescriptionDaysRule": {
+    "placeholders": {
+      "maxDays": {
+        "type": "Object"
+      }
+    }
+  },
+  "prescriptionAmount": "Amount",
+  "prescriptionAmountRule": "More than 0, up to 3 decimals",
+  "prescriptionAddMedicine": "Add medicine",
+  "prescriptionRemoveMedicine": "Remove this medicine",
+  "prescriptionCheckList": "Check the list",
+  "prescriptionConfirmTitle": "Check and confirm",
+  "prescriptionConfirmHint": "The patient is notified when you prescribe.",
+  "prescriptionChange": "Change the list",
+  "prescriptionPrescribed": "Prescription saved. The patient was notified.",
+  "prescriptionPrescribedWithPaper": "Prescription saved. The patient was notified. Print the page to sign from the CareTrack website.",
+  "prescriptionPrintOnWebsite": "Print the page to sign from the CareTrack website.",
+  "prescriptionSemiControlledNote": "Given for at most one month at a time. The patient needs their ID card and the signed paper.",
+  "prescriptionBirthDateNeeded": "A semi-controlled medicine needs the date of birth. Ask the reception to add it.",
+  "prescriptionControlledRefused": "Prescribe this medicine on the Ministry of Health's own form.",
+  "prescriptionAlreadySaved": "This was already saved. Check the list.",
+  "prescriptionCancel": "Cancel prescription",
+  "prescriptionCancelTitle": "Cancel this prescription",
+  "prescriptionCancelHint": "The patient is told not to collect it. This cannot be undone.",
+  "prescriptionReason": "Reason",
+  "prescriptionCancelled": "Prescription cancelled.",
+  "prescriptionCancelReason": "Reason: {reason}",
+  "@prescriptionCancelReason": {
+    "placeholders": {
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "prescriptionMySubtitle": "What was prescribed, how to take it and what is left to collect.",
+  "prescriptionNoPrescriptions": "No prescriptions yet",
+  "prescriptionOpenMine": "Open prescriptions",
+  "prescriptionDoctor": "Doctor",
+  "prescriptionHospital": "Hospital",
+  "prescriptionDate": "Date",
+  "prescriptionMedicines": "Medicines",
+  "prescriptionDuration": "{days, plural, =1{For 1 day} other{For {days} days}}",
+  "@prescriptionDuration": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "prescriptionCollected": "Collected: {collected} · Left: {left}",
+  "@prescriptionCollected": {
+    "placeholders": {
+      "collected": {
+        "type": "Object"
+      },
+      "left": {
+        "type": "Object"
+      }
+    }
+  },
+  "prescriptionPatientHintsIssued": "Ready to collect at a pharmacy of the hospital. Bring your ID.",
+  "prescriptionPatientHintsPartiallyCollected": "Some medicine is left to collect at a pharmacy of the hospital. Bring your ID.",
+  "prescriptionPatientHintsCancelled": "Cancelled by your doctor. Do not collect it.",
+  "prescriptionSemiControlledHint": "Collect it at a pharmacy of the hospital. Bring your ID card and the signed paper from your doctor.",
+  "prescriptionAmount2": "Nothing today",
+  "prescriptionAmount3": "{amount} can be collected now",
+  "@prescriptionAmount3": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "prescriptionRestOn": "The rest from {day}",
+  "@prescriptionRestOn": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "prescriptionFormsTablet": "Tablet",
+  "prescriptionFormsCapsule": "Capsule",
+  "prescriptionFormsLiquid": "Liquid",
+  "prescriptionFormsInjection": "Injection",
+  "prescriptionFormsCream": "Cream",
+  "prescriptionFormsInhaler": "Inhaler",
+  "prescriptionFormsPatch": "Patch",
+  "prescriptionFormsOther": "Other",
+  "privacyTitle": "My data",
+  "privacyTitleOf": "Data of {name}",
+  "@privacyTitleOf": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "privacyProfileTitle": "Privacy",
+  "privacyProfileBody": "See how your data is used, save a copy, or ask for a correction.",
+  "privacyNoticeTitle": "Privacy notice",
+  "privacyAnswersFor": "Who answers for your data",
+  "privacyRead": "I have read this",
+  "privacyEnglish": "English",
+  "privacyCopyTitle": "A copy of your data",
+  "privacyCopyBody": "Everything a hospital holds about you in CareTrack, with your files, in one ZIP. You may have to sign in again first, so nobody else can take it from your phone. The file is not locked: keep it somewhere only you can open.",
+  "privacyNotPatient": "You are not a patient at a hospital here, so there is no medical record to copy.",
+  "privacySave": "Save",
+  "privacySaved": "Your copy is saved.",
+  "privacyOtherAccount": "That was another account. Sign in again with your own.",
+  "privacyAskTitle": "Ask about your data",
+  "privacyOrganization": "Who to ask",
+  "privacyKind": "What do you need?",
+  "privacyDetails": "Details",
+  "privacyDetailsHint": "For example what is wrong and what it should be.",
+  "privacyStopUseHint": "Medical records must be kept for at least 10 years, so they cannot be deleted. Other uses can be stopped.",
+  "privacySend": "Send request",
+  "privacySent": "Your request was sent. You get the answer here.",
+  "privacyMineTitle": "Your requests",
+  "privacyEmpty": "No requests yet",
+  "privacyEmptyHint": "What you ask above shows here with its answer.",
+  "privacyAsked": "{organization} · Asked {when}",
+  "@privacyAsked": {
+    "placeholders": {
+      "organization": {
+        "type": "Object"
+      },
+      "when": {
+        "type": "Object"
+      }
+    }
+  },
+  "privacyDue": "Answer by {when}",
+  "@privacyDue": {
+    "placeholders": {
+      "when": {
+        "type": "Object"
+      }
+    }
+  },
+  "privacyAnsweredBy": "By {name}",
+  "@privacyAnsweredBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "privacyComplain": "Not satisfied? You can complain to the Personal Data Protection Authority at www.pdp.gov.bh.",
+  "privacyWithdraw": "Withdraw",
+  "privacyWithdrawTitle": "Withdraw this request?",
+  "privacyWithdrawBody": "Nobody will answer it. You can send a new one later.",
+  "privacyWithdrawn": "Request withdrawn.",
+  "privacyAnswerOnWebsite": "Open the CareTrack website to answer privacy requests.",
+  "privacyKindsCorrection": "Correct my details",
+  "privacyKindsStopUse": "Stop a use of my data",
+  "privacyKindsProblem": "Report a privacy problem",
+  "profileViewProfile": "My profile",
+  "profileTitle": "My profile",
+  "profileSubtitle": "Your CareTrack account, where you are registered, and your preferences.",
+  "profileUsername": "Username",
+  "profileEmail": "Email",
+  "profileAccountType": "Account type",
+  "profileHospitalsTitle": "Where you are registered",
+  "profileOrganizationsTitle": "Organizations you work for",
+  "profileNoPlaces": "You are not registered at a hospital yet.",
+  "profilePreferencesTitle": "Preferences",
+  "profileTheme": "Light or dark theme",
+  "profileThemeHint": "Your choice is kept on this device.",
+  "profileSecurityTitle": "Sign-in and security",
+  "profileSecurityBody": "Change your password, email or phone number in your CareTrack sign-in account.",
+  "profileCopyLink": "Copy the sign-in account link",
+  "profileLinkCopied": "Link copied. Open it in your browser.",
+  "searchSelectSearch": "Type to search",
+  "searchSelectEmpty": "Nothing matches.",
+  "shiftTitle": "Shifts",
+  "shiftSubtitle": "Who works when. A booking can only be confirmed inside the doctor's shift.",
+  "shiftAddTitle": "Add a shift",
+  "shiftClinician": "Doctor or nurse",
+  "shiftDate": "Date",
+  "shiftStart": "Starts at",
+  "shiftLength": "Length",
+  "shiftHours": "{hours} h",
+  "@shiftHours": {
+    "placeholders": {
+      "hours": {
+        "type": "Object"
+      }
+    }
+  },
+  "shiftAdd": "Add shift",
+  "shiftAdded": "Shift added.",
+  "shiftNoClinicians": "No doctors or nurses have a clinical role at this hospital yet.",
+  "shiftEveryone": "Everyone",
+  "shiftEmpty": "No upcoming shifts.",
+  "shiftEmptyHint": "Add a shift so booking requests in that time can be confirmed.",
+  "shiftOnShift": "On shift",
+  "shiftShiftEnded": "Shift ended",
+  "shiftStartsIn": "Starts in {label}",
+  "@shiftStartsIn": {
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "shiftRemove": "Remove",
+  "shiftRemoveTitle": "Remove this shift?",
+  "shiftRemoveBody": "Bookings in this time can no longer be confirmed for this person.",
+  "shiftRemoved": "Shift removed.",
+  "shiftInPast": "Choose a start time in the future.",
+  "shiftPickClinician": "Choose who works this shift.",
+  "shiftPreview": "New shift",
+  "signUpCreateAccount": "Create an account",
+  "signUpTitle": "Finish signing up",
+  "signUpLead": "Tell us a little about you and choose the hospital you visit. You can book there as soon as you finish.",
+  "signUpSignedInAs": "Signed in as",
+  "signUpAboutTitle": "About you",
+  "signUpGender": "Gender",
+  "signUpFemale": "Female",
+  "signUpMale": "Male",
+  "signUpMaritalStatus": "Marital status",
+  "signUpSingle": "Single",
+  "signUpMarried": "Married",
+  "signUpDateOfBirth": "Date of birth",
+  "signUpDateOfBirthHint": "It can be entered only once",
+  "signUpPhone": "Mobile number",
+  "signUpPhoneHint": "Optional, with the country code, for example +97333123456",
+  "signUpPhoneInvalid": "Start with + and the country code, digits only.",
+  "signUpHomeTitle": "Where you live",
+  "signUpNationality": "Nationality",
+  "signUpResidenceCountry": "Country you live in",
+  "signUpResidenceCity": "City",
+  "signUpAddress": "Address",
+  "signUpAddressInvalid": "Enter your address.",
+  "signUpHospitalTitle": "Your hospital",
+  "signUpHospitalLead": "Hospitals in or serving your city come first.",
+  "signUpHospital": "Hospital",
+  "signUpHospitalPlaceholder": "Type to find a hospital",
+  "signUpChoose": "Type to search",
+  "signUpRequired": "Required",
+  "signUpSubmit": "Finish signing up",
+  "signUpMissing": "Fill in the highlighted fields first.",
+  "signUpDone": "Welcome to CareTrack. Your account is ready.",
+  "signUpUseAnother": "Use another account",
+  "signUpPatientNote": "Every new account starts as a patient. Hospital staff get their access from an administrator.",
+  "staffRequestNav": "Requests",
+  "staffRequestTitle": "My requests",
+  "staffRequestSubtitle": "Ask HR for a letter, a certificate, a correction or anything else that is not leave.",
+  "staffRequestNewRequest": "New request",
+  "staffRequestType": "What do you need?",
+  "staffRequestDetails": "Details",
+  "staffRequestDetailsHint": "For example who the letter is for, or what should be corrected.",
+  "staffRequestSend": "Send to HR",
+  "staffRequestSent": "Your request was sent to HR.",
+  "staffRequestEmpty": "No requests yet.",
+  "staffRequestEmptyHint": "Your requests to HR show up here.",
+  "staffRequestCancel": "Cancel request",
+  "staffRequestCancelTitle": "Cancel this request?",
+  "staffRequestCancelBody": "HR will no longer see it as waiting.",
+  "staffRequestCancelled": "Request cancelled.",
+  "staffRequestRaised": "Raised {when}",
+  "@staffRequestRaised": {
+    "placeholders": {
+      "when": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffRequestDecidedBy": "By {name}",
+  "@staffRequestDecidedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffRequestNavHr": "Staff requests",
+  "staffRequestHrTitle": "Staff requests",
+  "staffRequestHrSubtitle": "What the people at your hospitals ask HR for. Approve or reject what is waiting.",
+  "staffRequestHrEmpty": "No staff requests here",
+  "staffRequestHrEmptyHint": "Try another status.",
+  "staffRequestAll": "All",
+  "staffRequestApprove": "Approve",
+  "staffRequestReject": "Reject",
+  "staffRequestApproved": "{name}'s request approved.",
+  "@staffRequestApproved": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffRequestRejected": "{name}'s request rejected.",
+  "@staffRequestRejected": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffRequestRejectTitle": "Reject this request?",
+  "staffRequestRejectMessage": "{name} asked for: {type}. Say why it is rejected.",
+  "@staffRequestRejectMessage": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffRequestRejectReason": "Why",
+  "staffRequestTypesEmploymentLetter": "Employment letter",
+  "staffRequestTypesSalaryCertificate": "Salary certificate",
+  "staffRequestTypesDataCorrection": "Data correction",
+  "staffRequestTypesGeneral": "General HR request",
+  "staffNavQueue": "Queue",
+  "staffNavDesk": "Desk",
+  "staffNavShifts": "Shifts",
+  "staffNavMore": "More",
+  "staffQueueTitle": "Booking queue",
+  "staffQueueSubtitle": "Requests waiting for a decision, oldest first.",
+  "staffQueueEmpty": "No requests are waiting.",
+  "staffQueueEmptyHint": "New booking requests from patients show up here.",
+  "staffConfirm": "Confirm",
+  "staffConfirmed": "Request confirmed. The patient now has an appointment.",
+  "staffReject": "Decline",
+  "staffRejectTitle": "Decline this request?",
+  "staffRejectBody": "The patient sees your reason and can book another time.",
+  "staffRejectReason": "Reason for the patient",
+  "staffRejected": "Request declined.",
+  "staffWithClinician": "with {clinician}",
+  "@staffWithClinician": {
+    "placeholders": {
+      "clinician": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffDeskTitle": "Appointments desk",
+  "staffDeskSubtitle": "Check patients in, and close visits that did not happen.",
+  "staffDeskEmpty": "Nothing here right now.",
+  "staffDeskEmptyHint": "Confirmed appointments show up here.",
+  "staffWaitingToArrive": "Waiting to arrive",
+  "staffCheckedInTab": "Checked in",
+  "staffCheckIn": "Check in",
+  "staffCheckInTitle": "How was the identity checked?",
+  "staffCheckedIn": "Patient checked in.",
+  "staffNoShow": "Did not arrive",
+  "staffNoShowTitle": "Record that the patient did not arrive?",
+  "staffNoShowBody": "The visit closes as missed and the patient sees your note.",
+  "staffNoShowReason": "Note",
+  "staffNoShowDone": "Recorded as missed.",
+  "staffNotSeen": "Not seen",
+  "staffNotSeenTitle": "Close this visit as not seen?",
+  "staffNotSeenBody": "The patient was checked in but the consultation never started.",
+  "staffNotSeenReason": "Reason",
+  "staffNotSeenDone": "Visit closed as not seen.",
+  "staffVerificationIdCard": "ID card",
+  "staffVerificationPassport": "Passport",
+  "staffVerificationHospitalRecord": "Hospital record",
+  "staffOverviewTitle": "Staff",
+  "staffNoStaffHospital": "You do not work at a hospital in CareTrack yet.",
+  "staffNoStaffHospitalHint": "Ask your administrator to give you a role at your hospital.",
+  "staffLockedTitle": "This screen is not open to you here.",
+  "staffLockedHint": "Pick another hospital, or ask your administrator for access.",
+  "takeoverAskedTitle": "{name} asks you to take over this visit",
+  "@takeoverAskedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "takeoverAskedHint": "If you take over, you become responsible for the patient and get the room now.",
+  "takeoverAccept": "Take over",
+  "takeoverDecline": "Can't take over",
+  "takeoverAccepted": "You are now responsible for this visit.",
+  "takeoverDeclined": "Answered: you can't take over.",
+  "takeoverWaitingTitle": "Waiting for {name} to answer",
+  "@takeoverWaitingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "takeoverWaitingHint": "The responsible doctor does not change until they accept.",
+  "takeoverWithdraw": "Withdraw request",
+  "takeoverWithdrawn": "Request withdrawn.",
+  "takeoverInRoom": "In the room",
+  "takeoverFree": "At work and free: is asked first",
+  "takeoverAsk": "Ask to take over",
+  "takeoverAsked": "{name} was asked to take over.",
+  "@takeoverAsked": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "teamNavTeam": "Team",
+  "teamTeamTitle": "My team",
+  "teamTeamSubtitle": "The people who report to you, and the people who report to them.",
+  "teamTeamEmpty": "No one reports to you",
+  "teamTeamEmptyHint": "When you manage a department, or HR sets you as someone's manager, your team shows here.",
+  "teamReports": "{count, plural, =1{1 report} other{{count} reports}}",
+  "@teamReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamNavDepartment": "Department",
+  "teamDepartmentTitle": "My department",
+  "teamDepartmentSubtitle": "Your colleagues in the departments you work in, and the departments under them.",
+  "teamDepartmentEmpty": "Not linked to a department",
+  "teamDepartmentEmptyHint": "HR links you to a position in a department; your colleagues then show here.",
+  "teamPeople": "{count, plural, =1{1 person} other{{count} people}}",
+  "@teamPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamYou": "You",
+  "teamMain": "Main",
+  "teamNoOne": "No one here yet.",
+  "testTitle": "Tests",
+  "testOne": "Test",
+  "testVisitNotStarted": "You can order tests once the visit has started.",
+  "testNothingOrdered": "No tests ordered yet",
+  "testKindsLaboratory": "Laboratory",
+  "testKindsImaging": "Imaging",
+  "testPrioritiesRoutine": "Routine",
+  "testPrioritiesUrgent": "Urgent",
+  "testOrder": "Order tests",
+  "testPickTest": "Test",
+  "testAddTest": "Add a test",
+  "testAddAnother": "Add another test",
+  "testRemoveTest": "Remove test {number}",
+  "@testRemoveTest": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "testAlreadyOnList": "This test is already on the list.",
+  "testQuestion": "What do you want to know?",
+  "testQuestionHint": "The laboratory or imaging reads this. For example: tired for a month, anaemia?",
+  "testCheckList": "Check the list",
+  "testConfirmTitle": "Check before you order",
+  "testConfirmHint": "Tell the patient what to do before each test. They also see it under My results.",
+  "testNoPreparation": "No preparation written for this test.",
+  "testChange": "Change",
+  "testOrdered": "Tests ordered.",
+  "testAlreadySaved": "An earlier version of this was saved, this one was not. The latest is now shown.",
+  "testVisitNotReady": "Tests can be ordered once the visit has started.",
+  "testOrderedBy": "Ordered by {name} · {time}",
+  "@testOrderedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "testQuestionLine": "Question: {question}",
+  "@testQuestionLine": {
+    "placeholders": {
+      "question": {
+        "type": "Object"
+      }
+    }
+  },
+  "testPreparationLine": "Before the test: {preparation}",
+  "@testPreparationLine": {
+    "placeholders": {
+      "preparation": {
+        "type": "Object"
+      }
+    }
+  },
+  "testClosedBy": "Reason: {reason}",
+  "@testClosedBy": {
+    "placeholders": {
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "testClosedBy2": "Reason ({closedBy}): {reason}",
+  "@testClosedBy2": {
+    "placeholders": {
+      "closedBy": {
+        "type": "Object"
+      },
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "testCancel": "Cancel test",
+  "testCancelTitle": "Cancel {test}?",
+  "@testCancelTitle": {
+    "placeholders": {
+      "test": {
+        "type": "Object"
+      }
+    }
+  },
+  "testCancelHint": "It will not be done. This cannot be undone; you can order it again.",
+  "testReason": "Reason",
+  "testCancelled": "Test cancelled.",
+  "testRange": "Range",
+  "testNoRange": "No range",
+  "testRangeBetween": "{low} to {high}",
+  "@testRangeBetween": {
+    "placeholders": {
+      "low": {
+        "type": "Object"
+      },
+      "high": {
+        "type": "Object"
+      }
+    }
+  },
+  "testRangeFrom": "{low} or more",
+  "@testRangeFrom": {
+    "placeholders": {
+      "low": {
+        "type": "Object"
+      }
+    }
+  },
+  "testRangeUpTo": "{high} or less",
+  "@testRangeUpTo": {
+    "placeholders": {
+      "high": {
+        "type": "Object"
+      }
+    }
+  },
+  "testFindings": "Findings",
+  "testConclusion": "Conclusion",
+  "testSentBy": "Sent by {name}, {time}",
+  "@testSentBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "testCorrectedBecause": "Corrected: {reason}",
+  "@testCorrectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "Object"
+      }
+    }
+  },
+  "testReviewedBy": "Reviewed by {name}, {time}",
+  "@testReviewedBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "testNoteForPatient": "Note for the patient",
+  "testDoctorsNote": "Doctor's note",
+  "testNoteHint": "What it means and what comes next. The patient reads it with the result.",
+  "testUrgentResult": "Urgent result",
+  "testShowEarlier": "Show earlier versions",
+  "testHideEarlier": "Hide earlier versions",
+  "testEarlierNote": "Earlier version. A correction replaced it.",
+  "testReview": "Review result",
+  "testCorrectedMeanwhile": "This result was corrected meanwhile. Read the new one before you review it.",
+  "testNoteOutdated": "This result was corrected after you started the note. Read it again.",
+  "testReadAgain": "I have read it",
+  "testReviewDone": "Mark as reviewed",
+  "testReviewed": "Reviewed. The patient can now read the result.",
+  "testNothingToReviewHere": "This result does not need a review any more.",
+  "testNavResults": "Results",
+  "testToReviewTitle": "Results to review",
+  "testToReviewSubtitle": "Results of your patients that no doctor has reviewed yet, urgent first.",
+  "testNoResultsWaiting": "No results waiting",
+  "testNoResultsWaitingHint": "You are notified when a result arrives.",
+  "testBorn": "Born {date}",
+  "@testBorn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "testBornUnknown": "Date of birth not recorded",
+  "testMyTitle": "My results",
+  "testMyOne": "My test",
+  "testMySubtitle": "Tests your doctors ordered, and the results they reviewed.",
+  "testNoTests": "No tests yet",
+  "testNoTestsHint": "Tests your doctor orders appear here.",
+  "testDoctor": "Doctor",
+  "testHospital": "Hospital",
+  "testOrderedOn": "Ordered on",
+  "testPreparation": "Before the test",
+  "testResult": "Result",
+  "testPatientNoteResultedCorrecting": "This result is being corrected. Your doctor will look at it again.",
+  "testPatientNoteResulted": "Waiting for your doctor. You can read the result once they have reviewed it.",
+  "testPatientNoteOrdered": "This test still has to be done. Bring your ID.",
+  "testPatientNoteStarted": "This test is being done.",
+  "testPatientNoteStopped": "This test could not be done. Ask your doctor what comes next.",
+  "testPatientNoteCancelled": "Your doctor cancelled this test. You do not have to do it.",
+  "visitPlacePlannedRoom": "{room} (planned)",
+  "@visitPlacePlannedRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "visitPlaceRoomToBeSet": "Room to be set",
+  "visitPlaceClinicianTitlesDoctor": "Dr.",
+  "visitPlaceClinicianTitlesNurse": "Nurse",
+  "visitTitle": "Visit",
+  "visitSection": "Visit",
+  "visitPatientNotArrived": "The patient has not been checked in.",
+  "visitNoRoom": "You have no room planned today. Ask the scheduler to plan one.",
+  "visitCheckIn": "Check in to {room}",
+  "@visitCheckIn": {
+    "placeholders": {
+      "room": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitCheckedIn": "You are checked in to {room}.",
+  "@visitCheckedIn": {
+    "placeholders": {
+      "room": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitInRoom": "You are in {room}, planned until {until}.",
+  "@visitInRoom": {
+    "placeholders": {
+      "room": {
+        "type": "Object"
+      },
+      "until": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitCheckOut": "Check out",
+  "visitCheckedOut": "You checked out of {room}.",
+  "@visitCheckedOut": {
+    "placeholders": {
+      "room": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitStart": "Start visit",
+  "visitNotStarted": "This visit has not started yet.",
+  "visitStarted": "Visit started.",
+  "visitDoctor": "Doctor",
+  "visitStartedAt": "Started",
+  "visitEndedAt": "Ended",
+  "visitSummary": "Summary",
+  "visitTreatments": "Treatments",
+  "visitNoTreatments": "No treatments recorded yet",
+  "visitAddTreatment": "Add treatment",
+  "visitTreatmentAdded": "Treatment added.",
+  "visitTreatmentAlreadySaved": "This treatment was already saved. Check the list.",
+  "visitTreatmentType": "Treatment",
+  "visitChooseTreatment": "Choose a treatment",
+  "visitWhatWasDone": "What was done",
+  "visitOutcome": "Outcome",
+  "visitOutcomeLine": "Outcome: {outcome}",
+  "@visitOutcomeLine": {
+    "placeholders": {
+      "outcome": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitTypeDetail": "{categories} · {minutes} min",
+  "@visitTypeDetail": {
+    "placeholders": {
+      "categories": {
+        "type": "Object"
+      },
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitHandOver": "Hand over",
+  "visitHandOverTitle": "Hand over this visit",
+  "visitHandOverHint": "A doctor in the room gets the visit at once. A doctor who is free elsewhere is asked first, and you stay responsible until they accept.",
+  "visitNoCandidates": "No other doctor of this patient's care team is in the room, or at work and free. An administrator can add a doctor to the care team.",
+  "visitCheckAgain": "Check again",
+  "visitReason": "Reason",
+  "visitHandedOver": "Visit handed over to {name}.",
+  "@visitHandedOver": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "visitFinish": "Finish visit",
+  "visitFinishTitle": "Finish this visit",
+  "visitFinishHint": "The patient can read this summary once the visit is finished. It cannot be changed afterwards.",
+  "visitFinished": "Visit finished. The patient can now read the summary.",
+  "visitCategoriesConsultation": "Consultation",
+  "visitCategoriesProcedure": "Procedure",
+  "visitCategoriesImaging": "Imaging",
+  "visitCategoriesLaboratory": "Laboratory",
+  "visitCategoriesEmergency": "Emergency",
+  "visitCategoriesTherapy": "Therapy",
+  "attendanceStylesDayPresent": "On time",
+  "attendanceStylesDayLate": "Late",
+  "attendanceStylesDayAbsent": "Absent",
+  "attendanceStylesDayOnLeave": "On leave",
+  "attendanceStylesDayOffDay": "Day off",
+  "attendanceStylesDayNotInYet": "Not in yet",
+  "attendanceStylesDayNoSchedule": "No hours set",
+  "controlStylesControlStylesSemiControlled": "Semi-controlled",
+  "controlStylesControlStylesControlled": "Controlled",
+  "fileStylesClosedQuarantined": "Waiting for the file check",
+  "fileStylesClosedRejected": "This file was removed because it may be harmful.",
+  "fileStylesClosedRevoked": "No longer available",
+  "guardianStylesRelationshipLabelsFather": "Father",
+  "guardianStylesRelationshipLabelsMother": "Mother",
+  "guardianStylesRelationshipLabelsLegalGuardian": "Legal guardian",
+  "guardianStylesFilterOption": "Father",
+  "guardianStylesFilterOption2": "Mother",
+  "guardianStylesFilterOption3": "Legal guardian",
+  "guardianStylesStatusWaiting": "Waiting for the hospital",
+  "guardianStylesStatusConfirmed": "Confirmed",
+  "guardianStylesStatusRefused": "Refused",
+  "guardianStylesStatusEnded": "Ended",
+  "hospitalStylesOpeningOpen24Hours": "Open 24 hours",
+  "hospitalStylesOpeningOpenNow": "Open now",
+  "hospitalStylesOpeningClosingSoon": "Closing soon",
+  "hospitalStylesOpeningClosedNow": "Closed now",
+  "hospitalStylesTypePublic": "Public · free",
+  "hospitalStylesTypePrivate": "Private · paid",
+  "identityStylesUserTypeLabelsPatient": "Patient",
+  "identityStylesUserTypeLabelsDoctor": "Doctor",
+  "identityStylesUserTypeLabelsNurse": "Nurse",
+  "identityStylesUserTypeLabelsPharmacist": "Pharmacist",
+  "identityStylesUserTypeLabelsAdministrator": "Administrator",
+  "identityStylesUserTypeLabelsEmployee": "Employee",
+  "identityStylesUserTypeLabelsAccountant": "Accountant",
+  "licenceStylesLicenceStylesMissing": "Missing",
+  "licenceStylesLicenceStylesExpired": "Ended",
+  "licenceStylesLicenceStylesExpiresSoon": "Ends soon",
+  "licenceStylesLicenceStylesValid": "Valid",
+  "payrollStylesRunDraft": "Draft",
+  "payrollStylesRunApproved": "Approved",
+  "payrollStylesRunPaid": "Paid",
+  "prescriptionStylesStatusIssued": "Waiting",
+  "prescriptionStylesStatusPartiallyCollected": "Partly collected",
+  "prescriptionStylesStatusCollected": "Collected",
+  "prescriptionStylesStatusCancelled": "Cancelled",
+  "statusStylesBookingRequested": "Waiting",
+  "statusStylesBookingConfirmed": "Confirmed",
+  "statusStylesBookingCancelled": "Withdrawn",
+  "statusStylesBookingRejected": "Declined",
+  "statusStylesBookingExpired": "Expired",
+  "statusStylesStaffRequestRequested": "Waiting",
+  "statusStylesStaffRequestApproved": "Approved",
+  "statusStylesStaffRequestRejected": "Rejected",
+  "statusStylesStaffRequestCancelled": "Cancelled",
+  "statusStylesPrivacyRequestWaiting": "Waiting",
+  "statusStylesPrivacyRequestAnswered": "Answered",
+  "statusStylesPrivacyRequestWithdrawn": "Withdrawn",
+  "statusStylesPrivacyOutcomeDone": "Done",
+  "statusStylesPrivacyOutcomePartly": "Partly done",
+  "statusStylesPrivacyOutcomeRefused": "Refused",
+  "statusStylesLeaveRequested": "Waiting",
+  "statusStylesLeaveApproved": "Approved",
+  "statusStylesLeaveRejected": "Rejected",
+  "statusStylesLeaveCancelled": "Cancelled",
+  "statusStylesAppointmentScheduled": "Scheduled",
+  "statusStylesAppointmentCancelled": "Cancelled",
+  "statusStylesAppointmentCheckedIn": "Checked in",
+  "statusStylesAppointmentNoShow": "Missed",
+  "statusStylesAppointmentInProgress": "In progress",
+  "statusStylesAppointmentCompleted": "Completed",
+  "statusStylesAppointmentNotSeen": "Not seen",
+  "testStylesUrgent": "Urgent",
+  "testStylesComparisonBelow": "Below the range",
+  "testStylesComparisonInside": "Inside the range",
+  "testStylesComparisonAbove": "Above the range",
+  "testStylesComparisonNotCompared": "Not compared",
+  "testStylesStaffOrdered": "Ordered",
+  "testStylesStaffStarted": "Started",
+  "testStylesStaffResulted": "Result sent",
+  "testStylesStaffStopped": "Stopped",
+  "testStylesStaffCancelled": "Cancelled",
+  "testStylesWaiting": "Waiting for your doctor",
+  "testStylesPatientOrdered": "To be done",
+  "testStylesPatientStarted": "Being done",
+  "testStylesPatientStopped": "Not done",
+  "testStylesPatientCancelled": "Cancelled",
+  "testStylesForStaffWaitingForReview": "To review",
+  "testStylesForStaffCorrecting": "Corrected, to review",
+  "testStylesForStaffReviewed": "Reviewed",
+  "testStylesForPatientCorrecting": "Being corrected",
+  "testStylesForPatientReviewed": "Result ready",
+  "visitStylesHistoryActive": "Active",
+  "visitStylesHistoryResolved": "Resolved",
+  "visitStylesHistoryUnknown": "Not known",
+  "shiftRulesShiftQuickStart": "Morning",
+  "shiftRulesShiftQuickStart2": "Day",
+  "shiftRulesShiftQuickStart3": "Evening",
+  "shiftRulesShiftQuickStart4": "Night",
+  "appTagline": "Your care, one calm timeline.",
+  "notificationSentencesBookingConfirmed": "Your booking is confirmed",
+  "notificationSentencesBookingRejected": "Your booking request was declined",
+  "notificationSentencesAppointmentCancelled": "An appointment was cancelled",
+  "notificationSentencesPrescriptionReady": "You have a new prescription",
+  "notificationSentencesPrescriptionCancelled": "A prescription was cancelled",
+  "notificationSentencesPaymentRecorded": "Your payment was recorded",
+  "notificationSentencesRefundRecorded": "Your refund was recorded",
+  "notificationSentencesLeaveApproved": "Your leave request was approved",
+  "notificationSentencesLeaveRejected": "Your leave request was declined",
+  "notificationSentencesStaffRequestApproved": "Your request to HR was approved",
+  "notificationSentencesStaffRequestRejected": "Your request to HR was declined",
+  "notificationSentencesPayslipApproved": "Your payslip is approved",
+  "notificationSentencesChatMessage": "You have a new message",
+  "notificationSentencesTestResultSent": "A test result is ready to review",
+  "notificationSentencesTestResultUrgent": "An urgent test result is ready",
+  "notificationSentencesTestStopped": "A test could not be done",
+  "notificationSentencesTestResultReviewed": "A test result is ready",
+  "notificationSentencesTakeoverAsked": "You are asked to take over a visit",
+  "notificationSentencesTakeoverAccepted": "A colleague took over the visit",
+  "notificationSentencesTakeoverDeclined": "A colleague can't take over the visit",
+  "notificationSentencesPrivacyRequestReceived": "A privacy request is waiting",
+  "notificationSentencesPrivacyRequestDue": "A privacy request is due soon",
+  "notificationSentencesPrivacyRequestAnswered": "Your privacy request was answered",
+  "notificationSentencesGuardianshipAsked": "Somebody asks to look after a child",
+  "notificationSentencesGuardianshipDecided": "Your request for a child was answered",
+  "notificationSentencesGuardianshipEnded": "Your access to a child's care has ended",
+  "notificationSentencesChildGrowsUp": "A child you look after will soon manage their own care",
+  "notificationSentencesLicenceExpiresSoon": "Your licence ends soon",
+  "notificationSentencesLicenceExpired": "Your licence has ended",
+  "notificationSentencesStaffLicenceExpiresSoon": "A staff licence ends soon",
+  "notificationSentencesStaffLicenceExpired": "A staff licence has ended",
+  "serverErrorAbsenceSessionNotFound": "Absence session not found.",
+  "serverErrorAccessDenied": "Access denied.",
+  "serverErrorAccountingAlreadySetUp": "The books of this organization are already set up.",
+  "serverErrorAccountingNotSetUp": "Set up the books of this organization first.",
+  "serverErrorAccountHasChildren": "Account has sub-accounts.",
+  "serverErrorAccountHasTransactions": "Account has journal lines; archive it instead.",
+  "serverErrorAccountInvalidParent": "Parent must be a group account of the same type, without cycles.",
+  "serverErrorAccountMappingInvalid": "Mapping needs an active leaf account of the matching type.",
+  "serverErrorAccountMappingMissing": "Map every account the automatic postings use first.",
+  "serverErrorAccountNotFound": "Account not found.",
+  "serverErrorAccountNotPostable": "Journal lines can only use active leaf accounts.",
+  "serverErrorAccountNumberTaken": "Account number already used.",
+  "serverErrorAccountSystemProtected": "System or mapped accounts cannot be deleted or archived.",
+  "serverErrorAppointmentNotFound": "Appointment not found.",
+  "serverErrorAssignmentCodeExists": "Assignment code exists.",
+  "serverErrorAssignmentDepartmentInvalid": "Assignment department invalid.",
+  "serverErrorAssignmentHospitalInvalid": "Assignment hospital invalid.",
+  "serverErrorAssignmentIntervalInvalid": "Assignment interval invalid.",
+  "serverErrorAssignmentNotFound": "Assignment not found.",
+  "serverErrorAssignmentOutsideEmployment": "Assignment outside employment.",
+  "serverErrorAssignmentOverlap": "Assignment overlap.",
+  "serverErrorAssignmentPositionInvalidOrCredentialRequired": "Assignment position invalid or credential required.",
+  "serverErrorAssignmentStillActive": "Only an ended assignment can be linked again.",
+  "serverErrorAttendanceDateInvalid": "Choose a day up to today, within the last year.",
+  "serverErrorAuthenticationRequired": "Authentication required.",
+  "serverErrorBookingNotFound": "Booking not found.",
+  "serverErrorCareTeamExists": "Clinician already assigned to patient.",
+  "serverErrorCareTeamNotFound": "Assignment not found.",
+  "serverErrorChargeNotFound": "Charge not found.",
+  "serverErrorChargeNotPayable": "This charge has nothing left to pay.",
+  "serverErrorChatCrossHospital": "Chat never crosses Hospitals: this person does not belong to this Hospital.",
+  "serverErrorChatIdempotencyConflict": "This message key was already used for a different message.",
+  "serverErrorChatMessageEmpty": "A message needs text or an attachment.",
+  "serverErrorChatMessageNotFound": "Message not found.",
+  "serverErrorChatNotFound": "Conversation not found.",
+  "serverErrorChatNotSender": "Only the sender may change this message.",
+  "serverErrorChatPartnerNotAllowed": "You cannot start a conversation with this person.",
+  "serverErrorChatReactionInvalid": "This reaction is not offered.",
+  "serverErrorChatSupportUnavailable": "Patient support is not available at this Hospital.",
+  "serverErrorCityCodeExists": "City code already exists.",
+  "serverErrorCityNotFound": "City not found.",
+  "serverErrorClosureExists": "This hospital is already closed on that day.",
+  "serverErrorClosureInvalid": "A closure is today or later, and its referral is another active hospital of the organization.",
+  "serverErrorClosureNotFound": "Closure not found.",
+  "serverErrorCompanyInactive": "Company inactive.",
+  "serverErrorCompanyNotFound": "Company not found.",
+  "serverErrorConfirmedBookingWithoutAppointment": "Confirmed booking has no appointment.",
+  "serverErrorCountryCodeExists": "Country code already exists.",
+  "serverErrorCountryInactive": "Country is not active.",
+  "serverErrorCountryNotFound": "Country not found.",
+  "serverErrorCountryProviderInvalid": "The country provider sent data CareTrack cannot use; nothing was changed.",
+  "serverErrorCountryProviderUnavailable": "The country provider is not configured or not reachable; nothing was changed.",
+  "serverErrorCoverageCityExists": "City already covered.",
+  "serverErrorCoverageCityNotFound": "Covered city not found.",
+  "serverErrorCoverageCountryMismatch": "Covered city must be in the hospital country.",
+  "serverErrorCoverageIntervalInvalid": "Coverage must fit a future part of the clinician shift.",
+  "serverErrorCoverageNotFound": "Coverage not found.",
+  "serverErrorCoverageOverlap": "Room or clinician is already covered in this interval.",
+  "serverErrorCprExists": "User identifier already exists.",
+  "serverErrorCprInvalid": "Invalid CPR format.",
+  "serverErrorDataConflict": "The requested change conflicts with existing data.",
+  "serverErrorDepartmentCodeExists": "Department code exists.",
+  "serverErrorDepartmentNotFound": "Department not found.",
+  "serverErrorDepartmentParentInvalid": "Parent must be an active department in this Hospital.",
+  "serverErrorDispenseNotFound": "Dispense not found.",
+  "serverErrorEmployeeNotAssigned": "Link the person to a position at this Hospital first.",
+  "serverErrorEmployeeTypeInvalid": "Patients are not linked to positions.",
+  "serverErrorEmploymentCodeExists": "Employment code exists.",
+  "serverErrorEmploymentDatesInvalid": "Employment dates invalid.",
+  "serverErrorEmploymentInactive": "Employment inactive.",
+  "serverErrorEmploymentNotFound": "Employment not found.",
+  "serverErrorEmploymentOverlap": "Employment overlap.",
+  "serverErrorEnrollmentExists": "You are already registered as a patient at this hospital.",
+  "serverErrorFamilyHistoryInvalid": "Invalid family history entry.",
+  "serverErrorFilterInvalid": "Invalid search.",
+  "serverErrorFiscalLaterPeriodClosed": "A later period is closed; reopen it first.",
+  "serverErrorFiscalPeriodClosed": "The fiscal period for this date is closed.",
+  "serverErrorFiscalPeriodHasDrafts": "Post or delete the draft entries of this period first.",
+  "serverErrorFiscalPeriodLocked": "The fiscal period is locked.",
+  "serverErrorFiscalPeriodMissing": "No fiscal period covers this date.",
+  "serverErrorFiscalPeriodNotFound": "Fiscal period not found.",
+  "serverErrorFiscalPreviousPeriodOpen": "Close the earlier periods first.",
+  "serverErrorFiscalStateInvalid": "This fiscal status change is not allowed.",
+  "serverErrorFiscalYearInvalid": "A fiscal year runs from the first day of a month for 1 to 12 whole months.",
+  "serverErrorFiscalYearNotFound": "Fiscal year not found.",
+  "serverErrorFiscalYearOverlap": "Fiscal years cannot overlap.",
+  "serverErrorHospitalCodeExists": "Hospital code already exists.",
+  "serverErrorHospitalCountryRequired": "Hospital country required.",
+  "serverErrorHospitalLocationMismatch": "Hospital location must match selected country and city.",
+  "serverErrorIdentitySubjectExists": "User identifier already exists.",
+  "serverErrorInternalError": "Something went wrong.",
+  "serverErrorJournalAlreadyReversed": "Journal entry already reversed.",
+  "serverErrorJournalEntryNotEditable": "Only manual drafts can be changed.",
+  "serverErrorJournalEntryNotFound": "Journal entry not found.",
+  "serverErrorJournalLineInvalid": "An entry needs at least two lines, each with an amount on exactly one side.",
+  "serverErrorJournalReversalNotAllowed": "Only posted manual entries can be reversed.",
+  "serverErrorJournalSelfPost": "Another accountant must post an entry above the self-post limit.",
+  "serverErrorJournalUnbalanced": "Debits and credits must be equal and not zero.",
+  "serverErrorLastAdminRequired": "Cannot remove the last active platform administrator.",
+  "serverErrorLeaveNoteRequired": "Say why the request is rejected.",
+  "serverErrorLeaveNotFound": "Leave request not found.",
+  "serverErrorLeaveTypeNameTaken": "Another leave type has this name.",
+  "serverErrorLeaveTypeNotFound": "Leave type not found.",
+  "serverErrorManagerInvalid": "The manager must work in this department or a department above it.",
+  "serverErrorManagerLoop": "This would make someone their own manager.",
+  "serverErrorManagerNotAssigned": "The manager must be linked to a position at this Hospital.",
+  "serverErrorManagerSelf": "A person cannot be their own manager.",
+  "serverErrorMediaReadFailed": "File could not be read.",
+  "serverErrorMediaStoreFailed": "File could not be stored.",
+  "serverErrorMediaTypeUnsupported": "Unsupported media type.",
+  "serverErrorMedicalHistoryInvalid": "Invalid medical history entry.",
+  "serverErrorMedicineCountryScopeInvalid": "Medicine country scope invalid.",
+  "serverErrorMedicineNotFound": "Medicine not found.",
+  "serverErrorMethodNotAllowed": "Method not allowed.",
+  "serverErrorNationalityCountryInvalid": "Invalid nationality country.",
+  "serverErrorNotificationNotFound": "Notification not found.",
+  "serverErrorNotificationPreferencesInvalid": "List each notification type once.",
+  "serverErrorNotificationQuietHoursInvalid": "Quiet hours need a start and a different end.",
+  "serverErrorNotAcceptable": "Response type not acceptable.",
+  "serverErrorOpeningHoursInvalid": "Opening periods cannot overlap or be empty.",
+  "serverErrorOrganizationNotFound": "Organization not found.",
+  "serverErrorPageInvalid": "Page must be nonnegative and size between 1 and 100.",
+  "serverErrorPatientEnrollmentRequired": "Patient role requires an active Hospital enrollment.",
+  "serverErrorPatientHospitalInvalid": "Hospital enrollment is for patients.",
+  "serverErrorPatientHospitalRequired": "Patient hospital is required.",
+  "serverErrorPatientNotFound": "Patient not found in hospital.",
+  "serverErrorPatientTimeTaken": "You already have a visit or a shift at that time, at this or another hospital.",
+  "serverErrorPaymentExceedsOutstanding": "Payment is more than the charge still owes.",
+  "serverErrorPaymentNotFound": "Payment not found.",
+  "serverErrorPayrollAdjustmentInvalid": "An adjustment needs a label and an amount other than zero.",
+  "serverErrorPayrollPeriodInvalid": "Choose this month or a past one.",
+  "serverErrorPayrollRunExists": "This hospital already has a payroll run for that month.",
+  "serverErrorPayrollRunNotFound": "Payroll run not found.",
+  "serverErrorPayrollStateInvalid": "This payroll run can no longer be changed this way.",
+  "serverErrorPayslipNotFound": "Payslip not found.",
+  "serverErrorPharmacyNotFound": "Pharmacy not found.",
+  "serverErrorPickupNotFound": "Pickup not found.",
+  "serverErrorPositionCodeExists": "Position code exists.",
+  "serverErrorPositionNotFound": "Position not found.",
+  "serverErrorPrescriptionItemNotFound": "Prescription item not found.",
+  "serverErrorPrescriptionNotFound": "Prescription not found.",
+  "serverErrorPriceInvalid": "A medicine price names an active medicine of this hospital; a consultation price names none.",
+  "serverErrorPrivacyRequestNotFound": "Privacy request not found.",
+  "serverErrorPrivacyRequestOwn": "A colleague has to answer your own request.",
+  "serverErrorReasonRequired": "Cancellation reason required.",
+  "serverErrorReceiptNotFound": "Receipt not found.",
+  "serverErrorRefundExceedsPayment": "Refund is more than the payment has left to refund.",
+  "serverErrorReportRangeInvalid": "Choose a date range of at most 24 months.",
+  "serverErrorRequestInvalid": "Request parameters or body are invalid.",
+  "serverErrorResidenceCountryInvalid": "Invalid residence country.",
+  "serverErrorRoleAlreadyGranted": "Role is already assigned at this scope.",
+  "serverErrorRoleGrantFromPosition": "This role came with a position; unlink the position instead.",
+  "serverErrorRoleGrantNotFound": "Role grant not found.",
+  "serverErrorRoleNotAssignable": "The patient and administrator roles cannot come with a position.",
+  "serverErrorRoleNotFound": "Role not found.",
+  "serverErrorRoleScopeInvalid": "Platform admin requires an administrator and Organization scope.",
+  "serverErrorRoomCodeExists": "Room code already exists.",
+  "serverErrorRoomNotFound": "Room not found.",
+  "serverErrorRouteNotFound": "Route not found.",
+  "serverErrorSalaryEmployeeInvalid": "Salaries are for people employed and placed at your hospitals.",
+  "serverErrorSickNoteDatesInvalid": "A sick leave needs a first and last day of rest, from the visit day, at most 30 days.",
+  "serverErrorSortUnsupported": "Unsupported sort.",
+  "serverErrorStaffRequestNotFound": "Staff request not found.",
+  "serverErrorStockLotNotFound": "Stock lot not found.",
+  "serverErrorSuccessorInvalid": "Incoming clinician must differ from current clinician.",
+  "serverErrorSupplierNotFound": "Supplier not found.",
+  "serverErrorTemplateNotFound": "Template not found.",
+  "serverErrorTemplateReadOnly": "Ready-made templates cannot be changed; copy it first.",
+  "serverErrorTimeZoneInvalid": "Invalid time zone.",
+  "serverErrorTreatmentTypeNotFound": "Treatment type not found in hospital.",
+  "serverErrorUserNotActive": "User account must be active.",
+  "serverErrorUserNotFound": "User not found.",
+  "serverErrorValidationFailed": "Request validation failed.",
+  "serverErrorWorkScheduleInvalid": "The working day must end after it starts.",
+  "serverErrorWrittenDocumentNeedsVisit": "Documents can be written once the patient has arrived.",
+  "serverErrorWrittenDocumentNotAllowed": "Only the visit's clinician can write this document.",
+  "serverErrorWrittenDocumentNotFound": "Document not found."
+}

@@ -1,12 +1,15 @@
+import '../../constants/texts/chat_texts.dart';
+
 /// Server ConversationKind: what a conversation is for.
 enum ConversationKind {
-  staff('STAFF', 'Colleague'),
-  patientCare('PATIENT_CARE', 'Care team'),
-  patientSupport('PATIENT_SUPPORT', 'Patient support');
+  staff('STAFF'),
+  patientCare('PATIENT_CARE'),
+  patientSupport('PATIENT_SUPPORT');
 
-  const ConversationKind(this.wire, this.label);
+  const ConversationKind(this.wire);
   final String wire;
-  final String label;
+
+  String get label => ChatTexts.kinds[this]!;
 
   static ConversationKind fromWire(String value) => values.firstWhere((kind) => kind.wire == value);
 }

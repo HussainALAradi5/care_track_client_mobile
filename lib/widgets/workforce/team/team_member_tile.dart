@@ -1,3 +1,5 @@
+import '../../../utilities/text/isolate.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../constants/app_spacing.dart';
@@ -21,9 +23,9 @@ class TeamMemberTile extends StatelessWidget {
     }
     return ExpansionTile(
       leading: leading,
-      title: Text('${member.name} · ${TeamTexts.reports(member.reports.length)}'),
+      title: Text('${isolate(member.name)} · ${TeamTexts.reports(member.reports.length)}'),
       subtitle: subtitle,
-      childrenPadding: const EdgeInsets.only(left: AppSpacing.large),
+      childrenPadding: const EdgeInsetsDirectional.only(start: AppSpacing.large),
       children: [for (final report in member.reports) TeamMemberTile(member: report)],
     );
   }

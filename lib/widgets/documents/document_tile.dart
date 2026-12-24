@@ -1,3 +1,5 @@
+import '../../utilities/text/isolate.dart';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -29,7 +31,7 @@ class DocumentTile extends StatelessWidget {
         leading: Icon(_icons[document.kind] ?? Icons.description_outlined, color: scheme.primary),
         title: Text(document.title, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(
-          '${DocumentTexts.kinds[document.kind] ?? document.kind} · ${DateFormat.yMMMd().format(document.issuedAt)} · '
+          '${DocumentTexts.kinds[document.kind] ?? document.kind} · ${isolate(DateFormat.yMMMd().format(document.issuedAt))} · '
           '${document.hospitalName}',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

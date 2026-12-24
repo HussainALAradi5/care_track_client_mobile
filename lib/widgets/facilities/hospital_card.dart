@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utilities/text/isolate.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/hospital_styles.dart';
 import '../../models/facilities/hospital_summary.dart';
@@ -19,7 +20,7 @@ class HospitalCard extends StatelessWidget {
     final h = hospital;
     final place = [
       ?h.flagEmoji,
-      [?h.city, ?h.countryName].join(', '),
+      [?h.city, ?h.countryName].join(listSeparator),
       ?h.addressLine,
     ].join(' · ');
     final next = nextChangeLabel(h.opening, DateTime.now());

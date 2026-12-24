@@ -1,17 +1,19 @@
+import '../../l10n/texts.dart';
+
 /// Text of the patient's page of one visit.
 class MyVisitTexts {
   const MyVisitTexts._();
 
-  static const title = 'Visit';
-  static const open = 'See this visit';
-  static const inProgress = 'This visit is in progress. The summary appears here when it ends.';
-  static const notStarted = 'This visit has not started yet.';
-  static const doctor = 'Doctor';
-  static const hospital = 'Hospital';
-  static const room = 'Room';
-  static const time = 'Time';
-  static const summary = "Doctor's summary";
-  static const treatments = 'Treatments';
-  static const noTreatments = 'No treatments were recorded';
-  static const openDocuments = 'Open documents';
+  static String get title => texts.myVisitTitle;
+  static String get open => texts.myVisitOpen;
+  static String get inProgress => texts.myVisitInProgress;
+  static String get notStarted => texts.myVisitNotStarted;
+  static String get doctor => texts.myVisitDoctor;
+  static String get hospital => texts.myVisitHospital;
+  static String get room => texts.myVisitRoom;
+  static String get time => texts.myVisitTime;
+  static String get summary => texts.myVisitSummary;
+  static String get treatments => texts.myVisitTreatments;
+  static String get noTreatments => texts.myVisitNoTreatments;
+  static String get openDocuments => texts.myVisitOpenDocuments;
 }

@@ -48,7 +48,7 @@ class PersonSwitch extends Notifier<bool> {
     final child = ref.read(childInCareProvider);
     if (child == null || people.any((person) => person.id == child.id)) return;
     await switchTo(null);
-    ref.read(appToastProvider.notifier).show(const AppToast(message: FamilyTexts.accessEnded));
+    ref.read(appToastProvider.notifier).show(AppToast(message: FamilyTexts.accessEnded));
   }
 }
 

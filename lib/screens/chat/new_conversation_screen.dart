@@ -34,12 +34,12 @@ class NewConversationScreen extends ConsumerWidget {
     final chosen = ref.watch(newConversationProvider);
     final controller = ref.read(newConversationProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: const Text(ChatTexts.newConversation)),
+      appBar: AppBar(title: Text(ChatTexts.newConversation)),
       body: AsyncBody<List<ChatHospital>>(
         value: ref.watch(chatHospitalsProvider),
         onRetry: () => ref.invalidate(chatHospitalsProvider),
         data: (hospitals) => hospitals.isEmpty
-            ? const EmptyState(icon: Icons.forum_outlined, title: ChatTexts.noContacts)
+            ? EmptyState(icon: Icons.forum_outlined, title: ChatTexts.noContacts)
             : ListView(
                 padding: AppSpacing.page,
                 children: [
@@ -47,7 +47,7 @@ class NewConversationScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.medium),
                   DropdownButtonFormField<ChatHospital>(
                     initialValue: chosen,
-                    decoration: const InputDecoration(labelText: ChatTexts.chooseHospital),
+                    decoration: InputDecoration(labelText: ChatTexts.chooseHospital),
                     items: [for (final h in hospitals) DropdownMenuItem(value: h, child: Text(h.name))],
                     onChanged: controller.chooseHospital,
                   ),

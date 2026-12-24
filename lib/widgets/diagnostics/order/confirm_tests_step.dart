@@ -17,7 +17,7 @@ class ConfirmTestsStep extends StatelessWidget {
     padding: AppSpacing.page,
     children: [
       Text(TestTexts.confirmTitle, style: Theme.of(context).textTheme.titleLarge),
-      const Text(TestTexts.confirmHint),
+      Text(TestTexts.confirmHint),
       for (final item in draft.items)
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.medium),

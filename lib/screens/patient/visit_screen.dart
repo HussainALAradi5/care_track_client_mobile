@@ -44,11 +44,11 @@ class MyVisitScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (session == null)
-            const EmptyState(icon: Icons.event_rounded, title: MyVisitTexts.notStarted)
+            EmptyState(icon: Icons.event_rounded, title: MyVisitTexts.notStarted)
           else if (session.isFinished)
             MyVisitDetails(session: session)
           else
-            const EmptyState(icon: Icons.medical_services_rounded, title: MyVisitTexts.inProgress),
+            EmptyState(icon: Icons.medical_services_rounded, title: MyVisitTexts.inProgress),
           const SizedBox(height: AppSpacing.medium),
           const MyAllergies(),
           const SizedBox(height: AppSpacing.medium),
@@ -56,14 +56,14 @@ class MyVisitScreen extends ConsumerWidget {
             OutlinedButton.icon(
               onPressed: () => context.go(RoutePaths.prescriptions),
               icon: const Icon(Icons.medication_outlined),
-              label: const Text(PrescriptionTexts.openMine),
+              label: Text(PrescriptionTexts.openMine),
             ),
             const SizedBox(height: AppSpacing.small),
           ],
           OutlinedButton.icon(
             onPressed: () => context.go(RoutePaths.documents),
             icon: const Icon(Icons.folder_open_rounded),
-            label: const Text(MyVisitTexts.openDocuments),
+            label: Text(MyVisitTexts.openDocuments),
           ),
         ],
       ),

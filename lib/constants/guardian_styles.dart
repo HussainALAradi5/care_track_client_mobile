@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../enums/guardians/guardian_relationship.dart';
@@ -13,30 +15,46 @@ class GuardianStyles {
   static const child = Icons.child_care_rounded;
   static const family = Icons.family_restroom_rounded;
 
-  static const relationshipLabels = {
-    GuardianRelationship.father: 'Father',
-    GuardianRelationship.mother: 'Mother',
-    GuardianRelationship.legalGuardian: 'Legal guardian',
+  static Map<GuardianRelationship, String> get relationshipLabels => {
+    GuardianRelationship.father: texts.guardianStylesRelationshipLabelsFather,
+    GuardianRelationship.mother: texts.guardianStylesRelationshipLabelsMother,
+    GuardianRelationship.legalGuardian: texts.guardianStylesRelationshipLabelsLegalGuardian,
   };
 
-  static const relationships = [
-    FilterOption(value: GuardianRelationship.father, label: 'Father', icon: Icons.man_rounded),
-    FilterOption(value: GuardianRelationship.mother, label: 'Mother', icon: Icons.woman_rounded),
-    FilterOption(value: GuardianRelationship.legalGuardian, label: 'Legal guardian', icon: Icons.gavel_rounded),
+  static List<FilterOption<GuardianRelationship>> get relationships => [
+    FilterOption(value: GuardianRelationship.father, label: texts.guardianStylesFilterOption, icon: Icons.man_rounded),
+    FilterOption(
+      value: GuardianRelationship.mother,
+      label: texts.guardianStylesFilterOption2,
+      icon: Icons.woman_rounded,
+    ),
+    FilterOption(
+      value: GuardianRelationship.legalGuardian,
+      label: texts.guardianStylesFilterOption3,
+      icon: Icons.gavel_rounded,
+    ),
   ];
 
-  static const status = {
+  static Map<GuardianshipStatus, StatusStyle> get status => {
     GuardianshipStatus.waiting: StatusStyle(
-      label: 'Waiting for the hospital',
+      label: texts.guardianStylesStatusWaiting,
       tone: StatusTone.warning,
       icon: Icons.hourglass_top_rounded,
     ),
     GuardianshipStatus.confirmed: StatusStyle(
-      label: 'Confirmed',
+      label: texts.guardianStylesStatusConfirmed,
       tone: StatusTone.success,
       icon: Icons.verified_user_rounded,
     ),
-    GuardianshipStatus.refused: StatusStyle(label: 'Refused', tone: StatusTone.danger, icon: Icons.block_rounded),
-    GuardianshipStatus.ended: StatusStyle(label: 'Ended', tone: StatusTone.neutral, icon: Icons.history_rounded),
+    GuardianshipStatus.refused: StatusStyle(
+      label: texts.guardianStylesStatusRefused,
+      tone: StatusTone.danger,
+      icon: Icons.block_rounded,
+    ),
+    GuardianshipStatus.ended: StatusStyle(
+      label: texts.guardianStylesStatusEnded,
+      tone: StatusTone.neutral,
+      icon: Icons.history_rounded,
+    ),
   };
 }

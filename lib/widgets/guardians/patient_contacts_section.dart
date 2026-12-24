@@ -9,6 +9,7 @@ import '../../models/guardians/next_of_kin.dart';
 import '../../models/guardians/patient_contacts.dart';
 import '../care/visit/detail_line.dart';
 import '../common/display/section_card.dart';
+import '../../utilities/text/isolate.dart';
 import '../common/feedback/async_body.dart';
 import 'child_badge.dart';
 import 'visit_hiding_line.dart';
@@ -21,8 +22,9 @@ class PatientContactsSection extends ConsumerWidget {
   final String patientId;
   final String appointmentId;
 
-  String _kin(NextOfKin kin) =>
-      kin.name == null ? GuardianTexts.noNextOfKin : '${kin.name} (${kin.relationship}), ${kin.phoneNumber}';
+  String _kin(NextOfKin kin) => kin.name == null
+      ? GuardianTexts.noNextOfKin
+      : '${isolate(kin.name!)} (${isolate(kin.relationship ?? '')}), ${isolate(kin.phoneNumber ?? '')}';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SectionCard(
@@ -41,11 +43,11 @@ class PatientContactsSection extends ConsumerWidget {
                   ChildBadge(birthDate: contacts.birthDate),
                   if (contacts.isChild) ...[
                     const SizedBox(height: AppSpacing.small),
-                    if (contacts.guardians.isEmpty) const Text(GuardianTexts.noGuardians),
+                    if (contacts.guardians.isEmpty) Text(GuardianTexts.noGuardians),
                     for (final g in contacts.guardians)
                       DetailLine(
                         label: GuardianStyles.relationshipLabels[g.relationship]!,
-                        value: '${g.name}, ${g.phoneNumber ?? GuardianTexts.noPhone}',
+                        value: '${isolate(g.name)}$listSeparator${isolate(g.phoneNumber ?? GuardianTexts.noPhone)}',
                       ),
                   ],
                   DetailLine(label: GuardianTexts.nextOfKin, value: _kin(contacts.nextOfKin)),

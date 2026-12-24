@@ -63,11 +63,11 @@ class _HandoverSheetState extends ConsumerState<HandoverSheet> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(VisitTexts.noCandidates),
+          Text(VisitTexts.noCandidates),
           TextButton.icon(
             onPressed: _refresh,
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text(VisitTexts.checkAgain),
+            label: Text(VisitTexts.checkAgain),
           ),
         ],
       );

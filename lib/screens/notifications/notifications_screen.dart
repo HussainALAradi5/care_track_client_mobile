@@ -16,7 +16,7 @@ import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/notifications/notification_tile.dart';
 
-const _websiteOnly = {
+Map<NotificationLinkType, String> get _websiteOnly => {
   NotificationLinkType.privacyRequests: PrivacyTexts.answerOnWebsite,
   NotificationLinkType.guardianships: GuardianTexts.websiteOnly,
   NotificationLinkType.licences: LicenceTexts.websiteOnly,
@@ -33,7 +33,7 @@ class NotificationsScreen extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider).value ?? 0;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(NotificationTexts.title),
+        title: Text(NotificationTexts.title),
         actions: [
           if (unread > 0)
             IconButton(

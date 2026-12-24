@@ -47,7 +47,7 @@ class ThreadMessages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (thread.loading) return const Center(child: CircularProgressIndicator());
-    if (thread.failed) return const Center(child: Text(ChatTexts.loadFailed));
+    if (thread.failed) return Center(child: Text(ChatTexts.loadFailed));
     final olderCount = thread.hasOlder ? 1 : 0;
     final messageCount = thread.messages.length;
     final itemCount = olderCount + messageCount + thread.outgoing.length;
@@ -59,7 +59,7 @@ class ThreadMessages extends StatelessWidget {
       itemBuilder: (context, fromNewest) {
         final index = itemCount - 1 - fromNewest;
         if (index < olderCount) {
-          return TextButton(onPressed: controller.loadOlder, child: const Text(ChatTexts.loadOlder));
+          return TextButton(onPressed: controller.loadOlder, child: Text(ChatTexts.loadOlder));
         }
         final position = index - olderCount;
         if (position >= messageCount) {

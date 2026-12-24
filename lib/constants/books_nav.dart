@@ -9,7 +9,7 @@ import 'texts/accounting_texts.dart';
 class BooksNav {
   const BooksNav._();
 
-  static const items = [
+  static List<StaffNavItem> get items => [
     StaffNavItem(
       label: AccountingTexts.navBooks,
       icon: Icons.space_dashboard_outlined,

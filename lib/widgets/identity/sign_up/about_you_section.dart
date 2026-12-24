@@ -12,6 +12,7 @@ import '../../../models/ui/filter_option.dart';
 import '../../../validations/identity/phone.dart';
 import '../../common/display/section_card.dart';
 import '../../common/inputs/filter_chips.dart';
+import '../../../utilities/text/digits.dart';
 
 /// Gender, marital status, birth date, and the optional mobile number.
 class AboutYouSection extends ConsumerWidget {
@@ -35,7 +36,7 @@ class AboutYouSection extends ConsumerWidget {
         const SizedBox(height: AppSpacing.medium),
         FilterChips<MaritalStatus>(
           label: SignUpTexts.maritalStatus,
-          options: const [
+          options: [
             FilterOption(value: MaritalStatus.single, label: SignUpTexts.single, icon: Icons.person_rounded),
             FilterOption(value: MaritalStatus.married, label: SignUpTexts.married, icon: Icons.group_rounded),
           ],
@@ -54,6 +55,9 @@ class AboutYouSection extends ConsumerWidget {
         const SizedBox(height: AppSpacing.medium),
         TextField(
           keyboardType: TextInputType.phone,
+          textDirection: TextDirection.ltr,
+          textAlign: Directionality.of(context) == TextDirection.rtl ? TextAlign.right : TextAlign.left,
+          inputFormatters: const [LatinDigitsFormatter()],
           decoration: InputDecoration(
             labelText: SignUpTexts.phone,
             helperText: SignUpTexts.phoneHint,

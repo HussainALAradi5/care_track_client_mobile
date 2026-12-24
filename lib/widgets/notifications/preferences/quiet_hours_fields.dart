@@ -29,8 +29,8 @@ class QuietHoursFields extends ConsumerWidget {
       children: [
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text(NotificationTexts.quietHoursOn),
-          subtitle: const Text(NotificationTexts.quietHoursHint),
+          title: Text(NotificationTexts.quietHoursOn),
+          subtitle: Text(NotificationTexts.quietHoursHint),
           value: p.quietOn,
           onChanged: controller.setQuietOn,
         ),

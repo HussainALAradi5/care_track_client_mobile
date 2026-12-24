@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../enums/files/media_status.dart';
@@ -16,19 +18,19 @@ class FileStyles {
   static const maxZoom = 6.0;
   static const loadsAtOnce = 3;
 
-  static const closed = <MediaStatus, StatusStyle>{
+  static Map<MediaStatus, StatusStyle> get closed => {
     MediaStatus.quarantined: StatusStyle(
-      label: 'Waiting for the file check',
+      label: texts.fileStylesClosedQuarantined,
       tone: StatusTone.warning,
       icon: Icons.hourglass_top_rounded,
     ),
     MediaStatus.rejected: StatusStyle(
-      label: 'This file was removed because it may be harmful.',
+      label: texts.fileStylesClosedRejected,
       tone: StatusTone.danger,
       icon: Icons.block_rounded,
     ),
     MediaStatus.revoked: StatusStyle(
-      label: 'No longer available',
+      label: texts.fileStylesClosedRevoked,
       tone: StatusTone.neutral,
       icon: Icons.link_off_rounded,
     ),

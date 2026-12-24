@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../constants/brand_colors.dart';
+import '../../enums/ui/app_language.dart';
 
 /// Material 3 theme in the CareTrack brand: soft rounded surfaces, hairline borders and fade-forward page motion.
 class AppTheme {
   const AppTheme._();
 
-  static ThemeData light() => _build(Brightness.light);
-  static ThemeData dark() => _build(Brightness.dark);
+  static ThemeData light([AppLanguage language = AppLanguage.english]) => _build(Brightness.light, language);
+  static ThemeData dark([AppLanguage language = AppLanguage.english]) => _build(Brightness.dark, language);
 
-  static ThemeData _build(Brightness brightness) {
+  static ThemeData _build(Brightness brightness, AppLanguage language) {
     final dark = brightness == Brightness.dark;
     final scheme =
         ColorScheme.fromSeed(
@@ -27,7 +28,10 @@ class AppTheme {
     final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: brightness);
     return base.copyWith(
       scaffoldBackgroundColor: scheme.surface,
-      textTheme: GoogleFonts.interTextTheme(base.textTheme),
+      textTheme: switch (language) {
+        AppLanguage.english => GoogleFonts.interTextTheme(base.textTheme),
+        AppLanguage.arabic => GoogleFonts.notoSansArabicTextTheme(base.textTheme),
+      },
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,

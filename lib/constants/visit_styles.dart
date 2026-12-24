@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../enums/care/medical_history_status.dart';
@@ -8,17 +10,21 @@ import '../models/ui/status_style.dart';
 class VisitStyles {
   const VisitStyles._();
 
-  static const history = <MedicalHistoryStatus, StatusStyle>{
+  static Map<MedicalHistoryStatus, StatusStyle> get history => {
     MedicalHistoryStatus.active: StatusStyle(
-      label: 'Active',
+      label: texts.visitStylesHistoryActive,
       tone: StatusTone.warning,
       icon: Icons.monitor_heart_rounded,
     ),
     MedicalHistoryStatus.resolved: StatusStyle(
-      label: 'Resolved',
+      label: texts.visitStylesHistoryResolved,
       tone: StatusTone.success,
       icon: Icons.check_circle_rounded,
     ),
-    MedicalHistoryStatus.unknown: StatusStyle(label: 'Not known', tone: StatusTone.neutral, icon: Icons.help_rounded),
+    MedicalHistoryStatus.unknown: StatusStyle(
+      label: texts.visitStylesHistoryUnknown,
+      tone: StatusTone.neutral,
+      icon: Icons.help_rounded,
+    ),
   };
 }

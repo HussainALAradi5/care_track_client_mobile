@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../utilities/text/isolate.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/status_styles.dart';
 import '../../../constants/texts/leave_texts.dart';
@@ -47,7 +48,7 @@ class LeaveRequestCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.tiny),
             Text('${r.leaveTypeName} · ${dayRange(r.startDate, r.endDate)} · ${LeaveTexts.days(r.days)}'),
-            if (r.reason != null) Text(r.reason!, style: muted),
+            if (r.reason != null) Text(isolate(r.reason!), style: muted),
             if (r.sickNote != null)
               Text(LeaveTexts.sickNote(r.sickNote!.hospitalName, r.sickNote!.doctorName), style: muted),
             if (r.decidedByName != null)

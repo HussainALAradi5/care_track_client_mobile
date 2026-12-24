@@ -57,7 +57,7 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
 
   Widget _body(MyLeave? mine) {
     if (mine == null) return const SizedBox.shrink();
-    if (!mine.employed) return const EmptyState(icon: Icons.badge_rounded, title: LeaveTexts.notEmployed);
+    if (!mine.employed) return EmptyState(icon: Icons.badge_rounded, title: LeaveTexts.notEmployed);
     final theme = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -67,13 +67,13 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
             padding: const EdgeInsets.only(bottom: AppSpacing.small),
             child: LeaveBalanceTile(balance: b),
           ),
-        if (mine.balances.isEmpty) const EmptyState(icon: Icons.event_busy_rounded, title: LeaveTexts.noTypes),
+        if (mine.balances.isEmpty) EmptyState(icon: Icons.event_busy_rounded, title: LeaveTexts.noTypes),
         const SizedBox(height: AppSpacing.small),
         LeaveForm(balances: mine.balances),
         const SizedBox(height: AppSpacing.large),
         Text(LeaveTexts.mineTitle, style: theme.titleMedium),
         const SizedBox(height: AppSpacing.small),
-        if (mine.requests.isEmpty) const Text(LeaveTexts.noRequests),
+        if (mine.requests.isEmpty) Text(LeaveTexts.noRequests),
         for (final r in mine.requests) _request(r, showName: false),
       ],
     );
@@ -91,7 +91,7 @@ class _LeaveScreenState extends ConsumerState<LeaveScreen> {
       children: [
         if (toDecide.isNotEmpty) ...[
           Text(LeaveTexts.toDecideTitle, style: Theme.of(context).textTheme.titleMedium),
-          const Text(LeaveTexts.toDecideLead),
+          Text(LeaveTexts.toDecideLead),
           const SizedBox(height: AppSpacing.small),
           for (final r in toDecide) _request(r, showName: true),
         ],

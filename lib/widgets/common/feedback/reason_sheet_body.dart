@@ -56,7 +56,7 @@ class ReasonSheetBodyBodyState extends State<ReasonSheetBody> {
             ),
           ),
           const SizedBox(height: 8),
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text(CommonTexts.keep)),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(CommonTexts.keep)),
         ],
       ),
     );

@@ -1,3 +1,5 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
 import '../../enums/pharmacy/medicine_form.dart';
 import '../../enums/pharmacy/prescription_status.dart';
 import '../../utilities/pharmacy/amount_format.dart';
@@ -7,53 +9,51 @@ import '../prescription_rules.dart';
 class PrescriptionTexts {
   const PrescriptionTexts._();
 
-  static const title = 'Prescriptions';
-  static const one = 'Prescription';
-  static const visitNotFinished = 'You can prescribe once the visit is finished.';
-  static const nothingPrescribed = 'Nothing prescribed yet';
+  static String get title => texts.prescriptionTitle;
+  static String get one => texts.prescriptionOne;
+  static String get visitNotFinished => texts.prescriptionVisitNotFinished;
+  static String get nothingPrescribed => texts.prescriptionNothingPrescribed;
 
-  static const prescribe = 'Prescribe';
-  static String medicineNumber(int number) => 'Medicine $number';
-  static const medicine = 'Medicine';
-  static const chooseMedicine = 'Choose a medicine';
-  static const alreadyOnList = 'This medicine is already on the prescription.';
-  static const dose = 'Dose';
-  static const route = 'How to take it';
-  static const frequency = 'How often';
-  static const days = 'Days';
-  static const daysRule = 'From 1 to ${PrescriptionRules.maxDays}';
-  static const amount = 'Amount';
-  static const amountRule = 'More than 0, up to 3 decimals';
-  static const addMedicine = 'Add medicine';
-  static const removeMedicine = 'Remove this medicine';
-  static const checkList = 'Check the list';
-  static const confirmTitle = 'Check and confirm';
-  static const confirmHint = 'The patient is notified when you prescribe.';
-  static const change = 'Change the list';
-  static const prescribed = 'Prescription saved. The patient was notified.';
-  static const prescribedWithPaper =
-      'Prescription saved. The patient was notified. Print the page to sign from the CareTrack website.';
-  static const printOnWebsite = 'Print the page to sign from the CareTrack website.';
-  static const semiControlledNote =
-      'Given for at most one month at a time. The patient needs their ID card and the signed paper.';
-  static const birthDateNeeded = 'A semi-controlled medicine needs the date of birth. Ask the reception to add it.';
-  static const controlledRefused = "Prescribe this medicine on the Ministry of Health's own form.";
-  static const alreadySaved = 'This was already saved. Check the list.';
+  static String get prescribe => texts.prescriptionPrescribe;
+  static String medicineNumber(int number) => texts.prescriptionMedicineNumber(number);
+  static String get medicine => texts.prescriptionMedicine;
+  static String get chooseMedicine => texts.prescriptionChooseMedicine;
+  static String get alreadyOnList => texts.prescriptionAlreadyOnList;
+  static String get dose => texts.prescriptionDose;
+  static String get route => texts.prescriptionRoute;
+  static String get frequency => texts.prescriptionFrequency;
+  static String get days => texts.prescriptionDays;
+  static String get daysRule => texts.prescriptionDaysRule(PrescriptionRules.maxDays);
+  static String get amount => texts.prescriptionAmount;
+  static String get amountRule => texts.prescriptionAmountRule;
+  static String get addMedicine => texts.prescriptionAddMedicine;
+  static String get removeMedicine => texts.prescriptionRemoveMedicine;
+  static String get checkList => texts.prescriptionCheckList;
+  static String get confirmTitle => texts.prescriptionConfirmTitle;
+  static String get confirmHint => texts.prescriptionConfirmHint;
+  static String get change => texts.prescriptionChange;
+  static String get prescribed => texts.prescriptionPrescribed;
+  static String get prescribedWithPaper => texts.prescriptionPrescribedWithPaper;
+  static String get printOnWebsite => texts.prescriptionPrintOnWebsite;
+  static String get semiControlledNote => texts.prescriptionSemiControlledNote;
+  static String get birthDateNeeded => texts.prescriptionBirthDateNeeded;
+  static String get controlledRefused => texts.prescriptionControlledRefused;
+  static String get alreadySaved => texts.prescriptionAlreadySaved;
 
-  static const cancel = 'Cancel prescription';
-  static const cancelTitle = 'Cancel this prescription';
-  static const cancelHint = 'The patient is told not to collect it. This cannot be undone.';
-  static const reason = 'Reason';
-  static const cancelled = 'Prescription cancelled.';
-  static String cancelReason(String reason) => 'Reason: $reason';
+  static String get cancel => texts.prescriptionCancel;
+  static String get cancelTitle => texts.prescriptionCancelTitle;
+  static String get cancelHint => texts.prescriptionCancelHint;
+  static String get reason => texts.prescriptionReason;
+  static String get cancelled => texts.prescriptionCancelled;
+  static String cancelReason(String reason) => texts.prescriptionCancelReason(isolate(reason));
 
-  static const mySubtitle = 'What was prescribed, how to take it and what is left to collect.';
-  static const noPrescriptions = 'No prescriptions yet';
-  static const openMine = 'Open prescriptions';
-  static const doctor = 'Doctor';
-  static const hospital = 'Hospital';
-  static const date = 'Date';
-  static const medicines = 'Medicines';
+  static String get mySubtitle => texts.prescriptionMySubtitle;
+  static String get noPrescriptions => texts.prescriptionNoPrescriptions;
+  static String get openMine => texts.prescriptionOpenMine;
+  static String get doctor => texts.prescriptionDoctor;
+  static String get hospital => texts.prescriptionHospital;
+  static String get date => texts.prescriptionDate;
+  static String get medicines => texts.prescriptionMedicines;
 
   /// "Amoxicillin 500 mg". Hospitals often write the strength in the name too; then it is not repeated. Whole words
   /// are compared, so "Dolex 1500 mg" with strength "500 mg" still shows both.
@@ -62,35 +62,35 @@ class PrescriptionTexts {
     return words(name).contains(words(strength)) ? name : '$name $strength';
   }
 
-  static String instructions(String dose, String route, String frequency) => '$dose · $route · $frequency';
+  static String instructions(String dose, String route, String frequency) =>
+      [dose, route, frequency].map(isolate).join(' · ');
+  static String duration(int days) => texts.prescriptionDuration(days);
   static String supply(int days, num amount) =>
-      'For $days ${days == 1 ? 'day' : 'days'} · Amount: ${formatAmount(amount)}';
+      '${duration(days)} · ${texts.prescriptionAmount}: ${formatAmount(amount)}';
   static String collected(num collected, num left) =>
-      'Collected: ${formatAmount(collected)} · Left: ${formatAmount(left)}';
+      texts.prescriptionCollected(formatAmount(collected), formatAmount(left));
 
   /// What the patient should do now; a status without a line needs nothing from them.
-  static const patientHints = {
-    PrescriptionStatus.issued: 'Ready to collect at a pharmacy of the hospital. Bring your ID.',
-    PrescriptionStatus.partiallyCollected:
-        'Some medicine is left to collect at a pharmacy of the hospital. Bring your ID.',
-    PrescriptionStatus.cancelled: 'Cancelled by your doctor. Do not collect it.',
+  static Map<PrescriptionStatus, String> get patientHints => {
+    PrescriptionStatus.issued: texts.prescriptionPatientHintsIssued,
+    PrescriptionStatus.partiallyCollected: texts.prescriptionPatientHintsPartiallyCollected,
+    PrescriptionStatus.cancelled: texts.prescriptionPatientHintsCancelled,
   };
 
   /// Instead of the lines above while something semi-controlled is left to collect.
-  static const semiControlledHint =
-      'Collect it at a pharmacy of the hospital. Bring your ID card and the signed paper from your doctor.';
+  static String get semiControlledHint => texts.prescriptionSemiControlledHint;
   static String collectNow(num amount) =>
-      amount == 0 ? 'Nothing today' : '${formatAmount(amount)} can be collected now';
-  static String restOn(String day) => 'The rest from $day';
+      amount == 0 ? texts.prescriptionAmount2 : texts.prescriptionAmount3(formatAmount(amount));
+  static String restOn(String day) => texts.prescriptionRestOn(isolate(day));
 
-  static const forms = {
-    MedicineForm.tablet: 'Tablet',
-    MedicineForm.capsule: 'Capsule',
-    MedicineForm.liquid: 'Liquid',
-    MedicineForm.injection: 'Injection',
-    MedicineForm.cream: 'Cream',
-    MedicineForm.inhaler: 'Inhaler',
-    MedicineForm.patch: 'Patch',
-    MedicineForm.other: 'Other',
+  static Map<MedicineForm, String> get forms => {
+    MedicineForm.tablet: texts.prescriptionFormsTablet,
+    MedicineForm.capsule: texts.prescriptionFormsCapsule,
+    MedicineForm.liquid: texts.prescriptionFormsLiquid,
+    MedicineForm.injection: texts.prescriptionFormsInjection,
+    MedicineForm.cream: texts.prescriptionFormsCream,
+    MedicineForm.inhaler: texts.prescriptionFormsInhaler,
+    MedicineForm.patch: texts.prescriptionFormsPatch,
+    MedicineForm.other: texts.prescriptionFormsOther,
   };
 }

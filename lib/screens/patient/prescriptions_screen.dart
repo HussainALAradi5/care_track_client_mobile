@@ -31,7 +31,7 @@ class PrescriptionsScreen extends ConsumerWidget {
     child: ListView(
       padding: AppSpacing.page,
       children: [
-        const PageHeading(title: PrescriptionTexts.title, subtitle: PrescriptionTexts.mySubtitle),
+        PageHeading(title: PrescriptionTexts.title, subtitle: PrescriptionTexts.mySubtitle),
         const SizedBox(height: AppSpacing.large),
         PagedList<Prescription>(
           value: ref.watch(myPrescriptionsProvider),

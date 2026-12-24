@@ -35,7 +35,7 @@ class TestToReviewTile extends StatelessWidget {
               spacing: AppSpacing.small,
               runSpacing: AppSpacing.tiny,
               children: [
-                if (latest?.isUrgent ?? false) const StatusChip(status: TestStyles.urgentResult),
+                if (latest?.isUrgent ?? false) StatusChip(status: TestStyles.urgentResult),
                 StatusChip(status: TestStyles.forStaff(order)),
               ],
             ),

@@ -16,11 +16,7 @@ class PictureFailure extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       FormError(error: error),
-      TextButton.icon(
-        onPressed: onRetry,
-        icon: const Icon(Icons.refresh_rounded),
-        label: const Text(CommonTexts.retry),
-      ),
+      TextButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: Text(CommonTexts.retry)),
     ],
   );
 }

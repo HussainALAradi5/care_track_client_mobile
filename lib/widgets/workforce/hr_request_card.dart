@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utilities/text/isolate.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/status_styles.dart';
 import '../../constants/texts/staff_request_texts.dart';
@@ -37,7 +38,7 @@ class HrRequestCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.tiny),
             Text(StaffRequestTexts.types[r.type]!, style: theme.textTheme.bodyMedium),
-            Text(r.details),
+            Text(isolate(r.details)),
             const SizedBox(height: AppSpacing.tiny),
             Text('${r.code} · ${StaffRequestTexts.raised(shortDateTime(r.requestedAt.toLocal()))}', style: muted),
             if (r.decidedByName != null)

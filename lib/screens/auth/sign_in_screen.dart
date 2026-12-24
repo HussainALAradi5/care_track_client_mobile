@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../constants/direction_icons.dart';
 import '../../constants/app_constants.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/care_mode_texts.dart';
@@ -14,6 +15,7 @@ import '../../widgets/common/brand/glow_blob.dart';
 import '../../widgets/common/buttons/app_button.dart';
 import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/motion/fade_slide_in.dart';
+import '../../widgets/common/buttons/language_button.dart';
 
 /// Hands sign-in to the identity provider in the system browser; the router moves on once signed in. A sign-in that
 /// fails (for example one without a CareTrack account yet) says why.
@@ -55,11 +57,11 @@ class SignInScreen extends ConsumerWidget {
                             style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                           ),
                           const SizedBox(height: 20),
-                          const Text(CommonTexts.signInIntro, textAlign: TextAlign.center),
+                          Text(CommonTexts.signInIntro, textAlign: TextAlign.center),
                           const SizedBox(height: 24),
                           AppButton(
                             label: CommonTexts.signIn,
-                            icon: Icons.login_rounded,
+                            icon: DirectionIcons.signIn,
                             expand: true,
                             onPressed: () => ref.read(authControllerProvider.notifier).signIn(),
                           ),
@@ -71,11 +73,12 @@ class SignInScreen extends ConsumerWidget {
                             expand: true,
                             onPressed: () => ref.read(authControllerProvider.notifier).register(),
                           ),
+                          const LanguageButton(),
                           const SizedBox(height: 8),
                           TextButton.icon(
                             onPressed: () => context.push(RoutePaths.find),
                             icon: const Icon(Icons.travel_explore_rounded),
-                            label: const Text(CareModeTexts.findHospitals),
+                            label: Text(CareModeTexts.findHospitals),
                           ),
                         ],
                       ),

@@ -76,7 +76,7 @@ class _ShiftFormState extends ConsumerState<ShiftForm> {
             else
               DropdownButtonFormField<String>(
                 initialValue: _clinicianId,
-                decoration: const InputDecoration(labelText: ShiftTexts.clinician),
+                decoration: InputDecoration(labelText: ShiftTexts.clinician),
                 items: [for (final c in widget.clinicians) DropdownMenuItem(value: c.id, child: Text(c.name))],
                 onChanged: (id) => setState(() => _clinicianId = id),
               ),
@@ -104,7 +104,7 @@ class _ShiftFormState extends ConsumerState<ShiftForm> {
                 Expanded(
                   child: DropdownButtonFormField<int>(
                     initialValue: _hours,
-                    decoration: const InputDecoration(labelText: ShiftTexts.length),
+                    decoration: InputDecoration(labelText: ShiftTexts.length),
                     items: [
                       for (final h in ShiftRules.lengthOptions)
                         DropdownMenuItem(value: h, child: Text(ShiftTexts.hours(h))),

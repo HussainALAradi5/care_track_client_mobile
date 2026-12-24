@@ -31,7 +31,7 @@ class ErrorState extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text(CommonTexts.retry),
+              label: Text(CommonTexts.retry),
             ),
           ],
         ],

@@ -39,7 +39,7 @@ class VisitTestsController extends StaffPagedController<TestOrder> {
   /// A refusal means the laboratory or imaging already started it, so the list is loaded again.
   Future<void> cancel(String orderId, String reason) async {
     final hospitalId = readHospitalId();
-    if (hospitalId == null) throw const UserFacingError(CommonTexts.genericError);
+    if (hospitalId == null) throw UserFacingError(CommonTexts.genericError);
     final cancelled = await reloadingWhenRefused(
       () => ref.read(testOrderServiceProvider).cancel(hospitalId, orderId, CancelTestRequest(reason: reason)),
       reload,

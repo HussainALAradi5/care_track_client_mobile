@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../utilities/text/isolate.dart';
 import '../../enums/identity/user_type.dart';
 import '../../models/workforce/licence.dart';
 import '../auth/auth_controller.dart';
@@ -26,6 +27,6 @@ final myLicencesProvider = FutureProvider.autoDispose<List<({String place, Licen
   final service = ref.read(licenceServiceProvider);
   return Future.wait([
     for (final MapEntry(key: id, value: places) in names.entries)
-      service.of(id, userId).then((licence) => (place: places.join(', '), licence: licence)),
+      service.of(id, userId).then((licence) => (place: places.join(listSeparator), licence: licence)),
   ]);
 });

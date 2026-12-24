@@ -13,17 +13,12 @@ import 'texts/allergy_texts.dart';
 class AllergyStyles {
   const AllergyStyles._();
 
-  static const loadFailed = StatusStyle(
-    label: AllergyTexts.loadFailed,
-    tone: StatusTone.danger,
-    icon: Icons.cloud_off_rounded,
-  );
-  static const checkFailed = StatusStyle(
-    label: AllergyTexts.checkFailed,
-    tone: StatusTone.danger,
-    icon: Icons.cloud_off_rounded,
-  );
-  static const closed = StatusStyle(label: AllergyTexts.closed, tone: StatusTone.neutral, icon: Icons.block_rounded);
+  static StatusStyle get loadFailed =>
+      StatusStyle(label: AllergyTexts.loadFailed, tone: StatusTone.danger, icon: Icons.cloud_off_rounded);
+  static StatusStyle get checkFailed =>
+      StatusStyle(label: AllergyTexts.checkFailed, tone: StatusTone.danger, icon: Icons.cloud_off_rounded);
+  static StatusStyle get closed =>
+      StatusStyle(label: AllergyTexts.closed, tone: StatusTone.neutral, icon: Icons.block_rounded);
 
   static StatusStyle overview(AllergyOverview overview) => switch (overview.state) {
     AllergyState.recorded => StatusStyle(
@@ -31,12 +26,12 @@ class AllergyStyles {
       tone: StatusTone.danger,
       icon: Icons.warning_rounded,
     ),
-    AllergyState.noneKnown => const StatusStyle(
+    AllergyState.noneKnown => StatusStyle(
       label: AllergyTexts.noneKnown,
       tone: StatusTone.neutral,
       icon: Icons.info_outline_rounded,
     ),
-    AllergyState.notAsked => const StatusStyle(
+    AllergyState.notAsked => StatusStyle(
       label: AllergyTexts.notAsked,
       tone: StatusTone.warning,
       icon: Icons.help_rounded,

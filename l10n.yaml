@@ -1,0 +1,7 @@
+# English and Arabic texts; lib/l10n/texts.dart gives the current ones to the classes in constants/texts.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+untranslated-messages-file: build/untranslated.json

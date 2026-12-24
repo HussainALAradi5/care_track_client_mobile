@@ -10,6 +10,7 @@ import '../../models/identity/session_user.dart';
 import '../../utilities/http/error_message.dart';
 import '../core/service_providers.dart';
 import 'pending_sign_up_controller.dart';
+import '../../enums/ui/app_language.dart';
 
 /// The signed-in CareTrack profile, or null when signed out. Restores a stored sign-in at start-up.
 class AuthController extends AsyncNotifier<SessionUser?> {
@@ -57,6 +58,10 @@ class AuthController extends AsyncNotifier<SessionUser?> {
   /// Saves the person's own picker look and shows it at once; a failed save throws and changes nothing.
   Future<void> setPickerStyle(PickerStyle? style) async {
     state = AsyncData(await ref.read(sessionServiceProvider).setPickerStyle(style));
+  }
+
+  Future<void> setLanguage(AppLanguage language) async {
+    state = AsyncData(await ref.read(sessionServiceProvider).setLanguage(language));
   }
 
   /// Once, for an account that has none; the answer says whether the person can use the app for their own care.

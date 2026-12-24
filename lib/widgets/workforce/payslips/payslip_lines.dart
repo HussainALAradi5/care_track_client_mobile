@@ -1,3 +1,5 @@
+import '../../../utilities/text/isolate.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../constants/app_spacing.dart';
@@ -28,7 +30,7 @@ class PayslipLines extends StatelessWidget {
   }
 
   String _lineLabel(PayslipLine line) =>
-      line.days == null ? line.label : '${line.label} · ${PayslipTexts.days(line.days!)}';
+      line.days == null ? line.label : '${isolate(line.label)} · ${PayslipTexts.days(line.days!)}';
 
   @override
   Widget build(BuildContext context) {

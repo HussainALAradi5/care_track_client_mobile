@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../enums/pharmacy/prescription_status.dart';
@@ -8,18 +10,26 @@ import '../models/ui/status_style.dart';
 class PrescriptionStyles {
   const PrescriptionStyles._();
 
-  static const status = <PrescriptionStatus, StatusStyle>{
-    PrescriptionStatus.issued: StatusStyle(label: 'Waiting', tone: StatusTone.info, icon: Icons.hourglass_top_rounded),
+  static Map<PrescriptionStatus, StatusStyle> get status => {
+    PrescriptionStatus.issued: StatusStyle(
+      label: texts.prescriptionStylesStatusIssued,
+      tone: StatusTone.info,
+      icon: Icons.hourglass_top_rounded,
+    ),
     PrescriptionStatus.partiallyCollected: StatusStyle(
-      label: 'Partly collected',
+      label: texts.prescriptionStylesStatusPartiallyCollected,
       tone: StatusTone.warning,
       icon: Icons.timelapse_rounded,
     ),
     PrescriptionStatus.collected: StatusStyle(
-      label: 'Collected',
+      label: texts.prescriptionStylesStatusCollected,
       tone: StatusTone.success,
       icon: Icons.check_circle_rounded,
     ),
-    PrescriptionStatus.cancelled: StatusStyle(label: 'Cancelled', tone: StatusTone.neutral, icon: Icons.block_rounded),
+    PrescriptionStatus.cancelled: StatusStyle(
+      label: texts.prescriptionStylesStatusCancelled,
+      tone: StatusTone.neutral,
+      icon: Icons.block_rounded,
+    ),
   };
 }

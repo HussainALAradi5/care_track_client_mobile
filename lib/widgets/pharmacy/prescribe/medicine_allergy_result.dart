@@ -24,7 +24,7 @@ class MedicineAllergyResultView extends ConsumerWidget {
     final found = check.shown(item.medicine!.id);
     if (found == null) {
       return check.failedMedicines.contains(item.medicine!.id)
-          ? const AllergyNotice(status: AllergyStyles.checkFailed)
+          ? AllergyNotice(status: AllergyStyles.checkFailed)
           : const AllergySkeleton();
     }
     return Column(

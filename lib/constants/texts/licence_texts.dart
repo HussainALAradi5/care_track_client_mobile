@@ -1,14 +1,16 @@
+import '../../l10n/texts.dart';
+
 /// Text of a person's own professional licence.
 class LicenceTexts {
   const LicenceTexts._();
 
-  static const title = 'Professional licence';
-  static const none = 'No licence entered yet.';
-  static const number = 'Licence number';
-  static const issuedOn = 'Issued on';
-  static const expiresOn = 'Last day';
-  static const mayPrescribe = 'May prescribe semi-controlled medicines';
-  static const mayNotPrescribe = 'May not prescribe semi-controlled medicines';
-  static const askHr = 'HR enters and renews it.';
-  static const websiteOnly = 'Open the CareTrack website to see the licences.';
+  static String get title => texts.licenceTitle;
+  static String get none => texts.licenceNone;
+  static String get number => texts.licenceNumber;
+  static String get issuedOn => texts.licenceIssuedOn;
+  static String get expiresOn => texts.licenceExpiresOn;
+  static String get mayPrescribe => texts.licenceMayPrescribe;
+  static String get mayNotPrescribe => texts.licenceMayNotPrescribe;
+  static String get askHr => texts.licenceAskHr;
+  static String get websiteOnly => texts.licenceWebsiteOnly;
 }

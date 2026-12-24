@@ -42,7 +42,7 @@ class TestOrderCard extends StatelessWidget {
               runSpacing: AppSpacing.tiny,
               children: [
                 StatusChip(status: TestStyles.forStaff(order)),
-                if (order.priority == TestPriority.urgent) const StatusChip(status: TestStyles.urgent),
+                if (order.priority == TestPriority.urgent) StatusChip(status: TestStyles.urgent),
               ],
             ),
             Text(
@@ -59,7 +59,7 @@ class TestOrderCard extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: onReview,
                 icon: const Icon(Icons.rate_review_rounded),
-                label: const Text(TestTexts.review),
+                label: Text(TestTexts.review),
               ),
             if (onCancel != null)
               Align(
@@ -68,7 +68,7 @@ class TestOrderCard extends StatelessWidget {
                   style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
                   onPressed: onCancel,
                   icon: const Icon(Icons.block_rounded),
-                  label: const Text(TestTexts.cancel),
+                  label: Text(TestTexts.cancel),
                 ),
               ),
           ],

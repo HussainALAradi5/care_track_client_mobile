@@ -41,18 +41,18 @@ Future<void> showMessageActions(
           ),
           ListTile(
             leading: const Icon(Icons.reply_rounded),
-            title: const Text(ChatTexts.reply),
+            title: Text(ChatTexts.reply),
             onTap: () => close(() async => controller.setReplyTo(message)),
           ),
           if (mine) ...[
             ListTile(
               leading: const Icon(Icons.edit_rounded),
-              title: const Text(ChatTexts.edit),
+              title: Text(ChatTexts.edit),
               onTap: () => close(() async => controller.setEditing(message)),
             ),
             ListTile(
               leading: const Icon(Icons.delete_rounded),
-              title: const Text(ChatTexts.delete),
+              title: Text(ChatTexts.delete),
               onTap: () => close(() => controller.remove(message)),
             ),
           ],

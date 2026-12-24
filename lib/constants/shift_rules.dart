@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../models/workforce/shift_quick_start.dart';
@@ -16,10 +18,26 @@ class ShiftRules {
   static const maxClinicians = 100;
 
   /// One-tap usual starts shown above the time picker.
-  static const quickStarts = [
-    ShiftQuickStart(label: 'Morning', time: TimeOfDay(hour: 7, minute: 0), icon: Icons.wb_twilight_rounded),
-    ShiftQuickStart(label: 'Day', time: TimeOfDay(hour: 8, minute: 0), icon: Icons.light_mode_rounded),
-    ShiftQuickStart(label: 'Evening', time: TimeOfDay(hour: 15, minute: 0), icon: Icons.wb_sunny_rounded),
-    ShiftQuickStart(label: 'Night', time: TimeOfDay(hour: 23, minute: 0), icon: Icons.dark_mode_rounded),
+  static List<ShiftQuickStart> get quickStarts => [
+    ShiftQuickStart(
+      label: texts.shiftRulesShiftQuickStart,
+      time: const TimeOfDay(hour: 7, minute: 0),
+      icon: Icons.wb_twilight_rounded,
+    ),
+    ShiftQuickStart(
+      label: texts.shiftRulesShiftQuickStart2,
+      time: const TimeOfDay(hour: 8, minute: 0),
+      icon: Icons.light_mode_rounded,
+    ),
+    ShiftQuickStart(
+      label: texts.shiftRulesShiftQuickStart3,
+      time: const TimeOfDay(hour: 15, minute: 0),
+      icon: Icons.wb_sunny_rounded,
+    ),
+    ShiftQuickStart(
+      label: texts.shiftRulesShiftQuickStart4,
+      time: const TimeOfDay(hour: 23, minute: 0),
+      icon: Icons.dark_mode_rounded,
+    ),
   ];
 }

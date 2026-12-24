@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../constants/motion.dart';
 import '../../../constants/picker_layout.dart';
@@ -48,6 +48,7 @@ class _SmoothCalendarState extends State<SmoothCalendar> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reduced = MediaQuery.disableAnimationsOf(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -80,7 +81,7 @@ class _SmoothCalendarState extends State<SmoothCalendar> {
             opacity: animation,
             child: SlideTransition(
               position: Tween(
-                begin: Offset(_direction * PickerLayout.slideOffset, 0),
+                begin: Offset(_direction * (isRtl ? -1 : 1) * PickerLayout.slideOffset, 0),
                 end: Offset.zero,
               ).animate(animation),
               child: child,
