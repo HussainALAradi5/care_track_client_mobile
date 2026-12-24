@@ -64,6 +64,8 @@ class TestTexts {
 
   static const review = 'Review result';
   static const correctedMeanwhile = 'This result was corrected meanwhile. Read the new one before you review it.';
+  static const noteOutdated = 'This result was corrected after you started the note. Read it again.';
+  static const readAgain = 'I have read it';
   static const reviewDone = 'Mark as reviewed';
   static const reviewed = 'Reviewed. The patient can now read the result.';
   static const nothingToReviewHere = 'This result does not need a review any more.';

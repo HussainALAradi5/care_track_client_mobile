@@ -32,7 +32,7 @@ class NotificationTexts {
     'BOOKING_CONFIRMED': 'Booking confirmed',
     'BOOKING_REJECTED': 'Booking declined',
     'APPOINTMENT_CANCELLED': 'Appointment cancelled',
-    'PRESCRIPTION_READY': 'Prescription ready',
+    'PRESCRIPTION_READY': 'New prescription',
     'PRESCRIPTION_CANCELLED': 'Prescription cancelled',
     'PAYMENT_RECORDED': 'Payment recorded',
     'REFUND_RECORDED': 'Refund recorded',

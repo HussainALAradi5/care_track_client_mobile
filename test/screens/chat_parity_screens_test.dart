@@ -119,6 +119,29 @@ void main() {
     expect(find.text('This message was deleted'), findsOneWidget);
   });
 
+  testWidgets('says why a delete or a reaction was refused, and changes nothing', (tester) async {
+    await pumpChat(tester, const ChatThreadScreen(conversationId: 'c1'), (r) {
+      if (r.method == 'DELETE' || r.method == 'PUT') {
+        throw DioException(
+          requestOptions: r,
+          type: DioExceptionType.badResponse,
+          response: Response(requestOptions: r, statusCode: 403, data: {'code': 'CHAT_NOT_AT_HOSPITAL', 'message': ''}),
+        );
+      }
+      return chat(r);
+    });
+    for (final action in ['Delete', '\u{1F44D}']) {
+      await tester.longPress(find.text('hello 1'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+      expect(find.text('You are not part of this hospital.'), findsOneWidget);
+      expect(find.text('hello 1'), findsOneWidget);
+      expect(find.text('\u{1F44D} 1'), findsNothing);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    }
+  });
+
   testWidgets('only my own messages can be edited or deleted', (tester) async {
     await pumpChat(tester, const ChatThreadScreen(conversationId: 'c1'), chat);
     await tester.longPress(find.text('hello 2'));

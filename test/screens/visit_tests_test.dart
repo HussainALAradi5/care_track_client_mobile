@@ -245,7 +245,7 @@ void main() {
     expect(server.lastTo(reviewTestPath).data, {'version': 1});
   });
 
-  testWidgets('corrected meanwhile: the new result shows, the note stays and the next try has its version', (
+  testWidgets('corrected meanwhile: the note stays, and is sent for the new result only once the doctor read it', (
     tester,
   ) async {
     final visit = visitWith([waitingTestJson()]);
@@ -274,7 +274,19 @@ void main() {
     expect(inSheet(find.text('7.25 mmol/L')), findsNothing);
     expect(find.widgetWithText(TextField, _note), findsOneWidget);
 
+    expect(find.text('This result was corrected after you started the note. Read it again.'), findsOneWidget);
+    expect(tester.widget<FilledButton>(filled('Mark as reviewed')).onPressed, isNull);
+
     visit.refuse.clear();
+    // Closing and opening again does not count as reading it.
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    await openReview(tester);
+    expect(tester.widget<FilledButton>(filled('Mark as reviewed')).onPressed, isNull);
+    await tester.ensureVisible(find.text('I have read it'));
+    await tester.tap(find.text('I have read it'));
+    await tester.pumpAndSettle();
+    expect(find.text('I have read it'), findsNothing);
     await tester.tap(filled('Mark as reviewed'));
     await tester.pumpAndSettle();
     expect(server.lastTo(reviewTestPath).data, {'version': 2, 'note': _note});
