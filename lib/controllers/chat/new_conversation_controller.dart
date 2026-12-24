@@ -11,9 +11,11 @@ import '../../models/ui/search_option.dart';
 import '../guardians/acting_controller.dart';
 import '../core/service_providers.dart';
 import 'chat_conversations_controller.dart';
+import '../ui/language_controller.dart';
 
 /// The Hospitals where the caller may chat; empty signed out.
 final chatHospitalsProvider = FutureProvider.autoDispose<List<ChatHospital>>((ref) async {
+  ref.watch(languageProvider);
   if (ref.watch(carePatientIdProvider) == null) return const [];
   return ref.read(chatServiceProvider).hospitals();
 });

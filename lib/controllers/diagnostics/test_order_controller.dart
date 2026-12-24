@@ -12,6 +12,7 @@ import '../core/service_providers.dart';
 import 'test_review_note_controller.dart';
 import 'tests_to_review_controller.dart';
 import 'visit_tests_controller.dart';
+import '../ui/language_controller.dart';
 
 /// A test at its Hospital, so one Hospital's test never shows while another is selected.
 typedef TestOrderKey = ({String hospitalId, String orderId});
@@ -23,7 +24,11 @@ class TestOrderController extends AsyncNotifier<TestOrder> {
   final TestOrderKey key;
 
   @override
-  Future<TestOrder> build() => ref.read(testOrderServiceProvider).byId(key.hospitalId, key.orderId);
+  Future<TestOrder> build() {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
+    return ref.read(testOrderServiceProvider).byId(key.hospitalId, key.orderId);
+  }
 
   /// [read] is the test with the version the doctor has in front of them. A refusal loads the latest, so they see what
   /// changed before the next try.

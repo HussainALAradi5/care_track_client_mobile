@@ -6,12 +6,15 @@ import '../../models/identity/staff_context.dart';
 import '../../models/identity/staff_hospital.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
+import '../ui/language_controller.dart';
 
 /// The staff member's hospitals with their permission codes, and the selected one, remembered between launches.
 /// Patients get an empty context without a call.
 class StaffContextController extends AsyncNotifier<StaffContext> {
   @override
   Future<StaffContext> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final user = await ref.watch(authControllerProvider.future);
     if (user == null || !user.userType.isStaff) return const StaffContext(hospitals: [], selectedId: null);
     final page = await ref

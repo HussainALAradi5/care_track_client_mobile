@@ -109,7 +109,7 @@ void main() {
     left = 9;
     await Future<void>.delayed(const Duration(milliseconds: 1200));
     await eventually(() => expect(arrived, ['a', 'b', 'c', 'd', 'e', 'f']));
-    expect(h.container.read(chatThreadProvider('c1')).outgoing, isEmpty);
+    await eventually(() => expect(h.container.read(chatThreadProvider('c1')).outgoing, isEmpty));
   }, timeout: const Timeout(Duration(seconds: 15)));
 
   test('an edit the server refused keeps the text open', () async {

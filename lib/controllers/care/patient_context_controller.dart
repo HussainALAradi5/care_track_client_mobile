@@ -7,6 +7,7 @@ import '../../models/care/patient_context.dart';
 import '../../models/identity/enrolled_hospital.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
+import '../ui/language_controller.dart';
 
 /// The Hospitals of the person the screens are for and the selected one, remembered between launches.
 class PatientContextController extends AsyncNotifier<PatientContext> {
@@ -14,6 +15,8 @@ class PatientContextController extends AsyncNotifier<PatientContext> {
 
   @override
   Future<PatientContext> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final patientId = ref.watch(carePatientIdProvider);
     // Riverpod keeps the last value through a reload; another person's hospitals must not stay.
     if (patientId != _loadedFor) state = const AsyncLoading();

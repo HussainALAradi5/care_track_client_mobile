@@ -4059,6 +4059,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get serverErrorAppointmentNotFound => 'لم يتم العثور على الموعد.';
 
   @override
+  String get serverErrorArabicNameExists => 'هناك عنصر آخر يحمل هذا الاسم العربي.';
+
+  @override
+  String get serverErrorArabicNameInvalid => 'اكتبوا الاسم بحروف عربية، بما لا يزيد على 200 حرف.';
+
+  @override
+  String get serverErrorArabicNameTargetNotFound => 'لم يُعثر على هذا العنصر.';
+
+  @override
   String get serverErrorAssignmentCodeExists => 'رمز التعيين مستخدم من قبل.';
 
   @override

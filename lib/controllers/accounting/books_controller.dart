@@ -8,6 +8,7 @@ import '../../models/accounting/month_summary.dart';
 import '../../models/accounting/report.dart';
 import '../core/service_providers.dart';
 import '../identity/organization_context_controller.dart';
+import '../ui/language_controller.dart';
 
 /// The selected Organization's id when it grants [permission], so a locked screen never calls the server.
 String? _organizationWith(Ref ref, String permission) {
@@ -31,12 +32,14 @@ final monthSummaryProvider = FutureProvider<MonthSummary?>((ref) async {
 
 /// One statement up to today.
 final reportProvider = FutureProvider.family<Report?, ReportKind>((ref, kind) async {
+  ref.watch(languageProvider);
   final id = _organizationWith(ref, PermissionCodes.financeReportRead);
   return id == null ? null : ref.read(accountingServiceProvider).report(id, kind, DateTime.now());
 });
 
 /// One journal entry with its lines.
 final journalEntryProvider = FutureProvider.family<JournalEntry?, String>((ref, entryId) async {
+  ref.watch(languageProvider);
   final id = _organizationWith(ref, PermissionCodes.journalRead);
   return id == null ? null : ref.read(accountingServiceProvider).entry(id, entryId);
 });

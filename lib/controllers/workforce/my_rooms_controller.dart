@@ -4,11 +4,14 @@ import '../../models/workforce/my_room_coverage.dart';
 import '../../utilities/http/refused_change.dart';
 import '../care/visit_hospital_provider.dart';
 import '../core/service_providers.dart';
+import '../ui/language_controller.dart';
 
 /// The clinician's own rooms today, by start time, with checking in to and out of them.
 class MyRoomsController extends AsyncNotifier<List<MyRoomCoverage>> {
   @override
   Future<List<MyRoomCoverage>> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final hospitalId = ref.watch(visitHospitalIdProvider);
     return hospitalId == null ? const [] : ref.read(roomCoverageServiceProvider).mineToday(hospitalId);
   }

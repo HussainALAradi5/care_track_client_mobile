@@ -7,6 +7,7 @@ import '../../config/app_config.dart';
 import '../../constants/app_constants.dart';
 import '../../interfaces/auth/token_source.dart';
 import '../../middlewares/auth_interceptor.dart';
+import '../../middlewares/language_interceptor.dart';
 
 /// The one configured HTTP client: every feature service calls the API through it.
 class ApiClient {
@@ -25,7 +26,8 @@ class ApiClient {
           ) {
     _dio.interceptors
       ..add(AuthInterceptor(tokens))
-      ..add(ActingInterceptor(actingFor ?? () => null, onActingRefused ?? () {}));
+      ..add(ActingInterceptor(actingFor ?? () => null, onActingRefused ?? () {}))
+      ..add(LanguageInterceptor());
   }
 
   final Dio _dio;

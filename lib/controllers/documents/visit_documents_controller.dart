@@ -5,12 +5,14 @@ import '../../dtos/common/page_request.dart';
 import '../../models/documents/written_document.dart';
 import '../care/visit_hospital_provider.dart';
 import '../core/service_providers.dart';
+import '../ui/language_controller.dart';
 
 /// The documents written for one visit, by its appointment (the first page is all a visit realistically has).
 final visitDocumentsProvider = FutureProvider.autoDispose.family<List<WrittenDocument>, String>((
   ref,
   appointmentId,
 ) async {
+  ref.watch(languageProvider);
   final hospitalId = ref.watch(visitHospitalIdProvider);
   if (hospitalId == null) return const [];
   final page = await ref

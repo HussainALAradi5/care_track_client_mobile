@@ -19,6 +19,7 @@ import 'my_visits_controller.dart';
 import 'visit_hospital_provider.dart';
 import 'visit_summary_draft_controller.dart';
 import 'visit_treatments_controller.dart';
+import '../ui/language_controller.dart';
 
 /// One visit of the clinician's, by its appointment; null while no Hospital is selected. A refused change reloads the
 /// visit, so the next try carries the latest version.
@@ -29,6 +30,8 @@ class VisitController extends AsyncNotifier<Visit?> {
 
   @override
   Future<Visit?> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final hospitalId = ref.watch(visitHospitalIdProvider);
     if (hospitalId == null) return null;
     final appointment = _appointment(hospitalId);

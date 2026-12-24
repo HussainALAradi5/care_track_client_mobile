@@ -7,6 +7,7 @@ import '../../models/workforce/leave_request.dart';
 import '../../models/workforce/my_leave.dart';
 import '../core/service_providers.dart';
 import '../identity/staff_context_controller.dart';
+import '../ui/language_controller.dart';
 
 /// The selected Hospital's Organization, whose leave this is; null signed out, so every leave list resets then.
 final leaveOrganizationIdProvider = Provider<String?>(
@@ -17,6 +18,8 @@ final leaveOrganizationIdProvider = Provider<String?>(
 class MyLeaveController extends AsyncNotifier<MyLeave?> {
   @override
   Future<MyLeave?> build() async {
+    // Names come in the language of the app.
+    ref.watch(languageProvider);
     final organizationId = ref.watch(leaveOrganizationIdProvider);
     if (organizationId == null) return null;
     return ref.read(leaveServiceProvider).mine(organizationId, DateTime.now().year);
@@ -32,6 +35,7 @@ final myLeaveProvider = AsyncNotifierProvider<MyLeaveController, MyLeave?>(MyLea
 
 /// The people who report to the caller, waiting for a decision. Empty for anyone else.
 final leaveToDecideProvider = FutureProvider<List<LeaveRequest>>((ref) async {
+  ref.watch(languageProvider);
   final organizationId = ref.watch(leaveOrganizationIdProvider);
   if (organizationId == null) return const [];
   try {
