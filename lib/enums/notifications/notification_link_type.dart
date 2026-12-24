@@ -17,7 +17,13 @@ enum NotificationLinkType {
   testResult('TEST_RESULT'),
 
   /// An open visit, for a doctor.
-  visit('VISIT');
+  visit('VISIT'),
+
+  /// The privacy officer's list, which only the website has.
+  privacyRequests('PRIVACY_REQUESTS'),
+
+  /// The person's own data and requests.
+  myData('MY_DATA');
 
   const NotificationLinkType(this.wire);
   final String wire;

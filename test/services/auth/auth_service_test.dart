@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:care_track_client_mobile/dtos/auth/auth_tokens.dart';
+import 'package:care_track_client_mobile/models/common/user_facing_error.dart';
 import 'package:care_track_client_mobile/services/auth/auth_service.dart';
 import 'package:care_track_client_mobile/services/auth/token_storage.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +32,23 @@ Future<AuthService> signedInWithExpiredToken(Object refreshError) async {
   return AuthService(ThrowingAppAuth(refreshError), storage);
 }
 
+/// An ID token of [subject]; nothing here checks its signature.
+String idTokenOf(String subject) => 'x.${base64Url.encode(utf8.encode(jsonEncode({'sub': subject})))}.x';
+
+class AnsweringAppAuth extends FlutterAppAuth {
+  AnsweringAppAuth(this.subject);
+
+  final String subject;
+  AuthorizationTokenRequest? asked;
+
+  @override
+  Future<AuthorizationTokenResponse> authorizeAndExchangeCode(AuthorizationTokenRequest request) async {
+    asked = request;
+    final soon = DateTime.now().add(const Duration(minutes: 5));
+    return AuthorizationTokenResponse('new', 'refresh', soon, idTokenOf(subject), 'Bearer', null, null, null);
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -57,4 +77,24 @@ void main() {
     expect(service.signedIn, isFalse);
     await expired;
   });
+
+  for (final (subject, isSame) in [('me', true), ('somebody else', false)]) {
+    test('signing in again ${isSame ? 'renews my session' : 'as another account is refused'}', () async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final storage = TokenStorage(const FlutterSecureStorage());
+      final later = DateTime.now().add(const Duration(minutes: 5));
+      await storage.write(AuthTokens(accessToken: 'old', expiresAt: later, idToken: idTokenOf('me')));
+      final appAuth = AnsweringAppAuth(subject);
+      final service = AuthService(appAuth, storage);
+      await service.restore();
+
+      if (isSame) {
+        expect(await service.signInAgain(), isTrue);
+      } else {
+        await expectLater(service.signInAgain(), throwsA(isA<UserFacingError>()));
+      }
+      expect(appAuth.asked!.promptValues, ['login']);
+      expect(await service.validAccessToken(), isSame ? 'new' : 'old');
+    });
+  }
 }

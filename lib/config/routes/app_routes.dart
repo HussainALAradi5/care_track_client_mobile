@@ -24,6 +24,8 @@ import '../../screens/patient/prescriptions_screen.dart';
 import '../../screens/patient/result_screen.dart';
 import '../../screens/patient/results_screen.dart';
 import '../../screens/patient/visit_screen.dart';
+import '../../screens/privacy/my_data_screen.dart';
+import '../../screens/privacy/privacy_notice_screen.dart';
 import '../../screens/staff/attendance_screen.dart';
 import '../../screens/staff/department_screen.dart';
 import '../../screens/staff/desk_screen.dart';
@@ -53,6 +55,8 @@ List<RouteBase> appRoutes() => [
   GoRoute(path: RoutePaths.find, builder: (_, _) => const FindHospitalScreen()),
   GoRoute(path: RoutePaths.hospitals, builder: (_, _) => const HospitalsNearScreen()),
   GoRoute(path: RoutePaths.profile, builder: (_, _) => const ProfileScreen()),
+  GoRoute(path: RoutePaths.privacy, builder: (_, _) => const MyDataScreen()),
+  GoRoute(path: RoutePaths.privacyNotice, builder: (_, _) => const PrivacyNoticeScreen()),
   GoRoute(path: RoutePaths.notifications, builder: (_, _) => const NotificationsScreen()),
   GoRoute(path: RoutePaths.chat, builder: (_, _) => const ChatListScreen()),
   GoRoute(path: RoutePaths.chatNew, builder: (_, _) => const NewConversationScreen()),

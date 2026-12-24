@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../enums/care/appointment_status.dart';
 import '../enums/care/booking_status.dart';
+import '../enums/privacy/privacy_request_outcome.dart';
+import '../enums/privacy/privacy_request_status.dart';
 import '../enums/ui/status_tone.dart';
 import '../enums/workforce/leave_status.dart';
 import '../enums/workforce/staff_request_status.dart';
@@ -35,6 +37,30 @@ class StatusStyles {
     ),
     StaffRequestStatus.rejected: StatusStyle(label: 'Rejected', tone: StatusTone.danger, icon: Icons.cancel_rounded),
     StaffRequestStatus.cancelled: StatusStyle(label: 'Cancelled', tone: StatusTone.neutral, icon: Icons.block_rounded),
+  };
+
+  static const privacyRequest = <PrivacyRequestStatus, StatusStyle>{
+    PrivacyRequestStatus.waiting: StatusStyle(
+      label: 'Waiting',
+      tone: StatusTone.info,
+      icon: Icons.hourglass_top_rounded,
+    ),
+    PrivacyRequestStatus.answered: StatusStyle(
+      label: 'Answered',
+      tone: StatusTone.success,
+      icon: Icons.check_circle_rounded,
+    ),
+    PrivacyRequestStatus.withdrawn: StatusStyle(
+      label: 'Withdrawn',
+      tone: StatusTone.neutral,
+      icon: Icons.block_rounded,
+    ),
+  };
+
+  static const privacyOutcome = <PrivacyRequestOutcome, StatusStyle>{
+    PrivacyRequestOutcome.done: StatusStyle(label: 'Done', tone: StatusTone.success, icon: Icons.check_circle_rounded),
+    PrivacyRequestOutcome.partly: StatusStyle(label: 'Partly done', tone: StatusTone.warning, icon: Icons.rule_rounded),
+    PrivacyRequestOutcome.refused: StatusStyle(label: 'Refused', tone: StatusTone.danger, icon: Icons.cancel_rounded),
   };
 
   static const leave = <LeaveStatus, StatusStyle>{

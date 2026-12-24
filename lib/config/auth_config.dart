@@ -14,6 +14,9 @@ class AuthConfig {
   /// OIDC `prompt` value that opens the registration page instead of sign-in.
   static const registerPrompt = 'create';
 
+  /// OIDC `prompt` value that asks for the password again, also while signed in.
+  static const signInAgainPrompt = 'login';
+
   /// The identity provider's own account page, where people change their password, email or phone number.
   static const accountConsoleUrl = '$issuer/account';
 

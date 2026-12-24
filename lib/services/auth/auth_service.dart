@@ -4,8 +4,10 @@ import 'package:flutter_appauth/flutter_appauth.dart';
 
 import '../../config/app_config.dart';
 import '../../config/auth_config.dart';
+import '../../constants/texts/privacy_texts.dart';
 import '../../dtos/auth/auth_tokens.dart';
 import '../../interfaces/auth/token_source.dart';
+import '../../models/common/user_facing_error.dart';
 import '../../utilities/auth/jwt_claims.dart';
 import 'token_storage.dart';
 
@@ -40,21 +42,42 @@ class AuthService implements TokenSource {
   /// False when the person closed the browser without signing in (not an error). [register] opens the provider's
   /// registration page instead of its sign-in page.
   Future<bool> signIn({bool register = false}) async {
+    final response = await _authorize(prompt: register ? AuthConfig.registerPrompt : null);
+    if (response == null) return false;
+    await _save(response, previous: null);
+    return true;
+  }
+
+  /// Asks for the password again, for something an unlocked phone must not give away; false when the person closed it.
+  /// Another account is refused, and the session stays as it was.
+  Future<bool> signInAgain() async {
+    final before = _subjectOf(_tokens?.idToken);
+    final response = await _authorize(prompt: AuthConfig.signInAgainPrompt);
+    if (response == null) return false;
+    if (before == null || _subjectOf(response.idToken) != before) {
+      throw const UserFacingError(PrivacyTexts.otherAccount);
+    }
+    await _save(response, previous: _tokens);
+    return true;
+  }
+
+  static Object? _subjectOf(String? idToken) => idToken == null ? null : jwtClaimsOf(idToken)['sub'];
+
+  /// Null when the person closed the browser.
+  Future<AuthorizationTokenResponse?> _authorize({String? prompt}) async {
     try {
-      final response = await _appAuth.authorizeAndExchangeCode(
+      return await _appAuth.authorizeAndExchangeCode(
         AuthorizationTokenRequest(
           AuthConfig.clientId,
           AuthConfig.redirectUri,
           issuer: AuthConfig.issuer,
           scopes: AuthConfig.scopes,
-          promptValues: register ? const [AuthConfig.registerPrompt] : null,
+          promptValues: prompt == null ? null : [prompt],
           allowInsecureConnections: AppConfig.allowInsecureConnections,
         ),
       );
-      await _save(response, previous: null);
-      return true;
     } on FlutterAppAuthUserCancelledException {
-      return false;
+      return null;
     }
   }
 
