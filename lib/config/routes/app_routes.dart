@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../../screens/patient/family_screen.dart';
 import '../../constants/route_paths.dart';
 import '../../screens/accounting/books_screen.dart';
 import '../../screens/accounting/journal_screen.dart';
@@ -49,12 +50,17 @@ import '../../widgets/layout/staff_shell.dart';
 
 /// Every screen's path. A function, not a shared list: shell routes own navigator keys, which belong to one router.
 List<RouteBase> appRoutes() => [
-  GoRoute(path: RoutePaths.splash, builder: (_, _) => const SplashScreen()),
+  // Without a transition, so what it covers is gone at once.
+  GoRoute(
+    path: RoutePaths.splash,
+    pageBuilder: (_, _) => const NoTransitionPage(child: SplashScreen()),
+  ),
   GoRoute(path: RoutePaths.signIn, builder: (_, _) => const SignInScreen()),
   GoRoute(path: RoutePaths.signUp, builder: (_, _) => const SignUpScreen()),
   GoRoute(path: RoutePaths.find, builder: (_, _) => const FindHospitalScreen()),
   GoRoute(path: RoutePaths.hospitals, builder: (_, _) => const HospitalsNearScreen()),
   GoRoute(path: RoutePaths.profile, builder: (_, _) => const ProfileScreen()),
+  GoRoute(path: RoutePaths.family, builder: (_, _) => const FamilyScreen()),
   GoRoute(path: RoutePaths.privacy, builder: (_, _) => const MyDataScreen()),
   GoRoute(path: RoutePaths.privacyNotice, builder: (_, _) => const PrivacyNoticeScreen()),
   GoRoute(path: RoutePaths.notifications, builder: (_, _) => const NotificationsScreen()),

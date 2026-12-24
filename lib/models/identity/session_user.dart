@@ -1,3 +1,4 @@
+import '../../enums/identity/care_state.dart';
 import '../../enums/identity/user_type.dart';
 import '../../enums/ui/picker_style.dart';
 
@@ -9,6 +10,8 @@ class SessionUser {
     required this.userType,
     this.username,
     this.pickerStyle,
+    this.careState = CareState.ready,
+    this.adultAge = 18,
   });
 
   final String userId;
@@ -19,10 +22,23 @@ class SessionUser {
   /// The person's date and time picker look; null follows the device's platform.
   final PickerStyle? pickerStyle;
 
+  /// Whether the person can use the app for their own care.
+  final CareState careState;
+
+  /// Full years from which somebody manages their own care.
+  final int adultAge;
+
   String get firstName => name.trim().split(' ').first;
 
-  SessionUser copyWith({required PickerStyle? pickerStyle}) =>
-      SessionUser(userId: userId, name: name, userType: userType, username: username, pickerStyle: pickerStyle);
+  SessionUser copyWith({required PickerStyle? pickerStyle}) => SessionUser(
+    userId: userId,
+    name: name,
+    userType: userType,
+    username: username,
+    pickerStyle: pickerStyle,
+    careState: careState,
+    adultAge: adultAge,
+  );
 
   factory SessionUser.fromJson(Map<String, dynamic> json) => SessionUser(
     userId: json['userId'] as String,
@@ -30,5 +46,7 @@ class SessionUser {
     userType: UserType.fromWire(json['userType'] as String),
     username: json['username'] as String?,
     pickerStyle: PickerStyle.fromWire(json['pickerStyle'] as String?),
+    careState: CareState.fromWire(json['careState'] as String?),
+    adultAge: (json['adultAge'] as num?)?.toInt() ?? 18,
   );
 }

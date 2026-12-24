@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../guardians/child_badge.dart';
 import '../../constants/texts/staff_texts.dart';
 import '../../enums/ui/button_variant.dart';
 import '../../models/care/booking.dart';
@@ -36,6 +37,7 @@ class QueueRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(b.patientName, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
+                      ChildBadge(birthDate: b.patientDateOfBirth),
                       Text(
                         '${visitTime(b.startsAt, b.endsAt)} · ${StaffTexts.withClinician(b.clinicianName)}',
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),

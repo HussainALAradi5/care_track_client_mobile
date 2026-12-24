@@ -15,6 +15,7 @@ class SignUpDraft {
     this.address = '',
     this.hospital,
     this.tried = false,
+    this.isUnderAge = false,
   });
 
   final Gender? gender;
@@ -27,10 +28,12 @@ class SignUpDraft {
   final String address;
   final SearchOption? hospital;
   final bool tried;
+  final bool isUnderAge;
 
   bool get isComplete =>
       gender != null &&
       maritalStatus != null &&
+      dateOfBirth != null &&
       nationality != null &&
       country != null &&
       city != null &&
@@ -47,6 +50,7 @@ class SignUpDraft {
     String? address,
     SearchOption? hospital,
     bool? tried,
+    bool? isUnderAge,
   }) => SignUpDraft(
     gender: gender ?? this.gender,
     maritalStatus: maritalStatus ?? this.maritalStatus,
@@ -58,6 +62,7 @@ class SignUpDraft {
     address: address ?? this.address,
     hospital: hospital ?? this.hospital,
     tried: tried ?? this.tried,
+    isUnderAge: isUnderAge ?? this.isUnderAge,
   );
 
   /// A new country clears the city and the hospital, which belonged to the old one.

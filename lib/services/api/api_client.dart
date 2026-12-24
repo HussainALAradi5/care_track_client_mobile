@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+import '../../middlewares/acting_interceptor.dart';
 import '../../config/app_config.dart';
 import '../../constants/app_constants.dart';
 import '../../interfaces/auth/token_source.dart';
@@ -9,7 +10,9 @@ import '../../middlewares/auth_interceptor.dart';
 
 /// The one configured HTTP client: every feature service calls the API through it.
 class ApiClient {
-  ApiClient(TokenSource tokens, {Dio? dio})
+  /// [actingFor] is the child the person looks after now, asked at every call; [onActingRefused] hears when the server
+  /// does not allow it.
+  ApiClient(TokenSource tokens, {Dio? dio, String? Function()? actingFor, void Function()? onActingRefused})
     : _dio =
           dio ??
           Dio(
@@ -20,7 +23,9 @@ class ApiClient {
               contentType: Headers.jsonContentType,
             ),
           ) {
-    _dio.interceptors.add(AuthInterceptor(tokens));
+    _dio.interceptors
+      ..add(AuthInterceptor(tokens))
+      ..add(ActingInterceptor(actingFor ?? () => null, onActingRefused ?? () {}));
   }
 
   final Dio _dio;

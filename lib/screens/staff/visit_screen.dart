@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../controllers/guardians/visit_hiding_controller.dart';
+import '../../controllers/guardians/patient_contacts_controller.dart';
+import '../../widgets/guardians/patient_contacts_section.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/permission_codes.dart';
 import '../../constants/texts/visit_texts.dart';
@@ -30,7 +33,7 @@ import '../../widgets/pharmacy/prescriptions_section.dart';
 
 const _arrived = {AppointmentStatus.checkedIn, AppointmentStatus.inProgress, AppointmentStatus.completed};
 
-/// One visit from entering the room to the finished summary: header, allergies, Visit, History, Documents, Tests and
+/// One visit from entering the room to the finished summary: header, allergies, whom to call, Visit, History, Documents, Tests and
 /// Prescriptions on one page, and the current step's main action fixed at the bottom.
 class VisitScreen extends ConsumerWidget {
   const VisitScreen({super.key, required this.appointmentId});
@@ -42,6 +45,8 @@ class VisitScreen extends ConsumerWidget {
     ref.invalidate(myRoomsProvider);
     ref.invalidate(visitTreatmentsProvider);
     ref.invalidate(patientAllergiesProvider);
+    ref.invalidate(patientContactsProvider);
+    ref.invalidate(visitHidingProvider);
     ref.invalidate(medicalHistoryProvider);
     ref.invalidate(familyHistoryProvider);
     ref.invalidate(visitDocumentsProvider(appointmentId));
@@ -80,6 +85,8 @@ class VisitScreen extends ConsumerWidget {
                           VisitHeader(visit: v),
                           const SizedBox(height: AppSpacing.medium),
                           AllergyLine(patientId: v.patientId),
+                          const SizedBox(height: AppSpacing.medium),
+                          PatientContactsSection(patientId: v.patientId, appointmentId: appointmentId),
                           const SizedBox(height: AppSpacing.medium),
                           TakeoverNotice(appointmentId: appointmentId),
                           VisitSection(appointmentId: appointmentId, visit: v),

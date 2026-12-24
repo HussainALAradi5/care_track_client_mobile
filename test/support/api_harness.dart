@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:care_track_client_mobile/config/theme/app_theme.dart';
 import 'package:care_track_client_mobile/controllers/auth/auth_controller.dart';
 import 'package:care_track_client_mobile/controllers/core/service_providers.dart';
+import 'package:care_track_client_mobile/controllers/guardians/acting_controller.dart';
+import 'package:care_track_client_mobile/controllers/guardians/person_switch.dart';
 import 'package:care_track_client_mobile/controllers/identity/staff_context_controller.dart';
 import 'package:care_track_client_mobile/enums/identity/user_type.dart';
 import 'package:care_track_client_mobile/interfaces/auth/token_source.dart';
@@ -150,10 +152,20 @@ Future<FakeServer> pumpScreen(
   useTallScreen(tester);
   await tester.pumpWidget(
     ProviderScope(
+      // A second screen in one test starts afresh, with its own server.
+      key: UniqueKey(),
       retry: (_, _) => null,
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
-        apiClientProvider.overrideWithValue(ApiClient(FakeTokens(), dio: dioFor(server))),
+        // Says which child it acts for, as in the app.
+        apiClientProvider.overrideWith(
+          (ref) => ApiClient(
+            FakeTokens(),
+            dio: dioFor(server),
+            actingFor: () => ref.read(childInCareProvider)?.id,
+            onActingRefused: () => ref.read(personSwitchProvider.notifier).refused(),
+          ),
+        ),
         staffContextProvider.overrideWith(() => FixedStaff(permissions, alsoAt: alsoWorksAt)),
         ...overrides,
       ],

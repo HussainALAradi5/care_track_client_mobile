@@ -5,17 +5,17 @@ import '../../dtos/privacy/create_privacy_request.dart';
 import '../../models/common/page_result.dart';
 import '../../models/common/paged_items.dart';
 import '../../models/privacy/privacy_request.dart';
-import '../auth/auth_controller.dart';
+import '../guardians/acting_controller.dart';
 import '../care/hospital_paged_controller.dart';
 import '../core/service_providers.dart';
 
 /// What the person asked about their data, newest first, keyed on who is signed in so sign-out empties it.
 class MyPrivacyRequestsController extends HospitalPagedController<PrivacyRequest> {
   @override
-  String? watchHospitalId() => ref.watch(signedInUserIdProvider);
+  String? watchHospitalId() => ref.watch(carePatientIdProvider);
 
   @override
-  String? readHospitalId() => ref.read(signedInUserIdProvider);
+  String? readHospitalId() => ref.read(carePatientIdProvider);
 
   @override
   Future<PageResult<PrivacyRequest>> fetch(String hospitalId, PageRequest request) =>

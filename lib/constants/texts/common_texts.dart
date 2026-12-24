@@ -26,6 +26,16 @@ class CommonTexts {
   static const navVisits = 'Visits';
 
   static const errorCodes = <String, String>{
+    'ACTING_NOT_ALLOWED': 'You cannot do this for this child here.',
+    'BIRTH_DATE_KNOWN': 'Your birth date is already known. Ask your hospital to correct it.',
+    'BIRTH_DATE_REQUIRED': 'A birth date is needed first.',
+    'CHILD_IS_ADULT': 'This person is old enough to manage their own care.',
+    'GUARDIANSHIP_EXISTS': 'You already asked for this child at this hospital.',
+    'GUARDIANSHIP_LIMIT': 'There are too many waiting requests, or this child already has four guardians.',
+    'GUARDIANSHIP_NOT_FOUND': 'This request is not there any more.',
+    'GUARDIANSHIP_STATE_INVALID': 'This request was already decided or has ended.',
+    'UNDER_AGE': 'A parent or guardian looks after your care here.',
+    'VISIT_HIDING_INVALID': 'Only a visit of a child can be hidden from the guardians.',
     'RATE_LIMITED': 'Too many requests. Try again in a moment.',
     'SCHEDULING_NOT_READY': 'This hospital does not take online bookings yet.',
     'BOOKING_INTERVAL_INVALID': 'Choose a future time of at most two hours.',

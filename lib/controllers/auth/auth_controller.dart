@@ -59,6 +59,11 @@ class AuthController extends AsyncNotifier<SessionUser?> {
     state = AsyncData(await ref.read(sessionServiceProvider).setPickerStyle(style));
   }
 
+  /// Once, for an account that has none; the answer says whether the person can use the app for their own care.
+  Future<void> saveBirthDate(DateTime birthDate) async {
+    state = AsyncData(await ref.read(familyServiceProvider).saveBirthDate(birthDate));
+  }
+
   /// A rejected token counts as signed out; a sign-in without an account keeps its tokens and finishes signing up.
   Future<SessionUser?> _loadProfile() async {
     try {

@@ -8,6 +8,8 @@ class ChatTexts {
   static const newConversation = 'New conversation';
   static const chooseHospital = 'Hospital';
   static const searchPeople = 'Search people';
+  static String about(String name, String child) => '$name · about $child';
+  static String guardianOf(String child) => 'Guardian of $child';
   static const patientSupport = 'Message patient support';
   static const noContacts = 'Nobody you can reach yet';
   static const typing = 'is typing';

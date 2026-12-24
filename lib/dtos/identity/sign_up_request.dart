@@ -12,8 +12,8 @@ class SignUpRequest {
     required this.residenceCityId,
     required this.residenceAddressLine,
     required this.hospitalId,
+    required this.dateOfBirth,
     this.phoneNumber,
-    this.dateOfBirth,
   });
 
   final Gender gender;
@@ -24,11 +24,11 @@ class SignUpRequest {
   final String residenceAddressLine;
   final String hospitalId;
   final String? phoneNumber;
-  final DateTime? dateOfBirth;
+  final DateTime dateOfBirth;
 
   Map<String, dynamic> toJson() => {
     'phoneNumber': phoneNumber,
-    'dateOfBirth': dateOfBirth == null ? null : isoDay(dateOfBirth!),
+    'dateOfBirth': isoDay(dateOfBirth),
     'gender': gender.wire,
     'maritalStatus': maritalStatus.wire,
     'nationalityCountryId': nationalityCountryId,

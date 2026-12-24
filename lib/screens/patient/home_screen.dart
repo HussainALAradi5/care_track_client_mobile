@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../controllers/guardians/acting_controller.dart';
+import '../../constants/texts/family_texts.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/booking_texts.dart';
 import '../../constants/texts/home_texts.dart';
@@ -28,13 +30,14 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authControllerProvider).value;
+    final child = ref.watch(childInCareProvider);
     final summary = ref.watch(homeSummaryProvider);
     final names = ref.watch(clinicianNamesProvider);
     final now = ref.watch(nowProvider);
     final theme = Theme.of(context);
     Future<void> refresh() => ref.refresh(homeSummaryProvider.future);
     return PatientPage(
-      title: HomeTexts.greeting(user?.firstName ?? ''),
+      title: child == null ? HomeTexts.greeting(user?.firstName ?? '') : FamilyTexts.careOf(child.name),
       subtitle: HomeTexts.subtitle,
       onRefresh: refresh,
       child: AsyncBody(

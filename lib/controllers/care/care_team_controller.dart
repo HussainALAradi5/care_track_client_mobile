@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../guardians/acting_controller.dart';
 import '../../constants/app_constants.dart';
 import '../../dtos/common/page_request.dart';
 import '../../enums/identity/user_type.dart';
@@ -9,6 +10,7 @@ import 'patient_context_controller.dart';
 
 /// The patient's care team at the selected Hospital.
 final careTeamProvider = FutureProvider<List<AssignedClinician>>((ref) async {
+  ref.watch(carePatientIdProvider);
   final hospital = ref.watch(selectedHospitalProvider);
   if (hospital == null) return const [];
   final page = await ref

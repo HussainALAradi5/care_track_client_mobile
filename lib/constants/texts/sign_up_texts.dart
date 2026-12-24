@@ -15,7 +15,7 @@ class SignUpTexts {
   static const single = 'Single';
   static const married = 'Married';
   static const dateOfBirth = 'Date of birth';
-  static const dateOfBirthHint = 'Optional';
+  static const dateOfBirthHint = 'It can be entered only once';
   static const phone = 'Mobile number';
   static const phoneHint = 'Optional, with the country code, for example +97333123456';
   static const phoneInvalid = 'Start with + and the country code, digits only.';

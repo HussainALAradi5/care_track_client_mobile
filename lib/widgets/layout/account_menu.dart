@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../enums/identity/care_state.dart';
+import '../../controllers/guardians/acting_controller.dart';
+import '../../constants/texts/family_texts.dart';
+import '../../constants/guardian_styles.dart';
 import '../../constants/motion.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/care_mode_texts.dart';
@@ -22,6 +26,8 @@ class AccountMenu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authControllerProvider).value;
     final care = ref.watch(careModeProvider);
+    final isPatientSide = user != null && (care || !user.userType.isStaff);
+    final isActing = ref.watch(childInCareProvider) != null;
     final scheme = Theme.of(context).colorScheme;
     final brightness = Theme.of(context).brightness;
     return Row(
@@ -58,10 +64,19 @@ class AccountMenu extends ConsumerWidget {
                   title: Text(care ? CareModeTexts.work : CareModeTexts.care),
                 ),
               ),
-            PopupMenuItem<void>(
-              onTap: () => context.push(RoutePaths.hospitals),
-              child: const ListTile(leading: Icon(Icons.local_hospital_rounded), title: Text(CareModeTexts.hospitals)),
-            ),
+            if (isPatientSide && user.careState == CareState.ready)
+              PopupMenuItem<void>(
+                onTap: () => context.push(RoutePaths.family),
+                child: const ListTile(leading: Icon(GuardianStyles.family), title: Text(FamilyTexts.title)),
+              ),
+            if (!isActing)
+              PopupMenuItem<void>(
+                onTap: () => context.push(RoutePaths.hospitals),
+                child: const ListTile(
+                  leading: Icon(Icons.local_hospital_rounded),
+                  title: Text(CareModeTexts.hospitals),
+                ),
+              ),
             PopupMenuItem<void>(
               onTap: () => showPickerStyleSheet(context),
               child: const ListTile(leading: Icon(Icons.event_rounded), title: Text(PickerTexts.pickerStyle)),

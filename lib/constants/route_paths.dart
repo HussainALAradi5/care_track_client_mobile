@@ -17,6 +17,7 @@ class RoutePaths {
   static const find = '/find';
   static const hospitals = '/hospitals';
   static const profile = '/profile';
+  static const family = '/family';
   static const privacy = '/privacy';
   static const privacyNotice = '/privacy-notice';
   static const notifications = '/notifications';

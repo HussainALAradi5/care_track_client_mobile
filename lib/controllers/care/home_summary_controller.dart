@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../guardians/acting_controller.dart';
 import '../../dtos/common/page_request.dart';
 import '../../enums/care/appointment_status.dart';
 import '../../enums/care/booking_status.dart';
@@ -9,6 +10,7 @@ import 'patient_context_controller.dart';
 
 /// Counts are exact server totals (one-row pages); the next visit is the soonest open one.
 final homeSummaryProvider = FutureProvider<HomeSummary>((ref) async {
+  ref.watch(carePatientIdProvider);
   final hospital = ref.watch(selectedHospitalProvider);
   if (hospital == null) return const HomeSummary(openRequests: 0, upcoming: 0, completed: 0, next: null);
   final bookings = ref.read(bookingServiceProvider);

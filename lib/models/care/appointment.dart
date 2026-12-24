@@ -17,6 +17,7 @@ class Appointment {
     required this.version,
     this.patientId = '',
     this.patientName = '',
+    this.patientDateOfBirth,
     this.clinicianName = '',
     this.hospitalName = '',
     this.clinicianType,
@@ -44,6 +45,7 @@ class Appointment {
   final int version;
   final String patientId;
   final String patientName;
+  final DateTime? patientDateOfBirth;
   final String clinicianName;
   final String hospitalName;
   final UserType? clinicianType;
@@ -77,6 +79,7 @@ class Appointment {
     version: (json['version'] as num).toInt(),
     patientId: json['patientId'] as String? ?? '',
     patientName: json['patientName'] as String? ?? '',
+    patientDateOfBirth: _optionalDate(json['patientDateOfBirth']),
     clinicianName: json['clinicianName'] as String? ?? '',
     hospitalName: json['hospitalName'] as String? ?? '',
     clinicianType: json['clinicianType'] == null ? null : UserType.fromWire(json['clinicianType'] as String),

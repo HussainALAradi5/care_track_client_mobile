@@ -65,6 +65,13 @@ void main() {
       if (r.path == '/chat/hospitals/h1/contacts') {
         return pageJson([
           {'userId': 'u9', 'name': 'Sara Staff', 'kind': 'STAFF'},
+          {
+            'userId': 'g1',
+            'name': 'Mona Parent',
+            'kind': 'PATIENT_CARE',
+            'patientId': 'p7',
+            'patientName': 'Sara Child',
+          },
         ]);
       }
       if (r.path == '/chat/conversations' && r.method == 'POST') return conversationJson('c1');
@@ -76,10 +83,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Search people').first, warnIfMissed: false);
     await tester.pumpAndSettle();
+    expect(find.text('Guardian of Sara Child'), findsOneWidget);
     await tester.tap(find.text('Sara Staff'));
     await tester.pumpAndSettle();
     final start = s.server.requests.firstWhere((r) => r.method == 'POST' && r.path == '/chat/conversations');
-    expect(start.data, {'hospitalId': 'h1', 'kind': 'STAFF', 'targetUserId': 'u9'});
+    expect(start.data, {'hospitalId': 'h1', 'kind': 'STAFF', 'targetUserId': 'u9', 'patientId': null});
   });
 
   testWidgets('a refused start says why', (tester) async {

@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../guardians/person_switch.dart';
+import '../guardians/acting_controller.dart';
+import '../../services/guardians/guardianship_service.dart';
+import '../../services/guardians/family_service.dart';
 import '../../services/accounting/accounting_service.dart';
 import '../../services/facilities/hospital_service.dart';
 import '../../services/facilities/public_catalog_service.dart';
@@ -50,9 +54,17 @@ final authServiceProvider = Provider<AuthService>(
   (ref) => AuthService(const FlutterAppAuth(), TokenStorage(const FlutterSecureStorage())),
 );
 
-final apiClientProvider = Provider<ApiClient>((ref) => ApiClient(ref.watch(authServiceProvider)));
+final apiClientProvider = Provider<ApiClient>(
+  (ref) => ApiClient(
+    ref.watch(authServiceProvider),
+    actingFor: () => ref.read(childInCareProvider)?.id,
+    onActingRefused: () => ref.read(personSwitchProvider.notifier).refused(),
+  ),
+);
 
 final sessionServiceProvider = Provider((ref) => SessionService(ref.watch(apiClientProvider)));
+final familyServiceProvider = Provider((ref) => FamilyService(ref.watch(apiClientProvider)));
+final guardianshipServiceProvider = Provider((ref) => GuardianshipService(ref.watch(apiClientProvider)));
 final signUpServiceProvider = Provider((ref) => SignUpService(ref.watch(apiClientProvider)));
 final publicCatalogServiceProvider = Provider((ref) => PublicCatalogService(ref.watch(apiClientProvider)));
 final hospitalServiceProvider = Provider((ref) => HospitalService(ref.watch(apiClientProvider)));

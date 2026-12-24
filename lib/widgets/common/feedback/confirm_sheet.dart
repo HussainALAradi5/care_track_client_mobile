@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/texts/common_texts.dart';
 import '../../../models/ui/confirm_config.dart';
 
 /// Bottom sheet asking "are you sure?"; resolves true only when confirmed.
@@ -27,7 +26,7 @@ Future<bool> showConfirmSheet(BuildContext context, ConfirmConfig config) async 
                 child: Text(config.confirmLabel),
               ),
               const SizedBox(height: 8),
-              TextButton(onPressed: () => Navigator.pop(context, false), child: const Text(CommonTexts.keep)),
+              TextButton(onPressed: () => Navigator.pop(context, false), child: Text(config.keepLabel)),
             ],
           ),
         ),

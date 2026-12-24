@@ -61,6 +61,9 @@ class SignUpFormController extends Notifier<SignUpDraft> {
     };
   }
 
+  /// The server kept nothing: a parent or guardian adds this person.
+  void markUnderAge() => state = state.copyWith(isUnderAge: true);
+
   /// Sends the form; a missing or invalid field marks the hints and throws a sentence to show.
   Future<SessionUser> submit() async {
     state = state.copyWith(tried: true);
@@ -79,7 +82,7 @@ class SignUpFormController extends Notifier<SignUpDraft> {
             residenceAddressLine: draft.address.trim(),
             hospitalId: draft.hospital!.id,
             phoneNumber: phone.isEmpty ? null : phone,
-            dateOfBirth: draft.dateOfBirth,
+            dateOfBirth: draft.dateOfBirth!,
           ),
         );
   }

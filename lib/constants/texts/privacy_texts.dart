@@ -5,6 +5,7 @@ class PrivacyTexts {
   const PrivacyTexts._();
 
   static const title = 'My data';
+  static String titleOf(String name) => 'Data of $name';
   static const profileTitle = 'Privacy';
   static const profileBody = 'See how your data is used, save a copy, or ask for a correction.';
 

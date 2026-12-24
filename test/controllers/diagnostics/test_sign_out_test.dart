@@ -6,15 +6,19 @@ import 'package:care_track_client_mobile/controllers/diagnostics/test_review_not
 import 'package:care_track_client_mobile/services/api/api_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/api_harness.dart';
 import '../../support/test_order_json.dart';
 
 void main() {
   test('signing out forgets the tests being ordered, the note and the results', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
     final server = FakeServer((_) => pageOf([myTestJson()]));
     final c = ProviderContainer.test(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
         apiClientProvider.overrideWithValue(ApiClient(FakeTokens(), dio: dioFor(server))),
         authControllerProvider.overrideWith(() => FixedAuth(doctor)),
       ],
