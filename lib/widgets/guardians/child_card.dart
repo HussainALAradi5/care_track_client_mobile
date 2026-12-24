@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../constants/direction_icons.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/guardian_styles.dart';
 import '../../constants/texts/family_texts.dart';
@@ -78,7 +79,7 @@ class ChildCard extends StatelessWidget {
                   if (child.isConfirmed) ...[
                     AppButton(
                       label: isOpen ? FamilyTexts.openNow : FamilyTexts.open,
-                      icon: Icons.login_rounded,
+                      icon: DirectionIcons.signIn,
                       onPressed: isOpen ? null : onOpen,
                     ),
                     AppButton(

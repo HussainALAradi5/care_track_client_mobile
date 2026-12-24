@@ -16,24 +16,24 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text(ProfileTexts.title)),
+    appBar: AppBar(title: Text(ProfileTexts.title)),
     body: ListView(
       padding: AppSpacing.page,
-      children: const [
+      children: [
         Text(ProfileTexts.subtitle),
-        SizedBox(height: AppSpacing.medium),
-        ProfileHeader(),
-        SizedBox(height: AppSpacing.medium),
-        LicenceSection(),
-        PlacesSection(),
-        SizedBox(height: AppSpacing.medium),
-        PreferencesSection(),
-        SizedBox(height: AppSpacing.medium),
-        NotificationPreferencesSection(),
-        SizedBox(height: AppSpacing.medium),
-        SecuritySection(),
-        SizedBox(height: AppSpacing.medium),
-        PrivacySection(),
+        const SizedBox(height: AppSpacing.medium),
+        const ProfileHeader(),
+        const SizedBox(height: AppSpacing.medium),
+        const LicenceSection(),
+        const PlacesSection(),
+        const SizedBox(height: AppSpacing.medium),
+        const PreferencesSection(),
+        const SizedBox(height: AppSpacing.medium),
+        const NotificationPreferencesSection(),
+        const SizedBox(height: AppSpacing.medium),
+        const SecuritySection(),
+        const SizedBox(height: AppSpacing.medium),
+        const PrivacySection(),
       ],
     ),
   );

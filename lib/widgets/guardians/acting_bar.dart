@@ -36,7 +36,7 @@ class ActingBar extends ConsumerWidget {
             ),
             TextButton(
               onPressed: () => ref.read(personSwitchProvider.notifier).switchTo(null),
-              child: const Text(FamilyTexts.backToMe),
+              child: Text(FamilyTexts.backToMe),
             ),
           ],
         ),

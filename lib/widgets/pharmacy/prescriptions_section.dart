@@ -35,7 +35,7 @@ class PrescriptionsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = visit.session;
     if (session == null || !session.isFinished) {
-      return const SectionCard(
+      return SectionCard(
         title: PrescriptionTexts.title,
         icon: Icons.medication_rounded,
         children: [Text(PrescriptionTexts.visitNotFinished)],
@@ -68,7 +68,7 @@ class PrescriptionsSection extends ConsumerWidget {
           FilledButton.tonalIcon(
             onPressed: () => openPrescribeForm(context, appointmentId: appointmentId, patientId: visit.patientId),
             icon: const Icon(Icons.add_rounded),
-            label: const Text(PrescriptionTexts.prescribe),
+            label: Text(PrescriptionTexts.prescribe),
           ),
         ],
       ],

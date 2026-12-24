@@ -29,7 +29,7 @@ class TestOrderController extends AsyncNotifier<TestOrder> {
   /// changed before the next try.
   Future<void> review(TestOrder read, String note) async {
     final version = read.latest?.version;
-    if (version == null) throw const UserFacingError(CommonTexts.genericError);
+    if (version == null) throw UserFacingError(CommonTexts.genericError);
     final notes = ref.read(testReviewNoteProvider(key.orderId).notifier);
     final request = ReviewResultRequest(version: version, note: note);
     final reviewed = await reloadingWhenRefused(() => _send(request), () async {
@@ -48,7 +48,7 @@ class TestOrderController extends AsyncNotifier<TestOrder> {
       return await ref.read(testOrderServiceProvider).review(key.hospitalId, key.orderId, request);
     } catch (error) {
       if (apiErrorCodeOf(error) != ErrorCodes.versionConflict) rethrow;
-      throw const UserFacingError(TestTexts.correctedMeanwhile);
+      throw UserFacingError(TestTexts.correctedMeanwhile);
     }
   }
 

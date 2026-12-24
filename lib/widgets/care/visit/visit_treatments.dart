@@ -72,13 +72,13 @@ class VisitTreatments extends ConsumerWidget {
                 FilledButton.tonalIcon(
                   onPressed: () => _add(context),
                   icon: const Icon(Icons.add_rounded),
-                  label: const Text(VisitTexts.addTreatment),
+                  label: Text(VisitTexts.addTreatment),
                 ),
               if (canHandOver)
                 OutlinedButton.icon(
                   onPressed: () => _handOver(context),
                   icon: const Icon(Icons.swap_horiz_rounded),
-                  label: const Text(VisitTexts.handOver),
+                  label: Text(VisitTexts.handOver),
                 ),
             ],
           ),

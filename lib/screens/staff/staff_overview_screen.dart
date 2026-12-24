@@ -32,7 +32,7 @@ class StaffOverviewScreen extends ConsumerWidget {
           value: staff,
           onRetry: () => ref.invalidate(staffContextProvider),
           data: (value) => value.hospital == null
-              ? const EmptyState(
+              ? EmptyState(
                   icon: Icons.badge_rounded,
                   title: StaffTexts.noStaffHospital,
                   hint: StaffTexts.noStaffHospitalHint,

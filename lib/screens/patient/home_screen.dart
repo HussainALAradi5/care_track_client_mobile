@@ -88,7 +88,7 @@ class HomeScreen extends ConsumerWidget {
                 hint: HomeTexts.noNextVisitHint,
                 action: FilledButton.tonal(
                   onPressed: () => context.go(RoutePaths.book),
-                  child: const Text(BookingTexts.bookNow),
+                  child: Text(BookingTexts.bookNow),
                 ),
               )
             else ...[

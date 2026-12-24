@@ -1,22 +1,24 @@
+import '../../l10n/texts.dart';
+
 class AppointmentTexts {
   const AppointmentTexts._();
 
-  static const listTitle = 'Appointments';
-  static const empty = 'No appointments yet.';
-  static const emptyHint = 'When the hospital confirms a request, it becomes an appointment.';
-  static const cancel = 'Cancel';
-  static const cancelTitle = 'Cancel this appointment?';
-  static const cancelBody = 'Tell the hospital why, so they can offer the time to someone else.';
-  static const cancelConfirm = 'Cancel appointment';
-  static const cancelReason = 'Reason';
-  static const cancelled = 'Appointment cancelled.';
-  static const cancelWindow = 'Free cancellation';
-  static const cancelWindowClosed = 'Cancellation closed';
-  static const stepRequested = 'Requested';
-  static const stepConfirmed = 'Confirmed';
-  static const stepCheckedIn = 'Checked in';
-  static const stepCompleted = 'Visit completed';
-  static const stepCancelled = 'Cancelled';
-  static const stepMissed = 'Missed';
-  static const stepNotSeen = 'Not seen';
+  static String get listTitle => texts.appointmentListTitle;
+  static String get empty => texts.appointmentEmpty;
+  static String get emptyHint => texts.appointmentEmptyHint;
+  static String get cancel => texts.appointmentCancel;
+  static String get cancelTitle => texts.appointmentCancelTitle;
+  static String get cancelBody => texts.appointmentCancelBody;
+  static String get cancelConfirm => texts.appointmentCancelConfirm;
+  static String get cancelReason => texts.appointmentCancelReason;
+  static String get cancelled => texts.appointmentCancelled;
+  static String get cancelWindow => texts.appointmentCancelWindow;
+  static String get cancelWindowClosed => texts.appointmentCancelWindowClosed;
+  static String get stepRequested => texts.appointmentStepRequested;
+  static String get stepConfirmed => texts.appointmentStepConfirmed;
+  static String get stepCheckedIn => texts.appointmentStepCheckedIn;
+  static String get stepCompleted => texts.appointmentStepCompleted;
+  static String get stepCancelled => texts.appointmentStepCancelled;
+  static String get stepMissed => texts.appointmentStepMissed;
+  static String get stepNotSeen => texts.appointmentStepNotSeen;
 }

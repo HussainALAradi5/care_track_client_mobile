@@ -1,21 +1,23 @@
+import '../../l10n/texts.dart';
+
 /// Text of the My profile screen and the account menu.
 class ProfileTexts {
   const ProfileTexts._();
 
-  static const viewProfile = 'My profile';
-  static const title = 'My profile';
-  static const subtitle = 'Your CareTrack account, where you are registered, and your preferences.';
-  static const username = 'Username';
-  static const email = 'Email';
-  static const accountType = 'Account type';
-  static const hospitalsTitle = 'Where you are registered';
-  static const organizationsTitle = 'Organizations you work for';
-  static const noPlaces = 'You are not registered at a hospital yet.';
-  static const preferencesTitle = 'Preferences';
-  static const theme = 'Light or dark theme';
-  static const themeHint = 'Your choice is kept on this device.';
-  static const securityTitle = 'Sign-in and security';
-  static const securityBody = 'Change your password, email or phone number in your CareTrack sign-in account.';
-  static const copyLink = 'Copy the sign-in account link';
-  static const linkCopied = 'Link copied. Open it in your browser.';
+  static String get viewProfile => texts.profileViewProfile;
+  static String get title => texts.profileTitle;
+  static String get subtitle => texts.profileSubtitle;
+  static String get username => texts.profileUsername;
+  static String get email => texts.profileEmail;
+  static String get accountType => texts.profileAccountType;
+  static String get hospitalsTitle => texts.profileHospitalsTitle;
+  static String get organizationsTitle => texts.profileOrganizationsTitle;
+  static String get noPlaces => texts.profileNoPlaces;
+  static String get preferencesTitle => texts.profilePreferencesTitle;
+  static String get theme => texts.profileTheme;
+  static String get themeHint => texts.profileThemeHint;
+  static String get securityTitle => texts.profileSecurityTitle;
+  static String get securityBody => texts.profileSecurityBody;
+  static String get copyLink => texts.profileCopyLink;
+  static String get linkCopied => texts.profileLinkCopied;
 }

@@ -22,7 +22,7 @@ class PlacesSection extends ConsumerWidget {
           skeletonRows: 1,
           onRetry: () => ref.invalidate(patientContextProvider),
           data: (places) => places.isEmpty
-              ? const Text(ProfileTexts.noPlaces)
+              ? Text(ProfileTexts.noPlaces)
               : Column(
                   children: [
                     for (final place in places)

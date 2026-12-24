@@ -26,7 +26,7 @@ class PayslipDetailScreen extends ConsumerWidget {
         PageHeading(title: monthPeriod(p.year, p.month), subtitle: p.hospitalName),
         const SizedBox(height: AppSpacing.small),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: StatusChip(status: PayrollStyles.run[p.status]!),
         ),
         const SizedBox(height: AppSpacing.medium),

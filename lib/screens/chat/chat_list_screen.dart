@@ -22,7 +22,7 @@ class ChatListScreen extends ConsumerWidget {
     ref.watch(chatLiveProvider);
     final controller = ref.read(chatConversationsProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: const Text(ChatTexts.title)),
+      appBar: AppBar(title: Text(ChatTexts.title)),
       floatingActionButton: FloatingActionButton(
         tooltip: ChatTexts.newConversation,
         onPressed: () => context.push(RoutePaths.chatNew),
@@ -35,9 +35,7 @@ class ChatListScreen extends ConsumerWidget {
           onRetry: controller.refresh,
           data: (paged) => paged.items.isEmpty
               ? ListView(
-                  children: const [
-                    EmptyState(icon: Icons.forum_outlined, title: ChatTexts.empty, hint: ChatTexts.emptyHint),
-                  ],
+                  children: [EmptyState(icon: Icons.forum_outlined, title: ChatTexts.empty, hint: ChatTexts.emptyHint)],
                 )
               : ListView.builder(
                   padding: const EdgeInsets.all(12),
@@ -45,7 +43,7 @@ class ChatListScreen extends ConsumerWidget {
                   itemBuilder: (_, index) => index == paged.items.length
                       ? TextButton(
                           onPressed: paged.loadingMore ? null : controller.loadMore,
-                          child: const Text(CommonTexts.loadMore),
+                          child: Text(CommonTexts.loadMore),
                         )
                       : ConversationTile(
                           conversation: paged.items[index],

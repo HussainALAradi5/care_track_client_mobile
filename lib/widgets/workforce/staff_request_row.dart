@@ -44,7 +44,7 @@ class StaffRequestRow extends StatelessWidget {
             if (r.canCancel) ...[
               const SizedBox(height: 8),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: AppButton(label: StaffRequestTexts.cancel, variant: ButtonVariant.text, onPressed: onCancel),
               ),
             ],

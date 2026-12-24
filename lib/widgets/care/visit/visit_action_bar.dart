@@ -67,10 +67,10 @@ class VisitActionBar extends ConsumerWidget {
     final prescribed = actions.prescribe ? ref.watch(visitPrescriptionsProvider(visit.session!.id)).value : null;
     final nothingPrescribed = prescribed != null && prescribed.isLoaded && prescribed.items.isEmpty;
     final children = switch (step) {
-      VisitStep.notArrived => const [Text(VisitTexts.patientNotArrived, textAlign: TextAlign.center)],
+      VisitStep.notArrived => [Text(VisitTexts.patientNotArrived, textAlign: TextAlign.center)],
       VisitStep.enterRoom when actions.start && rooms != null => [
         if (next == null)
-          const Text(VisitTexts.noRoom, textAlign: TextAlign.center)
+          Text(VisitTexts.noRoom, textAlign: TextAlign.center)
         else ...[
           if (!next.clockedIn) ...[
             Text(messageForCode(ErrorCodes.staffClockInRequired), textAlign: TextAlign.center),
@@ -100,14 +100,14 @@ class VisitActionBar extends ConsumerWidget {
         FilledButton.icon(
           onPressed: () => _finish(context),
           icon: const Icon(Icons.task_alt_rounded),
-          label: const Text(VisitTexts.finish),
+          label: Text(VisitTexts.finish),
         ),
       ],
       VisitStep.finished when nothingPrescribed => [
         FilledButton.icon(
           onPressed: () => openPrescribeForm(context, appointmentId: appointmentId, patientId: visit.patientId),
           icon: const Icon(Icons.medication_rounded),
-          label: const Text(PrescriptionTexts.prescribe),
+          label: Text(PrescriptionTexts.prescribe),
         ),
       ],
       _ => const <Widget>[],

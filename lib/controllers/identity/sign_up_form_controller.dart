@@ -68,7 +68,7 @@ class SignUpFormController extends Notifier<SignUpDraft> {
   Future<SessionUser> submit() async {
     state = state.copyWith(tried: true);
     final draft = state;
-    if (!draft.isComplete || !isValidOptionalPhone(draft.phone)) throw const UserFacingError(SignUpTexts.missing);
+    if (!draft.isComplete || !isValidOptionalPhone(draft.phone)) throw UserFacingError(SignUpTexts.missing);
     final phone = draft.phone.trim();
     return ref
         .read(signUpServiceProvider)

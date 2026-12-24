@@ -22,7 +22,7 @@ class DepartmentScreen extends ConsumerWidget {
         value: ref.watch(myDepartmentsProvider),
         onRetry: () => ref.invalidate(myDepartmentsProvider),
         data: (departments) => departments.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.account_tree_rounded,
                 title: TeamTexts.departmentEmpty,
                 hint: TeamTexts.departmentEmptyHint,

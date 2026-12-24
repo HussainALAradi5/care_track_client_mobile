@@ -1,56 +1,58 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
 import '../../enums/identity/presence_verification_method.dart';
 
 /// Text of the staff screens: the booking queue, the appointments desk and the staff overview.
 class StaffTexts {
   const StaffTexts._();
 
-  static const navQueue = 'Queue';
-  static const navDesk = 'Desk';
-  static const navShifts = 'Shifts';
-  static const navMore = 'More';
+  static String get navQueue => texts.staffNavQueue;
+  static String get navDesk => texts.staffNavDesk;
+  static String get navShifts => texts.staffNavShifts;
+  static String get navMore => texts.staffNavMore;
 
-  static const queueTitle = 'Booking queue';
-  static const queueSubtitle = 'Requests waiting for a decision, oldest first.';
-  static const queueEmpty = 'No requests are waiting.';
-  static const queueEmptyHint = 'New booking requests from patients show up here.';
-  static const confirm = 'Confirm';
-  static const confirmed = 'Request confirmed. The patient now has an appointment.';
-  static const reject = 'Decline';
-  static const rejectTitle = 'Decline this request?';
-  static const rejectBody = 'The patient sees your reason and can book another time.';
-  static const rejectReason = 'Reason for the patient';
-  static const rejected = 'Request declined.';
-  static String withClinician(String clinician) => 'with $clinician';
+  static String get queueTitle => texts.staffQueueTitle;
+  static String get queueSubtitle => texts.staffQueueSubtitle;
+  static String get queueEmpty => texts.staffQueueEmpty;
+  static String get queueEmptyHint => texts.staffQueueEmptyHint;
+  static String get confirm => texts.staffConfirm;
+  static String get confirmed => texts.staffConfirmed;
+  static String get reject => texts.staffReject;
+  static String get rejectTitle => texts.staffRejectTitle;
+  static String get rejectBody => texts.staffRejectBody;
+  static String get rejectReason => texts.staffRejectReason;
+  static String get rejected => texts.staffRejected;
+  static String withClinician(String clinician) => texts.staffWithClinician(isolate(clinician));
 
-  static const deskTitle = 'Appointments desk';
-  static const deskSubtitle = 'Check patients in, and close visits that did not happen.';
-  static const deskEmpty = 'Nothing here right now.';
-  static const deskEmptyHint = 'Confirmed appointments show up here.';
-  static const waitingToArrive = 'Waiting to arrive';
-  static const checkedInTab = 'Checked in';
-  static const checkIn = 'Check in';
-  static const checkInTitle = 'How was the identity checked?';
-  static const checkedIn = 'Patient checked in.';
-  static const noShow = 'Did not arrive';
-  static const noShowTitle = 'Record that the patient did not arrive?';
-  static const noShowBody = 'The visit closes as missed and the patient sees your note.';
-  static const noShowReason = 'Note';
-  static const noShowDone = 'Recorded as missed.';
-  static const notSeen = 'Not seen';
-  static const notSeenTitle = 'Close this visit as not seen?';
-  static const notSeenBody = 'The patient was checked in but the consultation never started.';
-  static const notSeenReason = 'Reason';
-  static const notSeenDone = 'Visit closed as not seen.';
+  static String get deskTitle => texts.staffDeskTitle;
+  static String get deskSubtitle => texts.staffDeskSubtitle;
+  static String get deskEmpty => texts.staffDeskEmpty;
+  static String get deskEmptyHint => texts.staffDeskEmptyHint;
+  static String get waitingToArrive => texts.staffWaitingToArrive;
+  static String get checkedInTab => texts.staffCheckedInTab;
+  static String get checkIn => texts.staffCheckIn;
+  static String get checkInTitle => texts.staffCheckInTitle;
+  static String get checkedIn => texts.staffCheckedIn;
+  static String get noShow => texts.staffNoShow;
+  static String get noShowTitle => texts.staffNoShowTitle;
+  static String get noShowBody => texts.staffNoShowBody;
+  static String get noShowReason => texts.staffNoShowReason;
+  static String get noShowDone => texts.staffNoShowDone;
+  static String get notSeen => texts.staffNotSeen;
+  static String get notSeenTitle => texts.staffNotSeenTitle;
+  static String get notSeenBody => texts.staffNotSeenBody;
+  static String get notSeenReason => texts.staffNotSeenReason;
+  static String get notSeenDone => texts.staffNotSeenDone;
 
-  static const verification = {
-    PresenceVerificationMethod.idCard: 'ID card',
-    PresenceVerificationMethod.passport: 'Passport',
-    PresenceVerificationMethod.hospitalRecord: 'Hospital record',
+  static Map<PresenceVerificationMethod, String> get verification => {
+    PresenceVerificationMethod.idCard: texts.staffVerificationIdCard,
+    PresenceVerificationMethod.passport: texts.staffVerificationPassport,
+    PresenceVerificationMethod.hospitalRecord: texts.staffVerificationHospitalRecord,
   };
 
-  static const overviewTitle = 'Staff';
-  static const noStaffHospital = 'You do not work at a hospital in CareTrack yet.';
-  static const noStaffHospitalHint = 'Ask your administrator to give you a role at your hospital.';
-  static const lockedTitle = 'This screen is not open to you here.';
-  static const lockedHint = 'Pick another hospital, or ask your administrator for access.';
+  static String get overviewTitle => texts.staffOverviewTitle;
+  static String get noStaffHospital => texts.staffNoStaffHospital;
+  static String get noStaffHospitalHint => texts.staffNoStaffHospitalHint;
+  static String get lockedTitle => texts.staffLockedTitle;
+  static String get lockedHint => texts.staffLockedHint;
 }

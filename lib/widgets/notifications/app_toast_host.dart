@@ -22,7 +22,7 @@ class AppToastHost extends ConsumerWidget {
     final toasts = ref.read(appToastProvider.notifier);
     final root = router.routerDelegate.navigatorKey.currentState;
     if (root != null && !await closeOverlays(root)) {
-      toasts.show(const AppToast(message: NotificationTexts.stillSending));
+      toasts.show(AppToast(message: NotificationTexts.stillSending));
       return;
     }
     final path = await opener.open(toast.notification!);

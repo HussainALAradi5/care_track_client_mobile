@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../utilities/text/isolate.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../models/ui/status_style.dart';
 import '../../common/status/status_chip.dart';
@@ -34,7 +35,7 @@ class RecordCard extends StatelessWidget {
             Text(meta, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             for (final line in lines) ...[
               const SizedBox(height: AppSpacing.tiny),
-              Text(line, style: theme.textTheme.bodyMedium),
+              Text(isolate(line), style: theme.textTheme.bodyMedium),
             ],
           ],
         ),

@@ -83,10 +83,10 @@ class _AddChildSheetState extends ConsumerState<AddChildSheet> {
             controller: _name,
             maxLength: FamilyRules.nameMax,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: FamilyTexts.childName,
               helperText: FamilyTexts.childNameHint,
-              prefixIcon: Icon(GuardianStyles.child),
+              prefixIcon: const Icon(GuardianStyles.child),
             ),
             onChanged: (_) => setState(() {}),
           ),

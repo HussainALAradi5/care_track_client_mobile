@@ -66,7 +66,7 @@ class TestOrderDraftController extends Notifier<TestOrderDraft> {
   Future<void> send(TestOrderDraft confirmed) async {
     final hospitalId = ref.read(visitHospitalIdProvider);
     final session = ref.read(visitProvider(appointmentId)).value?.session;
-    if (hospitalId == null || session == null) throw const UserFacingError(CommonTexts.genericError);
+    if (hospitalId == null || session == null) throw UserFacingError(CommonTexts.genericError);
     final request = OrderTestsRequest(
       tests: [for (final item in confirmed.items) item.toRequest()],
       question: confirmed.question,
@@ -94,9 +94,9 @@ class TestOrderDraftController extends Notifier<TestOrderDraft> {
       switch (apiErrorCodeOf(error)) {
         case ErrorCodes.idempotencyConflict:
           if (ref.mounted && state.requestKey == key) state = state.copyWith(keySpent: true);
-          throw const UserFacingError(TestTexts.alreadySaved);
+          throw UserFacingError(TestTexts.alreadySaved);
         case ErrorCodes.sessionStateInvalid:
-          throw const UserFacingError(TestTexts.visitNotReady);
+          throw UserFacingError(TestTexts.visitNotReady);
         default:
           rethrow;
       }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utilities/text/isolate.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/texts/chat_texts.dart';
 
@@ -12,6 +13,6 @@ class TypingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.medium, vertical: AppSpacing.tiny),
-    child: Text('${names.join(', ')} ${ChatTexts.typing}', style: Theme.of(context).textTheme.bodySmall),
+    child: Text('${names.join(listSeparator)} ${ChatTexts.typing}', style: Theme.of(context).textTheme.bodySmall),
   );
 }

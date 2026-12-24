@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../utilities/text/isolate.dart';
 import '../../../constants/app_spacing.dart';
 
 /// A small label over its value, for the facts of a visit.
@@ -18,7 +19,7 @@ class DetailLine extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          Text(value, style: theme.textTheme.bodyLarge),
+          Text(isolate(value), style: theme.textTheme.bodyLarge),
         ],
       ),
     );

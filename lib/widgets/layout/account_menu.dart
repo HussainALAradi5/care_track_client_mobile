@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../constants/direction_icons.dart';
 import '../../enums/identity/care_state.dart';
 import '../../controllers/guardians/acting_controller.dart';
 import '../../constants/texts/family_texts.dart';
@@ -54,7 +55,7 @@ class AccountMenu extends ConsumerWidget {
             PopupMenuItem<void>(enabled: false, child: Text(user?.name ?? '')),
             PopupMenuItem<void>(
               onTap: () => context.push(RoutePaths.profile),
-              child: const ListTile(leading: Icon(Icons.person_rounded), title: Text(ProfileTexts.viewProfile)),
+              child: ListTile(leading: const Icon(Icons.person_rounded), title: Text(ProfileTexts.viewProfile)),
             ),
             if (user?.userType.isStaff ?? false)
               PopupMenuItem<void>(
@@ -67,27 +68,27 @@ class AccountMenu extends ConsumerWidget {
             if (isPatientSide && user.careState == CareState.ready)
               PopupMenuItem<void>(
                 onTap: () => context.push(RoutePaths.family),
-                child: const ListTile(leading: Icon(GuardianStyles.family), title: Text(FamilyTexts.title)),
+                child: ListTile(leading: const Icon(GuardianStyles.family), title: Text(FamilyTexts.title)),
               ),
             if (!isActing)
               PopupMenuItem<void>(
                 onTap: () => context.push(RoutePaths.hospitals),
-                child: const ListTile(
-                  leading: Icon(Icons.local_hospital_rounded),
+                child: ListTile(
+                  leading: const Icon(Icons.local_hospital_rounded),
                   title: Text(CareModeTexts.hospitals),
                 ),
               ),
             PopupMenuItem<void>(
               onTap: () => showPickerStyleSheet(context),
-              child: const ListTile(leading: Icon(Icons.event_rounded), title: Text(PickerTexts.pickerStyle)),
+              child: ListTile(leading: const Icon(Icons.event_rounded), title: Text(PickerTexts.pickerStyle)),
             ),
             PopupMenuItem<void>(
               onTap: () => ref.read(authControllerProvider.notifier).signOut(),
-              child: const ListTile(leading: Icon(Icons.logout_rounded), title: Text(CommonTexts.signOut)),
+              child: ListTile(leading: const Icon(DirectionIcons.signOut), title: Text(CommonTexts.signOut)),
             ),
           ],
           child: Padding(
-            padding: const EdgeInsets.only(right: 12, left: 4),
+            padding: const EdgeInsetsDirectional.only(end: 12, start: 4),
             child: CircleAvatar(
               radius: 18,
               backgroundColor: scheme.primary,

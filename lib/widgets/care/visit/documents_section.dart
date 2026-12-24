@@ -28,7 +28,7 @@ class DocumentsSection extends ConsumerWidget {
       icon: Icons.folder_open_rounded,
       children: [
         if (!arrived || hospitalId == null)
-          const Text(DocumentTexts.notArrived)
+          Text(DocumentTexts.notArrived)
         else
           AsyncBody(
             value: ref.watch(visitDocumentsProvider(appointmentId)),
@@ -37,7 +37,7 @@ class DocumentsSection extends ConsumerWidget {
             data: (documents) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (documents.isEmpty) const Text(DocumentTexts.noDocuments),
+                if (documents.isEmpty) Text(DocumentTexts.noDocuments),
                 for (final d in documents)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.small),

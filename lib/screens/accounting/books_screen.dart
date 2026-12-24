@@ -31,7 +31,7 @@ class BooksScreen extends ConsumerWidget {
           value: ref.watch(monthSummaryProvider),
           onRetry: () => ref.invalidate(monthSummaryProvider),
           data: (summary) => summary == null
-              ? const EmptyState(
+              ? EmptyState(
                   icon: Icons.menu_book_rounded,
                   title: AccountingTexts.notSetUp,
                   hint: AccountingTexts.notSetUpHint,

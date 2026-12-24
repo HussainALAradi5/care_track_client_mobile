@@ -1,78 +1,71 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
+
 /// Text of My family, of acting for a child, and of the check before somebody uses the app for their own care.
 class FamilyTexts {
   const FamilyTexts._();
 
-  static const title = 'My family';
-  static const subtitle = 'Look after the care of your children, and say whom the hospital can call.';
-  static String forPerson(String name) => 'For: $name';
-  static const me = 'Me';
-  static const whoTitle = 'Who are these pages for?';
-  static String actingFor(String name, String age) => 'You are looking after $name, $age';
-  static const backToMe = 'Back to me';
-  static String careOf(String name) => 'Care of $name';
-  static const childrenTitle = 'Children';
-  static const add = 'Add a child';
-  static const addHospital = 'Add a hospital';
-  static const open = 'Open';
-  static const openNow = 'Open now';
-  static const stop = 'Stop looking after';
-  static const withdraw = 'Withdraw';
-  static const stopTitle = 'Stop looking after this child?';
-  static String stopMessage(String name, String hospital) =>
-      'You will no longer see the care of $name at $hospital. To come back, the hospital has to check your papers again.';
-  static const withdrawTitle = 'Withdraw this request?';
-  static String withdrawMessage(String name) => 'The hospital will no longer check your request for $name.';
-  static const stopped = 'Done. You can add the child again any time.';
-  static const emptyTitle = 'No children yet';
-  static const emptyHint = 'Add a child to book and follow their care.';
-  static String waiting(String hospital) =>
-      'Bring your ID and the birth certificate or court paper to the reception of $hospital.';
-  static String askHospital(String hospital) => 'Ask $hospital if you have questions.';
-  static String until(String day) => 'You can look after this child until $day.';
-  static const accessEnded = 'You can no longer act for this child. These are your own pages.';
-  static const noHospitalHint = 'Add a hospital for this child in My family.';
+  static String get title => texts.familyTitle;
+  static String get subtitle => texts.familySubtitle;
+  static String forPerson(String name) => texts.familyForPerson(isolate(name));
+  static String get me => texts.familyMe;
+  static String get whoTitle => texts.familyWhoTitle;
+  static String actingFor(String name, String age) => texts.familyActingFor(isolate(name), isolate(age));
+  static String get backToMe => texts.familyBackToMe;
+  static String careOf(String name) => texts.familyCareOf(isolate(name));
+  static String get childrenTitle => texts.familyChildrenTitle;
+  static String get add => texts.familyAdd;
+  static String get addHospital => texts.familyAddHospital;
+  static String get open => texts.familyOpen;
+  static String get openNow => texts.familyOpenNow;
+  static String get stop => texts.familyStop;
+  static String get withdraw => texts.familyWithdraw;
+  static String get stopTitle => texts.familyStopTitle;
+  static String stopMessage(String name, String hospital) => texts.familyStopMessage(isolate(name), isolate(hospital));
+  static String get withdrawTitle => texts.familyWithdrawTitle;
+  static String withdrawMessage(String name) => texts.familyWithdrawMessage(isolate(name));
+  static String get stopped => texts.familyStopped;
+  static String get emptyTitle => texts.familyEmptyTitle;
+  static String get emptyHint => texts.familyEmptyHint;
+  static String waiting(String hospital) => texts.familyWaiting(isolate(hospital));
+  static String askHospital(String hospital) => texts.familyAskHospital(isolate(hospital));
+  static String until(String day) => texts.familyUntil(isolate(day));
+  static String get accessEnded => texts.familyAccessEnded;
+  static String get noHospitalHint => texts.familyNoHospitalHint;
 
-  static const addLead =
-      'The hospital checks your ID and the birth certificate or court paper before you see anything.';
-  static String hospitalTitle(String name) => 'Add a hospital for $name';
-  static const childName = "Child's full name";
-  static const childNameHint = 'As on the birth certificate';
-  static const birthDate = 'Birth date';
-  static const gender = 'Gender';
-  static const relationship = 'You are the';
-  static const hospital = 'Hospital';
-  static const hospitalPlaceholder = 'Type to find a hospital';
-  static const send = 'Send request';
-  static String sent(String hospital) => 'Sent. Bring your papers to the reception of $hospital.';
+  static String get addLead => texts.familyAddLead;
+  static String hospitalTitle(String name) => texts.familyHospitalTitle(isolate(name));
+  static String get childName => texts.familyChildName;
+  static String get childNameHint => texts.familyChildNameHint;
+  static String get birthDate => texts.familyBirthDate;
+  static String get gender => texts.familyGender;
+  static String get relationship => texts.familyRelationship;
+  static String get hospital => texts.familyHospital;
+  static String get hospitalPlaceholder => texts.familyHospitalPlaceholder;
+  static String get send => texts.familySend;
+  static String sent(String hospital) => texts.familySent(isolate(hospital));
 
-  static const kinTitle = 'Next of kin';
-  static const kinLeadMe = 'Whom should the hospital call about you?';
-  static String kinLeadChild(String name) => 'Whom should the hospital call about $name?';
-  static const kinName = 'Name';
-  static const kinRelationship = 'Relationship';
-  static const kinRelationshipHint = 'For example brother or friend';
-  static const kinPhone = 'Mobile number';
-  static const kinPhoneHint = 'With the country code, for example +97333123456';
-  static const kinPhoneInvalid = 'Start with + and the country code, digits only.';
-  static const save = 'Save';
-  static const saved = 'Saved.';
+  static String get kinTitle => texts.familyKinTitle;
+  static String get kinLeadMe => texts.familyKinLeadMe;
+  static String kinLeadChild(String name) => texts.familyKinLeadChild(isolate(name));
+  static String get kinName => texts.familyKinName;
+  static String get kinRelationship => texts.familyKinRelationship;
+  static String get kinRelationshipHint => texts.familyKinRelationshipHint;
+  static String get kinPhone => texts.familyKinPhone;
+  static String get kinPhoneHint => texts.familyKinPhoneHint;
+  static String get kinPhoneInvalid => texts.familyKinPhoneInvalid;
+  static String get save => texts.familySave;
+  static String get saved => texts.familySaved;
 
-  static const birthTitle = 'When were you born?';
-  static const birthLead =
-      'We need your birth date before you use CareTrack for your own care. It can be entered once; afterwards only your '
-      'hospital can correct it.';
-  static const birthChoose = 'Choose your birth date';
-  static const birthSave = 'Save and continue';
-  static const birthConfirmTitle = 'Is this your birth date?';
-  static String birthConfirmMessage(String day) => 'You entered $day. You cannot change it yourself afterwards.';
-  static const birthConfirm = 'Yes, save it';
-  static const birthChange = 'No, change it';
-  static const underAgeTitle = 'A parent or guardian looks after your care here';
-  static String underAgeLead(int age) =>
-      'CareTrack is for people from $age years. Your parent or guardian can add you in their own account and bring '
-      "their papers to the hospital's reception.\n\nIs your birth date wrong? Ask the reception of your hospital to "
-      'correct it.';
-  static const underAgeSignUp =
-      'You are too young for your own account, and nothing was saved. Your parent or guardian can add you in their own '
-      "account and bring their papers to the hospital's reception.";
+  static String get birthTitle => texts.familyBirthTitle;
+  static String get birthLead => texts.familyBirthLead;
+  static String get birthChoose => texts.familyBirthChoose;
+  static String get birthSave => texts.familyBirthSave;
+  static String get birthConfirmTitle => texts.familyBirthConfirmTitle;
+  static String birthConfirmMessage(String day) => texts.familyBirthConfirmMessage(isolate(day));
+  static String get birthConfirm => texts.familyBirthConfirm;
+  static String get birthChange => texts.familyBirthChange;
+  static String get underAgeTitle => texts.familyUnderAgeTitle;
+  static String underAgeLead(int age) => texts.familyUnderAgeLead(age);
+  static String get underAgeSignUp => texts.familyUnderAgeSignUp;
 }

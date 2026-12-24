@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../constants/direction_icons.dart';
 import '../../widgets/common/feedback/empty_state.dart';
 import '../../utilities/http/error_message.dart';
 import '../../models/identity/session_user.dart';
@@ -45,7 +46,7 @@ class SignUpScreen extends ConsumerWidget {
     final email = ref.read(authServiceProvider).email;
     if (ref.watch(signUpFormProvider.select((draft) => draft.isUnderAge))) {
       return Scaffold(
-        appBar: AppBar(title: const Text(SignUpTexts.title)),
+        appBar: AppBar(title: Text(SignUpTexts.title)),
         body: SafeArea(
           child: ListView(
             padding: AppSpacing.page,
@@ -56,7 +57,7 @@ class SignUpScreen extends ConsumerWidget {
                 hint: FamilyTexts.underAgeSignUp,
                 action: AppButton(
                   label: SignUpTexts.useAnother,
-                  icon: Icons.logout_rounded,
+                  icon: DirectionIcons.signOut,
                   onPressed: () => ref.read(authControllerProvider.notifier).signOut(),
                 ),
               ),
@@ -66,7 +67,7 @@ class SignUpScreen extends ConsumerWidget {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text(SignUpTexts.title)),
+      appBar: AppBar(title: Text(SignUpTexts.title)),
       body: SafeArea(
         child: ListView(
           padding: AppSpacing.page,

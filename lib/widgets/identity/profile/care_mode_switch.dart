@@ -15,9 +15,9 @@ class CareModeSwitch extends ConsumerWidget {
     if (user == null || !user.userType.isStaff) return const SizedBox.shrink();
     return SegmentedButton<bool>(
       showSelectedIcon: false,
-      segments: const [
-        ButtonSegment(value: false, label: Text(CareModeTexts.work), icon: Icon(Icons.work_rounded)),
-        ButtonSegment(value: true, label: Text(CareModeTexts.care), icon: Icon(Icons.favorite_rounded)),
+      segments: [
+        ButtonSegment(value: false, label: Text(CareModeTexts.work), icon: const Icon(Icons.work_rounded)),
+        ButtonSegment(value: true, label: Text(CareModeTexts.care), icon: const Icon(Icons.favorite_rounded)),
       ],
       selected: {ref.watch(careModeProvider)},
       onSelectionChanged: (chosen) => ref.read(careModeProvider.notifier).set(chosen.first),

@@ -1,44 +1,47 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
+
 /// Text of the accountant's screens: the books overview, the journal and the reports.
 class AccountingTexts {
   const AccountingTexts._();
 
-  static const navBooks = 'Books';
-  static const navJournal = 'Journal';
-  static const navReports = 'Reports';
+  static String get navBooks => texts.accountingNavBooks;
+  static String get navJournal => texts.accountingNavJournal;
+  static String get navReports => texts.accountingNavReports;
 
-  static const noOrganization = 'Your account has no organization-wide role yet.';
-  static const noOrganizationHint = 'An administrator grants the accountant role for an organization.';
-  static const lockedTitle = 'Not available for your role';
-  static const lockedHint = 'Ask an administrator if you need this screen.';
+  static String get noOrganization => texts.accountingNoOrganization;
+  static String get noOrganizationHint => texts.accountingNoOrganizationHint;
+  static String get lockedTitle => texts.accountingLockedTitle;
+  static String get lockedHint => texts.accountingLockedHint;
 
-  static const booksTitle = 'Books';
-  static const booksSubtitle = 'How the month is going, next to the month before.';
-  static const notSetUp = 'The books are not set up yet';
-  static const notSetUpHint = 'Set them up on the web: it creates the chart of accounts and opens this year.';
-  static const revenue = 'Revenue';
-  static const expenses = 'Expenses';
-  static const netResult = 'Net result';
-  static const cashAndBank = 'Cash and bank';
-  static const entriesPosted = 'Entries posted';
-  static const drafts = 'Drafts waiting';
-  static String versus(String month) => 'vs $month';
-  static const topRevenue = 'Largest revenue';
-  static const topExpenses = 'Largest expenses';
-  static const nothingYet = 'Nothing posted this month yet.';
+  static String get booksTitle => texts.accountingBooksTitle;
+  static String get booksSubtitle => texts.accountingBooksSubtitle;
+  static String get notSetUp => texts.accountingNotSetUp;
+  static String get notSetUpHint => texts.accountingNotSetUpHint;
+  static String get revenue => texts.accountingRevenue;
+  static String get expenses => texts.accountingExpenses;
+  static String get netResult => texts.accountingNetResult;
+  static String get cashAndBank => texts.accountingCashAndBank;
+  static String get entriesPosted => texts.accountingEntriesPosted;
+  static String get drafts => texts.accountingDrafts;
+  static String versus(String month) => texts.accountingVersus(isolate(month));
+  static String get topRevenue => texts.accountingTopRevenue;
+  static String get topExpenses => texts.accountingTopExpenses;
+  static String get nothingYet => texts.accountingNothingYet;
 
-  static const journalTitle = 'Journal';
-  static const journalSubtitle = 'Posted entries and drafts, newest first. Write and post them on the web.';
-  static const journalEmpty = 'No journal entries yet.';
-  static const allHospitals = 'Whole organization';
-  static const debit = 'Debit';
-  static const credit = 'Credit';
-  static const draft = 'Draft';
-  static const posted = 'Posted';
-  static const reversed = 'Reversed';
+  static String get journalTitle => texts.accountingJournalTitle;
+  static String get journalSubtitle => texts.accountingJournalSubtitle;
+  static String get journalEmpty => texts.accountingJournalEmpty;
+  static String get allHospitals => texts.accountingAllHospitals;
+  static String get debit => texts.accountingDebit;
+  static String get credit => texts.accountingCredit;
+  static String get draft => texts.accountingDraft;
+  static String get posted => texts.accountingPosted;
+  static String get reversed => texts.accountingReversed;
 
-  static const reportsTitle = 'Reports';
-  static const reportsSubtitle = 'Statements from posted entries, up to today (income this year).';
-  static const trialBalance = 'Trial balance';
-  static const incomeStatement = 'Income statement';
-  static const balanceSheet = 'Balance sheet';
+  static String get reportsTitle => texts.accountingReportsTitle;
+  static String get reportsSubtitle => texts.accountingReportsSubtitle;
+  static String get trialBalance => texts.accountingTrialBalance;
+  static String get incomeStatement => texts.accountingIncomeStatement;
+  static String get balanceSheet => texts.accountingBalanceSheet;
 }

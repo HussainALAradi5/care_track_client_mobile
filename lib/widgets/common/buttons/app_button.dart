@@ -94,7 +94,7 @@ class _AppButtonState extends State<AppButton> {
           transitionBuilder: (child, animation) => ScaleTransition(scale: animation, child: child),
           child: leading == null
               ? const SizedBox.shrink()
-              : Padding(key: ValueKey(_phase), padding: const EdgeInsets.only(right: 8), child: leading),
+              : Padding(key: ValueKey(_phase), padding: const EdgeInsetsDirectional.only(end: 8), child: leading),
         ),
         Flexible(child: Text(widget.label, overflow: TextOverflow.ellipsis)),
       ],

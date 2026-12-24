@@ -60,7 +60,12 @@ class _ComposerState extends State<Composer> {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.tiny, AppSpacing.tiny, AppSpacing.small, AppSpacing.small),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.tiny,
+          AppSpacing.tiny,
+          AppSpacing.small,
+          AppSpacing.small,
+        ),
         child: Row(
           children: [
             if (widget.onAttach != null)
@@ -75,7 +80,7 @@ class _ComposerState extends State<Composer> {
                 minLines: 1,
                 maxLines: 4,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(hintText: ChatTexts.composerHint),
+                decoration: InputDecoration(hintText: ChatTexts.composerHint),
                 onChanged: (_) => widget.onChanged?.call(),
               ),
             ),

@@ -1,79 +1,120 @@
+import '../../l10n/texts.dart';
 import '../../enums/notifications/notification_link_type.dart';
 
 /// Text of the notifications inbox.
 class NotificationTexts {
   const NotificationTexts._();
 
-  static const title = 'Notifications';
-  static const empty = 'Nothing new';
-  static const emptyHint = 'Updates about your bookings, visits and requests appear here.';
-  static const markAllRead = 'Mark all as read';
-  static const openInbox = 'Open notifications';
-  static const unread = 'Unread';
+  static String get title => texts.notificationTitle;
+  static String get empty => texts.notificationEmpty;
+  static String get emptyHint => texts.notificationEmptyHint;
+  static String get markAllRead => texts.notificationMarkAllRead;
+  static String get openInbox => texts.notificationOpenInbox;
+  static String get unread => texts.notificationUnread;
   static const maxBadge = 99;
-  static const stillSending = 'Something is still being saved. Open this from your notifications when it is done.';
+  static String get stillSending => texts.notificationStillSending;
 
-  static const preferencesTitle = 'Notifications';
-  static const preferencesHint = 'Choose how each kind of news reaches you. Your inbox always keeps a copy.';
-  static const preferencesProviderNote = 'In the app works now; push and email are saved for when they are connected.';
-  static const inApp = 'In the app';
-  static const push = 'Push';
-  static const email = 'Email';
-  static const quietHoursOn = 'Use quiet hours';
-  static const quietHoursHint =
-      'During quiet hours nothing pops up; your inbox still fills. Times follow the hospital clock.';
-  static const quietStart = 'From';
-  static const quietEnd = 'To';
-  static const preferencesSave = 'Save notification settings';
-  static const preferencesSaved = 'Notification settings saved.';
+  static String get preferencesTitle => texts.notificationPreferencesTitle;
+  static String get preferencesHint => texts.notificationPreferencesHint;
+  static String get preferencesProviderNote => texts.notificationPreferencesProviderNote;
+  static String get inApp => texts.notificationInApp;
+  static String get push => texts.notificationPush;
+  static String get email => texts.notificationEmail;
+  static String get quietHoursOn => texts.notificationQuietHoursOn;
+  static String get quietHoursHint => texts.notificationQuietHoursHint;
+  static String get quietStart => texts.notificationQuietStart;
+  static String get quietEnd => texts.notificationQuietEnd;
+  static String get preferencesSave => texts.notificationPreferencesSave;
+  static String get preferencesSaved => texts.notificationPreferencesSaved;
+
+  /// What happened, in the reader's language; the server's own words for a kind this version does not know.
+  static String sentence(String type, String fallback) => _sentences[type] ?? fallback;
+
+  static Map<String, String> get _sentences => {
+    'BOOKING_CONFIRMED': texts.notificationSentencesBookingConfirmed,
+    'BOOKING_REJECTED': texts.notificationSentencesBookingRejected,
+    'APPOINTMENT_CANCELLED': texts.notificationSentencesAppointmentCancelled,
+    'PRESCRIPTION_READY': texts.notificationSentencesPrescriptionReady,
+    'PRESCRIPTION_CANCELLED': texts.notificationSentencesPrescriptionCancelled,
+    'PAYMENT_RECORDED': texts.notificationSentencesPaymentRecorded,
+    'REFUND_RECORDED': texts.notificationSentencesRefundRecorded,
+    'LEAVE_APPROVED': texts.notificationSentencesLeaveApproved,
+    'LEAVE_REJECTED': texts.notificationSentencesLeaveRejected,
+    'STAFF_REQUEST_APPROVED': texts.notificationSentencesStaffRequestApproved,
+    'STAFF_REQUEST_REJECTED': texts.notificationSentencesStaffRequestRejected,
+    'PAYSLIP_APPROVED': texts.notificationSentencesPayslipApproved,
+    'CHAT_MESSAGE': texts.notificationSentencesChatMessage,
+    'TEST_RESULT_SENT': texts.notificationSentencesTestResultSent,
+    'TEST_RESULT_URGENT': texts.notificationSentencesTestResultUrgent,
+    'TEST_STOPPED': texts.notificationSentencesTestStopped,
+    'TEST_RESULT_REVIEWED': texts.notificationSentencesTestResultReviewed,
+    'TAKEOVER_ASKED': texts.notificationSentencesTakeoverAsked,
+    'TAKEOVER_ACCEPTED': texts.notificationSentencesTakeoverAccepted,
+    'TAKEOVER_DECLINED': texts.notificationSentencesTakeoverDeclined,
+    'PRIVACY_REQUEST_RECEIVED': texts.notificationSentencesPrivacyRequestReceived,
+    'PRIVACY_REQUEST_DUE': texts.notificationSentencesPrivacyRequestDue,
+    'PRIVACY_REQUEST_ANSWERED': texts.notificationSentencesPrivacyRequestAnswered,
+    'GUARDIANSHIP_ASKED': texts.notificationSentencesGuardianshipAsked,
+    'GUARDIANSHIP_DECIDED': texts.notificationSentencesGuardianshipDecided,
+    'GUARDIANSHIP_ENDED': texts.notificationSentencesGuardianshipEnded,
+    'CHILD_GROWS_UP': texts.notificationSentencesChildGrowsUp,
+    'LICENCE_EXPIRES_SOON': texts.notificationSentencesLicenceExpiresSoon,
+    'LICENCE_EXPIRED': texts.notificationSentencesLicenceExpired,
+    'STAFF_LICENCE_EXPIRES_SOON': texts.notificationSentencesStaffLicenceExpiresSoon,
+    'STAFF_LICENCE_EXPIRED': texts.notificationSentencesStaffLicenceExpired,
+  };
 
   /// What each kind of notification is called, by the server's NotificationType.
-  static const typeLabels = {
-    'BOOKING_CONFIRMED': 'Booking confirmed',
-    'BOOKING_REJECTED': 'Booking declined',
-    'APPOINTMENT_CANCELLED': 'Appointment cancelled',
-    'PRESCRIPTION_READY': 'New prescription',
-    'PRESCRIPTION_CANCELLED': 'Prescription cancelled',
-    'PAYMENT_RECORDED': 'Payment recorded',
-    'REFUND_RECORDED': 'Refund recorded',
-    'LEAVE_APPROVED': 'Leave approved',
-    'LEAVE_REJECTED': 'Leave declined',
-    'STAFF_REQUEST_APPROVED': 'HR request approved',
-    'STAFF_REQUEST_REJECTED': 'HR request declined',
-    'PAYSLIP_APPROVED': 'Payslip approved',
-    'CHAT_MESSAGE': 'New message',
-    'TEST_RESULT_SENT': 'Test result to review',
-    'TEST_RESULT_URGENT': 'Urgent test result',
-    'TEST_STOPPED': 'Test could not be done',
-    'TEST_RESULT_REVIEWED': 'Your result is ready',
-    'TAKEOVER_ASKED': 'Asked to take over a visit',
-    'TAKEOVER_ACCEPTED': 'Visit taken over',
-    'TAKEOVER_DECLINED': 'Takeover declined',
-    'PRIVACY_REQUEST_RECEIVED': 'New privacy request',
-    'PRIVACY_REQUEST_DUE': 'Privacy request due soon',
-    'PRIVACY_REQUEST_ANSWERED': 'Privacy request answered',
-    'LICENCE_EXPIRES_SOON': 'Your licence ends soon',
-    'LICENCE_EXPIRED': 'Your licence ended',
-    'STAFF_LICENCE_EXPIRES_SOON': "Somebody's licence ends soon",
-    'STAFF_LICENCE_EXPIRED': "Somebody's licence ended",
+  static Map<String, String> get typeLabels => {
+    'BOOKING_CONFIRMED': texts.notificationTypeLabelsBookingConfirmed,
+    'BOOKING_REJECTED': texts.notificationTypeLabelsBookingRejected,
+    'APPOINTMENT_CANCELLED': texts.notificationTypeLabelsAppointmentCancelled,
+    'PRESCRIPTION_READY': texts.notificationTypeLabelsPrescriptionReady,
+    'PRESCRIPTION_CANCELLED': texts.notificationTypeLabelsPrescriptionCancelled,
+    'PAYMENT_RECORDED': texts.notificationTypeLabelsPaymentRecorded,
+    'REFUND_RECORDED': texts.notificationTypeLabelsRefundRecorded,
+    'LEAVE_APPROVED': texts.notificationTypeLabelsLeaveApproved,
+    'LEAVE_REJECTED': texts.notificationTypeLabelsLeaveRejected,
+    'STAFF_REQUEST_APPROVED': texts.notificationTypeLabelsStaffRequestApproved,
+    'STAFF_REQUEST_REJECTED': texts.notificationTypeLabelsStaffRequestRejected,
+    'PAYSLIP_APPROVED': texts.notificationTypeLabelsPayslipApproved,
+    'CHAT_MESSAGE': texts.notificationTypeLabelsChatMessage,
+    'TEST_RESULT_SENT': texts.notificationTypeLabelsTestResultSent,
+    'TEST_RESULT_URGENT': texts.notificationTypeLabelsTestResultUrgent,
+    'TEST_STOPPED': texts.notificationTypeLabelsTestStopped,
+    'TEST_RESULT_REVIEWED': texts.notificationTypeLabelsTestResultReviewed,
+    'TAKEOVER_ASKED': texts.notificationTypeLabelsTakeoverAsked,
+    'TAKEOVER_ACCEPTED': texts.notificationTypeLabelsTakeoverAccepted,
+    'TAKEOVER_DECLINED': texts.notificationTypeLabelsTakeoverDeclined,
+    'PRIVACY_REQUEST_RECEIVED': texts.notificationTypeLabelsPrivacyRequestReceived,
+    'PRIVACY_REQUEST_DUE': texts.notificationTypeLabelsPrivacyRequestDue,
+    'PRIVACY_REQUEST_ANSWERED': texts.notificationTypeLabelsPrivacyRequestAnswered,
+    'GUARDIANSHIP_ASKED': texts.notificationTypeLabelsGuardianshipAsked,
+    'GUARDIANSHIP_DECIDED': texts.notificationTypeLabelsGuardianshipDecided,
+    'GUARDIANSHIP_ENDED': texts.notificationTypeLabelsGuardianshipEnded,
+    'CHILD_GROWS_UP': texts.notificationTypeLabelsChildGrowsUp,
+    'LICENCE_EXPIRES_SOON': texts.notificationTypeLabelsLicenceExpiresSoon,
+    'LICENCE_EXPIRED': texts.notificationTypeLabelsLicenceExpired,
+    'STAFF_LICENCE_EXPIRES_SOON': texts.notificationTypeLabelsStaffLicenceExpiresSoon,
+    'STAFF_LICENCE_EXPIRED': texts.notificationTypeLabelsStaffLicenceExpired,
   };
 
   /// What the action of a toast says, by where it opens.
-  static const actionLabels = {
-    NotificationLinkType.appointment: 'View appointment',
-    NotificationLinkType.booking: 'View booking',
-    NotificationLinkType.prescription: 'View prescription',
-    NotificationLinkType.testOrder: 'View test',
-    NotificationLinkType.testResult: 'View result',
-    NotificationLinkType.visit: 'Open visit',
-    NotificationLinkType.payment: 'View visits',
-    NotificationLinkType.refund: 'View visits',
-    NotificationLinkType.leaveRequest: 'View leave',
-    NotificationLinkType.staffRequest: 'View request',
-    NotificationLinkType.payslips: 'View payslips',
-    NotificationLinkType.myData: 'View answer',
-    NotificationLinkType.myFamily: 'Open My family',
-    NotificationLinkType.myLicence: 'View licence',
-    NotificationLinkType.chatConversation: 'Open conversation',
+  static Map<NotificationLinkType, String> get actionLabels => {
+    NotificationLinkType.appointment: texts.notificationActionLabelsAppointment,
+    NotificationLinkType.booking: texts.notificationActionLabelsBooking,
+    NotificationLinkType.prescription: texts.notificationActionLabelsPrescription,
+    NotificationLinkType.testOrder: texts.notificationActionLabelsTestOrder,
+    NotificationLinkType.testResult: texts.notificationActionLabelsTestResult,
+    NotificationLinkType.visit: texts.notificationActionLabelsVisit,
+    NotificationLinkType.payment: texts.notificationActionLabelsPayment,
+    NotificationLinkType.refund: texts.notificationActionLabelsRefund,
+    NotificationLinkType.leaveRequest: texts.notificationActionLabelsLeaveRequest,
+    NotificationLinkType.staffRequest: texts.notificationActionLabelsStaffRequest,
+    NotificationLinkType.payslips: texts.notificationActionLabelsPayslips,
+    NotificationLinkType.myData: texts.notificationActionLabelsMyData,
+    NotificationLinkType.myFamily: texts.notificationActionLabelsMyFamily,
+    NotificationLinkType.myLicence: texts.notificationActionLabelsMyLicence,
+    NotificationLinkType.chatConversation: texts.notificationActionLabelsChatConversation,
   };
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../utilities/text/isolate.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/texts/my_visit_texts.dart';
 import '../../../controllers/care/my_visit_treatments_controller.dart';
@@ -28,7 +29,7 @@ class MyVisitDetails extends ConsumerWidget {
         SectionCard(
           title: MyVisitTexts.summary,
           icon: Icons.description_rounded,
-          children: [Text(session.summary ?? '')],
+          children: [Text(isolate(session.summary ?? ''))],
         ),
         const SizedBox(height: AppSpacing.medium),
         SectionCard(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utilities/text/isolate.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/prescription_styles.dart';
 import '../../constants/texts/prescription_texts.dart';
@@ -21,7 +22,7 @@ class PrescriptionTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         onTap: onTap,
-        title: Text(names.join(', '), maxLines: 2, overflow: TextOverflow.ellipsis),
+        title: Text(names.join(listSeparator), maxLines: 2, overflow: TextOverflow.ellipsis),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.small,

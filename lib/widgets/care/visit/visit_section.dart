@@ -25,7 +25,7 @@ class VisitSection extends StatelessWidget {
       children: [
         const MyRoomRows(),
         if (session == null)
-          const Text(VisitTexts.notStarted)
+          Text(VisitTexts.notStarted)
         else ...[
           const SizedBox(height: AppSpacing.small),
           DetailLine(label: VisitTexts.doctor, value: session.responsibleClinicianName),

@@ -18,22 +18,22 @@ class SkeletonList extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < rows; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
               child: Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
                   child: Row(
                     children: [
-                      const ShimmerBox(width: 44, height: 44, radius: 12),
-                      const SizedBox(width: 16),
+                      ShimmerBox(width: 44, height: 44, radius: 12),
+                      SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            FractionallySizedBox(widthFactor: 0.5, child: const ShimmerBox(height: 14)),
-                            const SizedBox(height: 8),
-                            FractionallySizedBox(widthFactor: 0.75, child: const ShimmerBox(height: 12)),
+                            FractionallySizedBox(widthFactor: 0.5, child: ShimmerBox(height: 14)),
+                            SizedBox(height: 8),
+                            FractionallySizedBox(widthFactor: 0.75, child: ShimmerBox(height: 12)),
                           ],
                         ),
                       ),

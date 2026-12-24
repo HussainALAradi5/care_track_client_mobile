@@ -50,7 +50,7 @@ class PrescriptionCard extends StatelessWidget {
               style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
               onPressed: onCancel,
               icon: const Icon(Icons.block_rounded),
-              label: const Text(PrescriptionTexts.cancel),
+              label: Text(PrescriptionTexts.cancel),
             ),
           ),
       ],

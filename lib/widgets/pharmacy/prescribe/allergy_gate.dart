@@ -31,7 +31,7 @@ class AllergyGate extends ConsumerWidget {
           TextButton.icon(
             onPressed: ref.read(patientAllergiesProvider(patientId).notifier).reload,
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text(CommonTexts.retry),
+            label: Text(CommonTexts.retry),
           ),
       ],
     );

@@ -30,15 +30,13 @@ class HospitalsNearScreen extends ConsumerWidget {
     final noResidence = apiErrorCodeOf(value.error) == ErrorCodes.residenceRequired;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(HospitalTexts.nearTitle),
-        actions: [
-          TextButton(onPressed: () => context.push(RoutePaths.find), child: const Text(CareModeTexts.findHospitals)),
-        ],
+        title: Text(HospitalTexts.nearTitle),
+        actions: [TextButton(onPressed: () => context.push(RoutePaths.find), child: Text(CareModeTexts.findHospitals))],
       ),
       body: ListView(
         padding: AppSpacing.page,
         children: [
-          const Text(HospitalTexts.nearSubtitle),
+          Text(HospitalTexts.nearSubtitle),
           const SizedBox(height: AppSpacing.medium),
           FilterChips(
             label: HospitalTexts.filterLabel,
@@ -48,7 +46,7 @@ class HospitalsNearScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.medium),
           if (noResidence)
-            const EmptyState(
+            EmptyState(
               icon: Icons.travel_explore_rounded,
               title: CareModeTexts.noResidence,
               hint: CareModeTexts.noResidenceHint,

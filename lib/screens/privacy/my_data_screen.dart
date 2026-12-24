@@ -100,7 +100,7 @@ class MyDataScreen extends ConsumerWidget {
   }
 
   Future<void> _withdraw(BuildContext context, WidgetRef ref, PrivacyRequest request) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: PrivacyTexts.withdrawTitle,
       message: PrivacyTexts.withdrawBody,
       confirmLabel: PrivacyTexts.withdraw,

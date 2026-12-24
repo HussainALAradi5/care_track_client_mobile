@@ -62,7 +62,7 @@ class BookScreen extends ConsumerWidget {
               TextButton.icon(
                 onPressed: draft.step == 0 ? null : controller.back,
                 icon: const Icon(Icons.arrow_back_rounded),
-                label: const Text(BookingTexts.back),
+                label: Text(BookingTexts.back),
               ),
               const Spacer(),
               if (draft.step < _reviewStep)
@@ -70,7 +70,7 @@ class BookScreen extends ConsumerWidget {
                   onPressed: controller.canContinue ? controller.next : null,
                   icon: const Icon(Icons.arrow_forward_rounded),
                   iconAlignment: IconAlignment.end,
-                  label: const Text(BookingTexts.next),
+                  label: Text(BookingTexts.next),
                 )
               else
                 AppButton(

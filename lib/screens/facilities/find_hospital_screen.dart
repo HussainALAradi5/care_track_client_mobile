@@ -36,7 +36,7 @@ class FindHospitalScreen extends ConsumerWidget {
     final controller = ref.read(publicHospitalsProvider.notifier);
     return Scaffold(
       appBar: AppBar(
-        title: const Text(HospitalTexts.findTitle),
+        title: Text(HospitalTexts.findTitle),
         actions: [
           TextButton(
             onPressed: () => context.go(signedIn ? RoutePaths.home : RoutePaths.signIn),
@@ -47,7 +47,7 @@ class FindHospitalScreen extends ConsumerWidget {
       body: ListView(
         padding: AppSpacing.page,
         children: [
-          const Text(HospitalTexts.findSubtitle),
+          Text(HospitalTexts.findSubtitle),
           const SizedBox(height: AppSpacing.medium),
           const FindFilters(),
           const SizedBox(height: AppSpacing.large),

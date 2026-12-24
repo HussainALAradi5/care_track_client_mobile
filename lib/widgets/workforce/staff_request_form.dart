@@ -53,7 +53,7 @@ class _StaffRequestFormState extends ConsumerState<StaffRequestForm> {
             DropdownButtonFormField<StaffRequestType>(
               key: ValueKey(_type),
               initialValue: _type,
-              decoration: const InputDecoration(labelText: StaffRequestTexts.type),
+              decoration: InputDecoration(labelText: StaffRequestTexts.type),
               items: [
                 for (final entry in StaffRequestTexts.types.entries)
                   DropdownMenuItem(value: entry.key, child: Text(entry.value)),
@@ -66,7 +66,7 @@ class _StaffRequestFormState extends ConsumerState<StaffRequestForm> {
               minLines: 2,
               maxLines: 5,
               maxLength: StaffRequestRules.detailsMax,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: StaffRequestTexts.details,
                 helperText: StaffRequestTexts.detailsHint,
                 helperMaxLines: 2,

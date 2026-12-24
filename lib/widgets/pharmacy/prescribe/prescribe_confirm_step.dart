@@ -33,7 +33,7 @@ class PrescribeConfirmStep extends StatelessWidget {
     padding: AppSpacing.page,
     children: [
       Text(PrescriptionTexts.confirmTitle, style: Theme.of(context).textTheme.titleLarge),
-      const Text(PrescriptionTexts.confirmHint),
+      Text(PrescriptionTexts.confirmHint),
       for (final (index, item) in draft.items.indexed)
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.medium),

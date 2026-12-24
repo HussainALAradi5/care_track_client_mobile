@@ -10,6 +10,7 @@ import '../../interfaces/auth/token_source.dart';
 import '../../models/common/user_facing_error.dart';
 import '../../utilities/auth/jwt_claims.dart';
 import 'token_storage.dart';
+import '../../l10n/texts.dart';
 
 /// Sign-in through the external identity provider (authorization code + PKCE in the system browser).
 /// The server never sees a password; it only validates the access token's issuer and subject.
@@ -55,7 +56,7 @@ class AuthService implements TokenSource {
     final response = await _authorize(prompt: AuthConfig.signInAgainPrompt);
     if (response == null) return false;
     if (before == null || _subjectOf(response.idToken) != before) {
-      throw const UserFacingError(PrivacyTexts.otherAccount);
+      throw UserFacingError(PrivacyTexts.otherAccount);
     }
     await _save(response, previous: _tokens);
     return true;
@@ -72,6 +73,8 @@ class AuthService implements TokenSource {
           AuthConfig.redirectUri,
           issuer: AuthConfig.issuer,
           scopes: AuthConfig.scopes,
+          // The sign-in pages open in the app's language.
+          additionalParameters: {'ui_locales': texts.localeName},
           promptValues: prompt == null ? null : [prompt],
           allowInsecureConnections: AppConfig.allowInsecureConnections,
         ),

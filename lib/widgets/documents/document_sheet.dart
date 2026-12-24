@@ -1,3 +1,5 @@
+import '../../utilities/text/isolate.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
@@ -59,7 +61,7 @@ class _Header extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           '${DocumentTexts.issuedBy(document.authorName)} · ${document.hospitalName} · '
-          '${DateFormat.yMMMd().add_Hm().format(document.issuedAt)}',
+          '${isolate(DateFormat.yMMMd().add_Hm().format(document.issuedAt))}',
           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
       ],

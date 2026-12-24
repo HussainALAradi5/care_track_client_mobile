@@ -1,3 +1,5 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
 import '../../enums/diagnostics/test_kind.dart';
 import '../../enums/diagnostics/test_order_status.dart';
 import '../../enums/diagnostics/test_priority.dart';
@@ -7,97 +9,102 @@ import '../../enums/diagnostics/test_result_state.dart';
 class TestTexts {
   const TestTexts._();
 
-  static const title = 'Tests';
-  static const one = 'Test';
-  static const visitNotStarted = 'You can order tests once the visit has started.';
-  static const nothingOrdered = 'No tests ordered yet';
+  static String get title => texts.testTitle;
+  static String get one => texts.testOne;
+  static String get visitNotStarted => texts.testVisitNotStarted;
+  static String get nothingOrdered => texts.testNothingOrdered;
 
-  static const kinds = {TestKind.laboratory: 'Laboratory', TestKind.imaging: 'Imaging'};
-  static const priorities = {TestPriority.routine: 'Routine', TestPriority.urgent: 'Urgent'};
+  static Map<TestKind, String> get kinds => {
+    TestKind.laboratory: texts.testKindsLaboratory,
+    TestKind.imaging: texts.testKindsImaging,
+  };
+  static Map<TestPriority, String> get priorities => {
+    TestPriority.routine: texts.testPrioritiesRoutine,
+    TestPriority.urgent: texts.testPrioritiesUrgent,
+  };
 
-  static const order = 'Order tests';
-  static const pickTest = 'Test';
-  static const addTest = 'Add a test';
-  static const addAnother = 'Add another test';
-  static String removeTest(int number) => 'Remove test $number';
-  static const alreadyOnList = 'This test is already on the list.';
-  static const question = 'What do you want to know?';
-  static const questionHint = 'The laboratory or imaging reads this. For example: tired for a month, anaemia?';
-  static const checkList = 'Check the list';
-  static const confirmTitle = 'Check before you order';
-  static const confirmHint = 'Tell the patient what to do before each test. They also see it under My results.';
-  static const noPreparation = 'No preparation written for this test.';
-  static const change = 'Change';
-  static const ordered = 'Tests ordered.';
-  static const alreadySaved = 'An earlier version of this was saved, this one was not. The latest is now shown.';
-  static const visitNotReady = 'Tests can be ordered once the visit has started.';
+  static String get order => texts.testOrder;
+  static String get pickTest => texts.testPickTest;
+  static String get addTest => texts.testAddTest;
+  static String get addAnother => texts.testAddAnother;
+  static String removeTest(int number) => texts.testRemoveTest(number);
+  static String get alreadyOnList => texts.testAlreadyOnList;
+  static String get question => texts.testQuestion;
+  static String get questionHint => texts.testQuestionHint;
+  static String get checkList => texts.testCheckList;
+  static String get confirmTitle => texts.testConfirmTitle;
+  static String get confirmHint => texts.testConfirmHint;
+  static String get noPreparation => texts.testNoPreparation;
+  static String get change => texts.testChange;
+  static String get ordered => texts.testOrdered;
+  static String get alreadySaved => texts.testAlreadySaved;
+  static String get visitNotReady => texts.testVisitNotReady;
 
-  static String orderedBy(String name, String time) => 'Ordered by $name · $time';
-  static String questionLine(String question) => 'Question: $question';
-  static String preparationLine(String preparation) => 'Before the test: $preparation';
+  static String orderedBy(String name, String time) => texts.testOrderedBy(isolate(name), isolate(time));
+  static String questionLine(String question) => texts.testQuestionLine(isolate(question));
+  static String preparationLine(String preparation) => texts.testPreparationLine(isolate(preparation));
   static String closeReason(String? closedBy, String reason) =>
-      closedBy == null ? 'Reason: $reason' : 'Reason ($closedBy): $reason';
+      closedBy == null ? texts.testClosedBy(isolate(reason)) : texts.testClosedBy2(closedBy, isolate(reason));
 
-  static const cancel = 'Cancel test';
-  static String cancelTitle(String test) => 'Cancel $test?';
-  static const cancelHint = 'It will not be done. This cannot be undone; you can order it again.';
-  static const reason = 'Reason';
-  static const cancelled = 'Test cancelled.';
+  static String get cancel => texts.testCancel;
+  static String cancelTitle(String test) => texts.testCancelTitle(isolate(test));
+  static String get cancelHint => texts.testCancelHint;
+  static String get reason => texts.testReason;
+  static String get cancelled => texts.testCancelled;
 
-  static const range = 'Range';
-  static const noRange = 'No range';
-  static String rangeBetween(String low, String high) => '$low to $high';
-  static String rangeFrom(String low) => '$low or more';
-  static String rangeUpTo(String high) => '$high or less';
-  static const findings = 'Findings';
-  static const conclusion = 'Conclusion';
-  static String sentBy(String name, String time) => 'Sent by $name, $time';
-  static String correctedBecause(String reason) => 'Corrected: $reason';
-  static String reviewedBy(String name, String time) => 'Reviewed by $name, $time';
-  static const noteForPatient = 'Note for the patient';
-  static const doctorsNote = "Doctor's note";
-  static const noteHint = 'What it means and what comes next. The patient reads it with the result.';
-  static const urgentResult = 'Urgent result';
-  static const showEarlier = 'Show earlier versions';
-  static const hideEarlier = 'Hide earlier versions';
-  static const earlierNote = 'Earlier version. A correction replaced it.';
+  static String get range => texts.testRange;
+  static String get noRange => texts.testNoRange;
+  static String rangeBetween(String low, String high) => texts.testRangeBetween(isolate(low), isolate(high));
+  static String rangeFrom(String low) => texts.testRangeFrom(isolate(low));
+  static String rangeUpTo(String high) => texts.testRangeUpTo(isolate(high));
+  static String get findings => texts.testFindings;
+  static String get conclusion => texts.testConclusion;
+  static String sentBy(String name, String time) => texts.testSentBy(isolate(name), isolate(time));
+  static String correctedBecause(String reason) => texts.testCorrectedBecause(isolate(reason));
+  static String reviewedBy(String name, String time) => texts.testReviewedBy(isolate(name), isolate(time));
+  static String get noteForPatient => texts.testNoteForPatient;
+  static String get doctorsNote => texts.testDoctorsNote;
+  static String get noteHint => texts.testNoteHint;
+  static String get urgentResult => texts.testUrgentResult;
+  static String get showEarlier => texts.testShowEarlier;
+  static String get hideEarlier => texts.testHideEarlier;
+  static String get earlierNote => texts.testEarlierNote;
 
-  static const review = 'Review result';
-  static const correctedMeanwhile = 'This result was corrected meanwhile. Read the new one before you review it.';
-  static const noteOutdated = 'This result was corrected after you started the note. Read it again.';
-  static const readAgain = 'I have read it';
-  static const reviewDone = 'Mark as reviewed';
-  static const reviewed = 'Reviewed. The patient can now read the result.';
-  static const nothingToReviewHere = 'This result does not need a review any more.';
+  static String get review => texts.testReview;
+  static String get correctedMeanwhile => texts.testCorrectedMeanwhile;
+  static String get noteOutdated => texts.testNoteOutdated;
+  static String get readAgain => texts.testReadAgain;
+  static String get reviewDone => texts.testReviewDone;
+  static String get reviewed => texts.testReviewed;
+  static String get nothingToReviewHere => texts.testNothingToReviewHere;
 
-  static const navResults = 'Results';
-  static const toReviewTitle = 'Results to review';
-  static const toReviewSubtitle = 'Results of your patients that no doctor has reviewed yet, urgent first.';
-  static const noResultsWaiting = 'No results waiting';
-  static const noResultsWaitingHint = 'You are notified when a result arrives.';
-  static String born(String date) => 'Born $date';
-  static const bornUnknown = 'Date of birth not recorded';
+  static String get navResults => texts.testNavResults;
+  static String get toReviewTitle => texts.testToReviewTitle;
+  static String get toReviewSubtitle => texts.testToReviewSubtitle;
+  static String get noResultsWaiting => texts.testNoResultsWaiting;
+  static String get noResultsWaitingHint => texts.testNoResultsWaitingHint;
+  static String born(String date) => texts.testBorn(isolate(date));
+  static String get bornUnknown => texts.testBornUnknown;
 
-  static const myTitle = 'My results';
-  static const myOne = 'My test';
-  static const mySubtitle = 'Tests your doctors ordered, and the results they reviewed.';
-  static const noTests = 'No tests yet';
-  static const noTestsHint = 'Tests your doctor orders appear here.';
-  static const doctor = 'Doctor';
-  static const hospital = 'Hospital';
-  static const orderedOn = 'Ordered on';
-  static const preparation = 'Before the test';
-  static const result = 'Result';
+  static String get myTitle => texts.testMyTitle;
+  static String get myOne => texts.testMyOne;
+  static String get mySubtitle => texts.testMySubtitle;
+  static String get noTests => texts.testNoTests;
+  static String get noTestsHint => texts.testNoTestsHint;
+  static String get doctor => texts.testDoctor;
+  static String get hospital => texts.testHospital;
+  static String get orderedOn => texts.testOrderedOn;
+  static String get preparation => texts.testPreparation;
+  static String get result => texts.testResult;
 
   /// What the patient reads until they can read a result; null when they can.
   static String? patientNote(TestOrderStatus status, TestResultState result) => switch ((status, result)) {
     (TestOrderStatus.resulted, TestResultState.reviewed) => null,
-    (TestOrderStatus.resulted, TestResultState.correcting) =>
-      'This result is being corrected. Your doctor will look at it again.',
-    (TestOrderStatus.resulted, _) => 'Waiting for your doctor. You can read the result once they have reviewed it.',
-    (TestOrderStatus.ordered, _) => 'This test still has to be done. Bring your ID.',
-    (TestOrderStatus.started, _) => 'This test is being done.',
-    (TestOrderStatus.stopped, _) => 'This test could not be done. Ask your doctor what comes next.',
-    (TestOrderStatus.cancelled, _) => 'Your doctor cancelled this test. You do not have to do it.',
+    (TestOrderStatus.resulted, TestResultState.correcting) => texts.testPatientNoteResultedCorrecting,
+    (TestOrderStatus.resulted, _) => texts.testPatientNoteResulted,
+    (TestOrderStatus.ordered, _) => texts.testPatientNoteOrdered,
+    (TestOrderStatus.started, _) => texts.testPatientNoteStarted,
+    (TestOrderStatus.stopped, _) => texts.testPatientNoteStopped,
+    (TestOrderStatus.cancelled, _) => texts.testPatientNoteCancelled,
   };
 }

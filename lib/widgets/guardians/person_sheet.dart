@@ -42,7 +42,7 @@ class PersonSheet extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.person_rounded),
-              title: const Text(FamilyTexts.me),
+              title: Text(FamilyTexts.me),
               selected: current == null,
               trailing: tick(current == null),
               onTap: () => choose(null),
@@ -59,7 +59,7 @@ class PersonSheet extends ConsumerWidget {
             const Divider(),
             ListTile(
               leading: const Icon(GuardianStyles.family),
-              title: const Text(FamilyTexts.title),
+              title: Text(FamilyTexts.title),
               onTap: () {
                 final router = GoRouter.of(context);
                 Navigator.pop(context);

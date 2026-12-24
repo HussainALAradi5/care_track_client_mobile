@@ -53,7 +53,7 @@ class AppointmentsScreen extends ConsumerWidget {
   }
 
   Future<void> _cancel(BuildContext context, WidgetRef ref, Appointment appointment) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: AppointmentTexts.cancelTitle,
       message: AppointmentTexts.cancelBody,
       confirmLabel: AppointmentTexts.cancelConfirm,

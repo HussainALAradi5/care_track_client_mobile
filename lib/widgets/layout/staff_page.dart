@@ -45,18 +45,14 @@ class StaffPage extends ConsumerWidget {
             onRetry: () => ref.invalidate(staffContextProvider),
             data: (value) {
               if (value.hospital == null) {
-                return const EmptyState(
+                return EmptyState(
                   icon: Icons.badge_rounded,
                   title: StaffTexts.noStaffHospital,
                   hint: StaffTexts.noStaffHospitalHint,
                 );
               }
               if (permission != null && !value.can(permission!)) {
-                return const EmptyState(
-                  icon: Icons.lock_rounded,
-                  title: StaffTexts.lockedTitle,
-                  hint: StaffTexts.lockedHint,
-                );
+                return EmptyState(icon: Icons.lock_rounded, title: StaffTexts.lockedTitle, hint: StaffTexts.lockedHint);
               }
               return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
             },

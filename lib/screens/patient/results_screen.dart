@@ -32,7 +32,7 @@ class ResultsScreen extends ConsumerWidget {
     child: ListView(
       padding: AppSpacing.page,
       children: [
-        const PageHeading(title: TestTexts.myTitle, subtitle: TestTexts.mySubtitle),
+        PageHeading(title: TestTexts.myTitle, subtitle: TestTexts.mySubtitle),
         const SizedBox(height: AppSpacing.large),
         PagedList<TestOrder>(
           value: failureOverEmpty(ref.watch(myTestsProvider)),

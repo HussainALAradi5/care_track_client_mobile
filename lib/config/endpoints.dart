@@ -4,6 +4,7 @@ class Endpoints {
 
   static const me = '/auth/me';
   static const myPickerStyle = '/auth/me/picker-style';
+  static const myLanguage = '/auth/me/language';
   static const myPayslips = '/auth/me/payslips';
   static String myPayslip(String payslipId) => '/auth/me/payslips/$payslipId';
   static const myTeam = '/auth/me/team';

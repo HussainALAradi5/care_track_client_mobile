@@ -1,27 +1,28 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
+
 /// Text of the hospital search screens.
 class HospitalTexts {
   const HospitalTexts._();
 
-  static const nearTitle = 'Hospitals near you';
-  static const nearSubtitle =
-      'Hospitals and clinics in your city first, then those serving it. See who is open now before you go.';
-  static const filterLabel = 'Opening';
-  static const all = 'All';
-  static String closesAt(String time) => 'Closes at $time';
-  static String opensAt(String when) => 'Opens $when';
-  static const today = 'today';
-  static const emptyTitle = 'No hospital matches';
-  static const emptyHint = 'Try another filter, or ask your hospital to record where you live.';
-  static const findTitle = 'Find a hospital';
-  static const findSubtitle =
-      'Choose a country and a city to see the hospitals and clinics there, whether they are open now, and whether a visit is free.';
-  static const country = 'Country';
-  static const anyCountry = 'Any country';
-  static const city = 'City';
-  static const anyCity = 'Any city in this country';
-  static const typeLabel = 'Public or private';
-  static const publicAndPrivate = 'Public and private';
-  static const findEmpty = 'No hospital matches these filters.';
-  static const findEmptyHint = 'Try another city or turn off a filter.';
-  static const signInToBook = 'Sign in to book a visit';
+  static String get nearTitle => texts.hospitalNearTitle;
+  static String get nearSubtitle => texts.hospitalNearSubtitle;
+  static String get filterLabel => texts.hospitalFilterLabel;
+  static String get all => texts.hospitalAll;
+  static String closesAt(String time) => texts.hospitalClosesAt(isolate(time));
+  static String opensAt(String when) => texts.hospitalOpensAt(isolate(when));
+  static String get today => texts.hospitalToday;
+  static String get emptyTitle => texts.hospitalEmptyTitle;
+  static String get emptyHint => texts.hospitalEmptyHint;
+  static String get findTitle => texts.hospitalFindTitle;
+  static String get findSubtitle => texts.hospitalFindSubtitle;
+  static String get country => texts.hospitalCountry;
+  static String get anyCountry => texts.hospitalAnyCountry;
+  static String get city => texts.hospitalCity;
+  static String get anyCity => texts.hospitalAnyCity;
+  static String get typeLabel => texts.hospitalTypeLabel;
+  static String get publicAndPrivate => texts.hospitalPublicAndPrivate;
+  static String get findEmpty => texts.hospitalFindEmpty;
+  static String get findEmptyHint => texts.hospitalFindEmptyHint;
+  static String get signInToBook => texts.hospitalSignInToBook;
 }

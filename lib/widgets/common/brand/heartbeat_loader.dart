@@ -7,9 +7,10 @@ import 'heartbeat_painter.dart';
 
 /// Full-screen brand loader: the CareTrack mark above an animated heartbeat line (start-up, sign-in).
 class HeartbeatLoader extends StatefulWidget {
-  const HeartbeatLoader({super.key, this.label = CommonTexts.loading});
+  const HeartbeatLoader({super.key, this.label});
 
-  final String label;
+  /// "Loading" when left out.
+  final String? label;
 
   @override
   State<HeartbeatLoader> createState() => _HeartbeatLoaderState();
@@ -44,7 +45,7 @@ class _HeartbeatLoaderState extends State<HeartbeatLoader> with SingleTickerProv
             ),
           ),
           const SizedBox(height: 12),
-          Text(widget.label, style: TextStyle(color: scheme.onSurfaceVariant)),
+          Text((widget.label ?? CommonTexts.loading), style: TextStyle(color: scheme.onSurfaceVariant)),
         ],
       ),
     );

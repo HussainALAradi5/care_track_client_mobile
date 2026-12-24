@@ -45,7 +45,7 @@ class _SearchSelectSheetState extends State<SearchSelectSheet> {
     final c = _controller;
     if (c.loading) return const Center(child: CircularProgressIndicator());
     if (c.error != null) return ErrorState(error: c.error!, onRetry: c.retry);
-    if (c.items.isEmpty && widget.clearLabel == null) return const Center(child: Text(SearchSelectTexts.empty));
+    if (c.items.isEmpty && widget.clearLabel == null) return Center(child: Text(SearchSelectTexts.empty));
     return ListView(
       children: [
         if (widget.clearLabel != null)
@@ -76,9 +76,9 @@ class _SearchSelectSheetState extends State<SearchSelectSheet> {
               const SizedBox(height: AppSpacing.medium),
               TextField(
                 autofocus: true,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: SearchSelectTexts.search,
-                  prefixIcon: Icon(Icons.search_rounded),
+                  prefixIcon: const Icon(Icons.search_rounded),
                 ),
                 onChanged: _controller.search,
               ),

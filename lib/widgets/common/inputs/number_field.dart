@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../utilities/text/digits.dart';
+
 /// A number typed into a form: its rule shows under it, in the error colour while what is typed breaks it.
 class NumberField extends StatelessWidget {
   const NumberField({
@@ -23,6 +25,7 @@ class NumberField extends StatelessWidget {
   Widget build(BuildContext context) => TextField(
     controller: controller,
     keyboardType: TextInputType.numberWithOptions(decimal: decimal),
+    inputFormatters: const [LatinDigitsFormatter()],
     decoration: InputDecoration(
       labelText: label,
       helperText: rule,

@@ -26,7 +26,7 @@ class VisitHidingController extends AsyncNotifier<VisitHiding?> {
   /// Read again whatever the outcome: a colleague may have changed it, or the answer was lost.
   Future<void> _change(Future<void> Function(String hospitalId) call) async {
     final hospitalId = ref.read(visitHospitalIdProvider);
-    if (hospitalId == null) throw const UserFacingError(CommonTexts.genericError);
+    if (hospitalId == null) throw UserFacingError(CommonTexts.genericError);
     try {
       await call(hospitalId);
     } finally {

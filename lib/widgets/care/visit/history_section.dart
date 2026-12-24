@@ -84,7 +84,7 @@ class HistorySection extends ConsumerWidget {
         FilledButton.tonalIcon(
           onPressed: () => _add(context),
           icon: const Icon(Icons.add_rounded),
-          label: const Text(HistoryTexts.add),
+          label: Text(HistoryTexts.add),
         ),
       ],
     );

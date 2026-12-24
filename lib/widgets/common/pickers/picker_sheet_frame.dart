@@ -22,8 +22,8 @@ class PickerSheetFrame extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text(PickerTexts.cancel)),
-              TextButton(onPressed: onDone, child: const Text(PickerTexts.done)),
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(PickerTexts.cancel)),
+              TextButton(onPressed: onDone, child: Text(PickerTexts.done)),
             ],
           ),
           ?header,

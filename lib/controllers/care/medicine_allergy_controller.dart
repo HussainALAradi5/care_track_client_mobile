@@ -11,6 +11,6 @@ import 'visit_hospital_provider.dart';
 final medicineAllergyProvider = FutureProvider.autoDispose
     .family<MedicineAllergy, ({String sessionId, String medicineId})>((ref, of) async {
       final hospitalId = ref.watch(visitHospitalIdProvider);
-      if (hospitalId == null) throw const UserFacingError(CommonTexts.forbidden);
+      if (hospitalId == null) throw UserFacingError(CommonTexts.forbidden);
       return ref.read(allergyServiceProvider).check(hospitalId, of.sessionId, of.medicineId);
     });

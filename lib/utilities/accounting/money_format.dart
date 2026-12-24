@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-final _money = NumberFormat('#,##0.000');
+final _money = NumberFormat('#,##0.000', 'en');
 
 /// "1,250.000" from an amount or the server's "1250.000" text (blank stays blank).
 String formatMoney(Object? value) {

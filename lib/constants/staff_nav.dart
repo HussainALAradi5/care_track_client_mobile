@@ -19,7 +19,7 @@ class StaffNav {
   /// The phone's bottom bar: this many screens, then More for the rest (all of them when they fit).
   static const visibleTabs = 4;
 
-  static const items = [
+  static List<StaffNavItem> get items => [
     StaffNavItem(
       label: StaffTexts.navQueue,
       icon: Icons.inbox_outlined,

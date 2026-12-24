@@ -25,7 +25,7 @@ class LeaveRequestsScreen extends ConsumerWidget {
     final controller = ref.read(leaveRequestsProvider.notifier);
     final options = [
       for (final status in LeaveStatus.values) FilterOption(value: status, label: StatusStyles.leave[status]!.label),
-      const FilterOption<LeaveStatus>(value: null, label: LeaveTexts.all),
+      FilterOption<LeaveStatus>(value: null, label: LeaveTexts.all),
     ];
     return StaffPage(
       title: LeaveTexts.requestsTitle,

@@ -24,7 +24,7 @@ import '../../widgets/layout/staff_page.dart';
 class DeskScreen extends ConsumerWidget {
   const DeskScreen({super.key});
 
-  static const _tabLabels = {
+  static Map<AppointmentStatus, String> get _tabLabels => {
     AppointmentStatus.scheduled: StaffTexts.waitingToArrive,
     AppointmentStatus.checkedIn: StaffTexts.checkedInTab,
   };
@@ -83,7 +83,7 @@ class DeskScreen extends ConsumerWidget {
   }
 
   Future<void> _noShow(BuildContext context, DeskController controller, Appointment appointment) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: StaffTexts.noShowTitle,
       message: StaffTexts.noShowBody,
       confirmLabel: StaffTexts.noShow,
@@ -101,7 +101,7 @@ class DeskScreen extends ConsumerWidget {
   }
 
   Future<void> _notSeen(BuildContext context, DeskController controller, Appointment appointment) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: StaffTexts.notSeenTitle,
       message: StaffTexts.notSeenBody,
       confirmLabel: StaffTexts.notSeen,

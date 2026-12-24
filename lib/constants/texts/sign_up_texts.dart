@@ -1,40 +1,40 @@
+import '../../l10n/texts.dart';
+
 /// Text of the Finish signing up form.
 class SignUpTexts {
   const SignUpTexts._();
 
-  static const createAccount = 'Create an account';
-  static const title = 'Finish signing up';
-  static const lead =
-      'Tell us a little about you and choose the hospital you visit. You can book there as soon as you finish.';
-  static const signedInAs = 'Signed in as';
-  static const aboutTitle = 'About you';
-  static const gender = 'Gender';
-  static const female = 'Female';
-  static const male = 'Male';
-  static const maritalStatus = 'Marital status';
-  static const single = 'Single';
-  static const married = 'Married';
-  static const dateOfBirth = 'Date of birth';
-  static const dateOfBirthHint = 'It can be entered only once';
-  static const phone = 'Mobile number';
-  static const phoneHint = 'Optional, with the country code, for example +97333123456';
-  static const phoneInvalid = 'Start with + and the country code, digits only.';
-  static const homeTitle = 'Where you live';
-  static const nationality = 'Nationality';
-  static const residenceCountry = 'Country you live in';
-  static const residenceCity = 'City';
-  static const address = 'Address';
-  static const addressInvalid = 'Enter your address.';
-  static const hospitalTitle = 'Your hospital';
-  static const hospitalLead = 'Hospitals in or serving your city come first.';
-  static const hospital = 'Hospital';
-  static const hospitalPlaceholder = 'Type to find a hospital';
-  static const choose = 'Type to search';
-  static const required = 'Required';
-  static const submit = 'Finish signing up';
-  static const missing = 'Fill in the highlighted fields first.';
-  static const done = 'Welcome to CareTrack. Your account is ready.';
-  static const useAnother = 'Use another account';
-  static const patientNote =
-      'Every new account starts as a patient. Hospital staff get their access from an administrator.';
+  static String get createAccount => texts.signUpCreateAccount;
+  static String get title => texts.signUpTitle;
+  static String get lead => texts.signUpLead;
+  static String get signedInAs => texts.signUpSignedInAs;
+  static String get aboutTitle => texts.signUpAboutTitle;
+  static String get gender => texts.signUpGender;
+  static String get female => texts.signUpFemale;
+  static String get male => texts.signUpMale;
+  static String get maritalStatus => texts.signUpMaritalStatus;
+  static String get single => texts.signUpSingle;
+  static String get married => texts.signUpMarried;
+  static String get dateOfBirth => texts.signUpDateOfBirth;
+  static String get dateOfBirthHint => texts.signUpDateOfBirthHint;
+  static String get phone => texts.signUpPhone;
+  static String get phoneHint => texts.signUpPhoneHint;
+  static String get phoneInvalid => texts.signUpPhoneInvalid;
+  static String get homeTitle => texts.signUpHomeTitle;
+  static String get nationality => texts.signUpNationality;
+  static String get residenceCountry => texts.signUpResidenceCountry;
+  static String get residenceCity => texts.signUpResidenceCity;
+  static String get address => texts.signUpAddress;
+  static String get addressInvalid => texts.signUpAddressInvalid;
+  static String get hospitalTitle => texts.signUpHospitalTitle;
+  static String get hospitalLead => texts.signUpHospitalLead;
+  static String get hospital => texts.signUpHospital;
+  static String get hospitalPlaceholder => texts.signUpHospitalPlaceholder;
+  static String get choose => texts.signUpChoose;
+  static String get required => texts.signUpRequired;
+  static String get submit => texts.signUpSubmit;
+  static String get missing => texts.signUpMissing;
+  static String get done => texts.signUpDone;
+  static String get useAnother => texts.signUpUseAnother;
+  static String get patientNote => texts.signUpPatientNote;
 }

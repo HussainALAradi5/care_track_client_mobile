@@ -29,8 +29,8 @@ class RegisterHere extends ConsumerWidget {
     if (ref.watch(childInCareProvider) != null) return const SizedBox.shrink();
     final hospitals = ref.watch(patientContextProvider).value?.hospitals ?? const [];
     if (hospitals.any((h) => h.id == hospital.id)) {
-      return const Align(
-        alignment: Alignment.centerLeft,
+      return Align(
+        alignment: AlignmentDirectional.centerStart,
         child: StatusChip(status: HospitalStyles.registered),
       );
     }

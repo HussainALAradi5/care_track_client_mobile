@@ -22,7 +22,7 @@ class TeamScreen extends ConsumerWidget {
         value: ref.watch(myTeamProvider),
         onRetry: () => ref.invalidate(myTeamProvider),
         data: (team) => team.isEmpty
-            ? const EmptyState(icon: Icons.groups_rounded, title: TeamTexts.teamEmpty, hint: TeamTexts.teamEmptyHint)
+            ? EmptyState(icon: Icons.groups_rounded, title: TeamTexts.teamEmpty, hint: TeamTexts.teamEmptyHint)
             : Column(children: [for (final m in team) TeamMemberTile(member: m)]),
       ),
     ],

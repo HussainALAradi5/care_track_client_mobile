@@ -42,7 +42,7 @@ class BookingsScreen extends ConsumerWidget {
   }
 
   Future<void> _withdraw(BuildContext context, WidgetRef ref, Booking booking) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: BookingTexts.cancelTitle,
       message: BookingTexts.cancelBody,
       confirmLabel: BookingTexts.withdraw,

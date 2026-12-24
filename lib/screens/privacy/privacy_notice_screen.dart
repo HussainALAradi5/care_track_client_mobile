@@ -15,7 +15,7 @@ class PrivacyNoticeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notices = ref.watch(dueNoticesProvider).value ?? const [];
     return Scaffold(
-      appBar: AppBar(title: const Text(PrivacyTexts.noticeTitle), automaticallyImplyLeading: false),
+      appBar: AppBar(title: Text(PrivacyTexts.noticeTitle), automaticallyImplyLeading: false),
       body: notices.isEmpty
           ? null
           : SingleChildScrollView(

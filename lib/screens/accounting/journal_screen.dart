@@ -14,7 +14,7 @@ import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/common/status/status_chip.dart';
 import '../../widgets/layout/books_page.dart';
 
-const _statusStyles = {
+Map<String, StatusStyle> get _statusStyles => {
   'DRAFT': StatusStyle(label: AccountingTexts.draft, tone: StatusTone.info, icon: Icons.edit_note_rounded),
   'POSTED': StatusStyle(label: AccountingTexts.posted, tone: StatusTone.success, icon: Icons.task_alt_rounded),
   'REVERSED': StatusStyle(label: AccountingTexts.reversed, tone: StatusTone.neutral, icon: Icons.undo_rounded),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../utilities/text/isolate.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/texts/takeover_texts.dart';
 import '../../../controllers/auth/auth_controller.dart';
@@ -50,7 +51,7 @@ class TakeoverNotice extends ConsumerWidget {
             : TakeoverTexts.waitingTitle(request.askedDoctorName),
         hint: isAsked ? TakeoverTexts.askedHint : TakeoverTexts.waitingHint,
         children: [
-          Text(request.reason),
+          Text(isolate(request.reason)),
           const SizedBox(height: AppSpacing.medium),
           Wrap(
             spacing: AppSpacing.small,

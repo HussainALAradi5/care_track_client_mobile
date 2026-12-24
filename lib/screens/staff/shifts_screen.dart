@@ -54,7 +54,7 @@ class ShiftsScreen extends ConsumerWidget {
                         for (final p in people) p.id: p.name,
                       }.entries)
                         Padding(
-                          padding: const EdgeInsets.only(right: 8),
+                          padding: const EdgeInsetsDirectional.only(end: 8),
                           child: ChoiceChip(
                             label: Text(entry.value),
                             selected: filter == entry.key,
@@ -83,7 +83,7 @@ class ShiftsScreen extends ConsumerWidget {
   }
 
   Future<void> _remove(BuildContext context, ShiftsController controller, ClinicianShift shift) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: ShiftTexts.removeTitle,
       message: ShiftTexts.removeBody,
       confirmLabel: ShiftTexts.remove,

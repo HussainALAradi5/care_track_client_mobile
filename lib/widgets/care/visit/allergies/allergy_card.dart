@@ -34,7 +34,7 @@ class AllergyCard extends StatelessWidget {
         if (allergy.isActive && onClose != null)
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: TextButton(onPressed: onClose, child: const Text(AllergyTexts.close)),
+            child: TextButton(onPressed: onClose, child: Text(AllergyTexts.close)),
           ),
       ],
     );

@@ -41,7 +41,7 @@ class MyRequestsScreen extends ConsumerWidget {
   }
 
   Future<void> _cancel(BuildContext context, MyRequestsController controller, StaffRequest request) async {
-    const config = ConfirmConfig(
+    final config = ConfirmConfig(
       title: StaffRequestTexts.cancelTitle,
       message: StaffRequestTexts.cancelBody,
       confirmLabel: StaffRequestTexts.cancel,

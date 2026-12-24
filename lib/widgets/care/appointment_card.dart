@@ -93,16 +93,16 @@ class AppointmentCard extends StatelessWidget {
           ],
           if (onOpen != null)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton.icon(
                 onPressed: onOpen,
                 icon: const Icon(Icons.description_outlined),
-                label: const Text(MyVisitTexts.open),
+                label: Text(MyVisitTexts.open),
               ),
             ),
           if (canCancel)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Theme(

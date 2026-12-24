@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../enums/facilities/hospital_type.dart';
@@ -12,47 +14,52 @@ import 'texts/hospital_texts.dart';
 class HospitalStyles {
   const HospitalStyles._();
 
-  static const opening = <OpeningState, StatusStyle>{
+  static Map<OpeningState, StatusStyle> get opening => {
     OpeningState.open24Hours: StatusStyle(
-      label: 'Open 24 hours',
+      label: texts.hospitalStylesOpeningOpen24Hours,
       tone: StatusTone.info,
       icon: Icons.all_inclusive_rounded,
     ),
-    OpeningState.openNow: StatusStyle(label: 'Open now', tone: StatusTone.success, icon: Icons.door_front_door_rounded),
+    OpeningState.openNow: StatusStyle(
+      label: texts.hospitalStylesOpeningOpenNow,
+      tone: StatusTone.success,
+      icon: Icons.door_front_door_rounded,
+    ),
     OpeningState.closingSoon: StatusStyle(
-      label: 'Closing soon',
+      label: texts.hospitalStylesOpeningClosingSoon,
       tone: StatusTone.warning,
       icon: Icons.hourglass_bottom_rounded,
     ),
     OpeningState.closedNow: StatusStyle(
-      label: 'Closed now',
+      label: texts.hospitalStylesOpeningClosedNow,
       tone: StatusTone.danger,
       icon: Icons.door_back_door_rounded,
     ),
   };
 
-  static const type = <HospitalType, StatusStyle>{
+  static Map<HospitalType, StatusStyle> get type => {
     HospitalType.public: StatusStyle(
-      label: 'Public · free',
+      label: texts.hospitalStylesTypePublic,
       tone: StatusTone.info,
       icon: Icons.account_balance_rounded,
     ),
-    HospitalType.private: StatusStyle(label: 'Private · paid', tone: StatusTone.neutral, icon: Icons.payments_rounded),
+    HospitalType.private: StatusStyle(
+      label: texts.hospitalStylesTypePrivate,
+      tone: StatusTone.neutral,
+      icon: Icons.payments_rounded,
+    ),
   };
 
-  static const registered = StatusStyle(
-    label: CareModeTexts.registered,
-    tone: StatusTone.success,
-    icon: Icons.how_to_reg_rounded,
-  );
+  static StatusStyle get registered =>
+      StatusStyle(label: CareModeTexts.registered, tone: StatusTone.success, icon: Icons.how_to_reg_rounded);
 
-  static final openingFilters = <FilterOption<OpeningState>>[
-    const FilterOption(value: null, label: HospitalTexts.all),
+  static List<FilterOption<OpeningState>> get openingFilters => [
+    FilterOption(value: null, label: HospitalTexts.all),
     for (final state in OpeningState.values) FilterOption(value: state, label: opening[state]!.label),
   ];
 
-  static final typeFilters = <FilterOption<HospitalType>>[
-    const FilterOption(value: null, label: HospitalTexts.publicAndPrivate),
+  static List<FilterOption<HospitalType>> get typeFilters => [
+    FilterOption(value: null, label: HospitalTexts.publicAndPrivate),
     for (final kind in HospitalType.values) FilterOption(value: kind, label: type[kind]!.label),
   ];
 }

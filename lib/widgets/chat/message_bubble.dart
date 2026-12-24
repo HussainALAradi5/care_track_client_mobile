@@ -10,6 +10,7 @@ import '../../models/chat/message_history.dart';
 import '../../models/chat/reaction_group.dart';
 import '../../utilities/files/files_of.dart';
 import '../../utilities/time/dates.dart';
+import '../../utilities/text/isolate.dart';
 import '../files/stored_files.dart';
 import 'edit_history.dart';
 import 'reaction_chips.dart';
@@ -44,7 +45,7 @@ class MessageBubble extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
       child: GestureDetector(
         onLongPress: message.deleted ? null : onLongPress,
         child: Container(
@@ -73,7 +74,7 @@ class MessageBubble extends StatelessWidget {
               if (message.deleted)
                 Text(ChatTexts.deleted, style: text.bodyMedium?.copyWith(fontStyle: FontStyle.italic))
               else if (message.text != null)
-                Text(message.text!, style: text.bodyMedium),
+                Text(isolate(message.text!), style: text.bodyMedium),
               if (message.attachments.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.tiny),

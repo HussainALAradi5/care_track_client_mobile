@@ -1,13 +1,16 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
+
 class HomeTexts {
   const HomeTexts._();
 
-  static String greeting(String name) => name.isEmpty ? 'Hello' : 'Hello, $name';
-  static const subtitle = 'Here is where things stand today.';
-  static const openRequests = 'Waiting';
-  static const upcoming = 'Upcoming';
-  static const completed = 'Completed';
-  static const nextVisit = 'Next visit';
-  static const noNextVisit = 'No visit booked';
-  static const noNextVisitHint = 'Request a time with the care team and it will appear here once confirmed.';
-  static const journey = 'Visit journey';
+  static String greeting(String name) => name.isEmpty ? texts.homeGreeting : texts.homeGreeting2(isolate(name));
+  static String get subtitle => texts.homeSubtitle;
+  static String get openRequests => texts.homeOpenRequests;
+  static String get upcoming => texts.homeUpcoming;
+  static String get completed => texts.homeCompleted;
+  static String get nextVisit => texts.homeNextVisit;
+  static String get noNextVisit => texts.homeNoNextVisit;
+  static String get noNextVisitHint => texts.homeNoNextVisitHint;
+  static String get journey => texts.homeJourney;
 }

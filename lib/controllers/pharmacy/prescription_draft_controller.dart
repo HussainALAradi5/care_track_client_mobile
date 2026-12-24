@@ -71,7 +71,7 @@ class PrescriptionDraftController extends Notifier<PrescriptionDraft> {
   Future<void> send(PrescriptionDraft confirmed) async {
     final hospitalId = ref.read(visitHospitalIdProvider);
     final session = ref.read(visitProvider(appointmentId)).value?.session;
-    if (hospitalId == null || session == null) throw const UserFacingError(CommonTexts.genericError);
+    if (hospitalId == null || session == null) throw UserFacingError(CommonTexts.genericError);
     final request = CreatePrescriptionRequest(
       expectedSessionVersion: session.version,
       items: [for (final item in confirmed.items) item.toRequest()],
@@ -104,12 +104,12 @@ class PrescriptionDraftController extends Notifier<PrescriptionDraft> {
       return await ref.read(prescriptionServiceProvider).issue(hospitalId, sessionId, request, requestKey: key);
     } catch (error) {
       if (apiErrorCodeOf(error) == ErrorCodes.birthDateRequired) {
-        throw const UserFacingError(PrescriptionTexts.birthDateNeeded);
+        throw UserFacingError(PrescriptionTexts.birthDateNeeded);
       }
       // Elsewhere this code is about a booking request someone else decided.
       if (apiErrorCodeOf(error) != ErrorCodes.idempotencyConflict) rethrow;
       if (ref.mounted && state.requestKey == key) state = state.copyWith(keySpent: true);
-      throw const UserFacingError(PrescriptionTexts.alreadySaved);
+      throw UserFacingError(PrescriptionTexts.alreadySaved);
     }
   }
 }

@@ -64,7 +64,7 @@ class _LicenceDetails extends StatelessWidget {
           child: StatusChip(status: licenceStyles[licence.state]!),
         ),
         const SizedBox(height: AppSpacing.small),
-        if (number == null) const Text(LicenceTexts.none) else DetailLine(label: LicenceTexts.number, value: number),
+        if (number == null) Text(LicenceTexts.none) else DetailLine(label: LicenceTexts.number, value: number),
         if (issuedOn != null) DetailLine(label: LicenceTexts.issuedOn, value: calendarDay(issuedOn)),
         if (expiresOn != null) DetailLine(label: LicenceTexts.expiresOn, value: calendarDay(expiresOn)),
         if (number != null && licence.userType == UserType.doctor)

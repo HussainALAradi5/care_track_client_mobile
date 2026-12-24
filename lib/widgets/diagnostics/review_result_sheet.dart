@@ -48,7 +48,7 @@ class _ReviewResultSheetState extends ConsumerState<ReviewResultSheet> {
       children: [
         Text(order.testName, style: Theme.of(context).textTheme.titleMedium),
         if (latest != null) TestResultView(result: latest, pathOf: staffFilePath(order)),
-        if (!order.needsReview) const Text(TestTexts.nothingToReviewHere),
+        if (!order.needsReview) Text(TestTexts.nothingToReviewHere),
       ],
     );
   }
@@ -84,7 +84,7 @@ class _ReviewResultSheetState extends ConsumerState<ReviewResultSheet> {
           OutlinedButton.icon(
             onPressed: () => ref.read(notes.notifier).readAgain(version),
             icon: const Icon(Icons.done_rounded),
-            label: const Text(TestTexts.readAgain),
+            label: Text(TestTexts.readAgain),
           ),
         ],
       ],

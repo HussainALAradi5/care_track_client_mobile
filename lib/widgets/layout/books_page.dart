@@ -43,14 +43,14 @@ class BooksPage extends ConsumerWidget {
             onRetry: () => ref.invalidate(organizationContextProvider),
             data: (value) {
               if (value.organization == null) {
-                return const EmptyState(
+                return EmptyState(
                   icon: Icons.domain_disabled_rounded,
                   title: AccountingTexts.noOrganization,
                   hint: AccountingTexts.noOrganizationHint,
                 );
               }
               if (!value.can(permission)) {
-                return const EmptyState(
+                return EmptyState(
                   icon: Icons.lock_rounded,
                   title: AccountingTexts.lockedTitle,
                   hint: AccountingTexts.lockedHint,

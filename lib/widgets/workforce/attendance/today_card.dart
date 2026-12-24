@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../constants/direction_icons.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/texts/attendance_texts.dart';
 import '../../../enums/ui/button_variant.dart';
@@ -66,11 +67,11 @@ class TodayCard extends StatelessWidget {
           Text(AttendanceTexts.hours(daysLabel(s.workingDays), shortTime(s.startTime), shortTime(s.endTime))),
         if (day.canClockIn || day.canClockOut || canActOnShift) const SizedBox(height: AppSpacing.medium),
         if (day.canClockIn)
-          AppButton(label: AttendanceTexts.clockIn, icon: Icons.login_rounded, expand: true, onPressed: onClockIn),
+          AppButton(label: AttendanceTexts.clockIn, icon: DirectionIcons.signIn, expand: true, onPressed: onClockIn),
         if (day.canClockOut)
           AppButton(
             label: AttendanceTexts.clockOut,
-            icon: Icons.logout_rounded,
+            icon: DirectionIcons.signOut,
             variant: ButtonVariant.tonal,
             expand: true,
             onPressed: () => onClockOut(day.today!.version),
@@ -78,14 +79,14 @@ class TodayCard extends StatelessWidget {
         if (day.canClockInToShift)
           AppButton(
             label: AttendanceTexts.clockIn,
-            icon: Icons.login_rounded,
+            icon: DirectionIcons.signIn,
             expand: true,
             onPressed: () => onClockInToShift(day.shiftId!),
           ),
         if (day.canClockOutOfShift)
           AppButton(
             label: AttendanceTexts.clockOut,
-            icon: Icons.logout_rounded,
+            icon: DirectionIcons.signOut,
             variant: ButtonVariant.tonal,
             expand: true,
             onPressed: () => onClockOutOfShift(day.shiftId!, shiftRecord!.version),

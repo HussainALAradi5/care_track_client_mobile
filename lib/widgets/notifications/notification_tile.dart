@@ -20,7 +20,7 @@ class NotificationTile extends StatelessWidget {
         onTap: onTap,
         leading: Icon(_iconOf(notification.linkType), color: scheme.primary),
         title: Text(
-          notification.title,
+          notification.sentence,
           style: TextStyle(fontWeight: notification.read ? FontWeight.w400 : FontWeight.w700),
         ),
         subtitle: Text(shortDateTime(notification.createdAt.toLocal())),

@@ -1,3 +1,5 @@
+import '../l10n/texts.dart';
+
 import 'package:flutter/material.dart';
 
 import '../enums/diagnostics/test_order_status.dart';
@@ -12,69 +14,104 @@ import 'texts/test_texts.dart';
 class TestStyles {
   const TestStyles._();
 
-  static const urgent = StatusStyle(label: 'Urgent', tone: StatusTone.danger, icon: Icons.priority_high_rounded);
-  static const urgentResult = StatusStyle(
-    label: TestTexts.urgentResult,
-    tone: StatusTone.danger,
-    icon: Icons.priority_high_rounded,
-  );
+  static StatusStyle get urgent =>
+      StatusStyle(label: texts.testStylesUrgent, tone: StatusTone.danger, icon: Icons.priority_high_rounded);
+  static StatusStyle get urgentResult =>
+      StatusStyle(label: TestTexts.urgentResult, tone: StatusTone.danger, icon: Icons.priority_high_rounded);
 
-  static const comparison = <ValueComparison, StatusStyle>{
+  static Map<ValueComparison, StatusStyle> get comparison => {
     ValueComparison.below: StatusStyle(
-      label: 'Below the range',
+      label: texts.testStylesComparisonBelow,
       tone: StatusTone.warning,
       icon: Icons.arrow_downward_rounded,
     ),
-    ValueComparison.inside: StatusStyle(label: 'Inside the range', tone: StatusTone.info, icon: Icons.check_rounded),
+    ValueComparison.inside: StatusStyle(
+      label: texts.testStylesComparisonInside,
+      tone: StatusTone.info,
+      icon: Icons.check_rounded,
+    ),
     ValueComparison.above: StatusStyle(
-      label: 'Above the range',
+      label: texts.testStylesComparisonAbove,
       tone: StatusTone.warning,
       icon: Icons.arrow_upward_rounded,
     ),
     ValueComparison.notCompared: StatusStyle(
-      label: 'Not compared',
+      label: texts.testStylesComparisonNotCompared,
       tone: StatusTone.neutral,
       icon: Icons.remove_rounded,
     ),
   };
 
-  static const _staff = <TestOrderStatus, StatusStyle>{
-    TestOrderStatus.ordered: StatusStyle(label: 'Ordered', tone: StatusTone.info, icon: Icons.hourglass_top_rounded),
-    TestOrderStatus.started: StatusStyle(label: 'Started', tone: StatusTone.info, icon: Icons.play_arrow_rounded),
-    TestOrderStatus.resulted: StatusStyle(label: 'Result sent', tone: StatusTone.success, icon: Icons.task_alt_rounded),
-    TestOrderStatus.stopped: StatusStyle(label: 'Stopped', tone: StatusTone.danger, icon: Icons.block_rounded),
-    TestOrderStatus.cancelled: StatusStyle(label: 'Cancelled', tone: StatusTone.neutral, icon: Icons.cancel_rounded),
+  static Map<TestOrderStatus, StatusStyle> get _staff => {
+    TestOrderStatus.ordered: StatusStyle(
+      label: texts.testStylesStaffOrdered,
+      tone: StatusTone.info,
+      icon: Icons.hourglass_top_rounded,
+    ),
+    TestOrderStatus.started: StatusStyle(
+      label: texts.testStylesStaffStarted,
+      tone: StatusTone.info,
+      icon: Icons.play_arrow_rounded,
+    ),
+    TestOrderStatus.resulted: StatusStyle(
+      label: texts.testStylesStaffResulted,
+      tone: StatusTone.success,
+      icon: Icons.task_alt_rounded,
+    ),
+    TestOrderStatus.stopped: StatusStyle(
+      label: texts.testStylesStaffStopped,
+      tone: StatusTone.danger,
+      icon: Icons.block_rounded,
+    ),
+    TestOrderStatus.cancelled: StatusStyle(
+      label: texts.testStylesStaffCancelled,
+      tone: StatusTone.neutral,
+      icon: Icons.cancel_rounded,
+    ),
   };
 
-  static const _waiting = StatusStyle(
-    label: 'Waiting for your doctor',
-    tone: StatusTone.info,
-    icon: Icons.hourglass_top_rounded,
-  );
+  static StatusStyle get _waiting =>
+      StatusStyle(label: texts.testStylesWaiting, tone: StatusTone.info, icon: Icons.hourglass_top_rounded);
 
-  static const _patient = <TestOrderStatus, StatusStyle>{
-    TestOrderStatus.ordered: StatusStyle(label: 'To be done', tone: StatusTone.info, icon: Icons.event_rounded),
-    TestOrderStatus.started: StatusStyle(label: 'Being done', tone: StatusTone.info, icon: Icons.hourglass_top_rounded),
+  static Map<TestOrderStatus, StatusStyle> get _patient => {
+    TestOrderStatus.ordered: StatusStyle(
+      label: texts.testStylesPatientOrdered,
+      tone: StatusTone.info,
+      icon: Icons.event_rounded,
+    ),
+    TestOrderStatus.started: StatusStyle(
+      label: texts.testStylesPatientStarted,
+      tone: StatusTone.info,
+      icon: Icons.hourglass_top_rounded,
+    ),
     TestOrderStatus.resulted: _waiting,
-    TestOrderStatus.stopped: StatusStyle(label: 'Not done', tone: StatusTone.neutral, icon: Icons.block_rounded),
-    TestOrderStatus.cancelled: StatusStyle(label: 'Cancelled', tone: StatusTone.neutral, icon: Icons.cancel_rounded),
+    TestOrderStatus.stopped: StatusStyle(
+      label: texts.testStylesPatientStopped,
+      tone: StatusTone.neutral,
+      icon: Icons.block_rounded,
+    ),
+    TestOrderStatus.cancelled: StatusStyle(
+      label: texts.testStylesPatientCancelled,
+      tone: StatusTone.neutral,
+      icon: Icons.cancel_rounded,
+    ),
   };
 
   /// For the care team.
   static StatusStyle forStaff(TestOrder order) => switch (order.resultState) {
     TestResultState.none => _staff[order.status]!,
-    TestResultState.waitingForReview => const StatusStyle(
-      label: 'To review',
+    TestResultState.waitingForReview => StatusStyle(
+      label: texts.testStylesForStaffWaitingForReview,
       tone: StatusTone.warning,
       icon: Icons.rate_review_rounded,
     ),
-    TestResultState.correcting => const StatusStyle(
-      label: 'Corrected, to review',
+    TestResultState.correcting => StatusStyle(
+      label: texts.testStylesForStaffCorrecting,
       tone: StatusTone.warning,
       icon: Icons.rate_review_rounded,
     ),
-    TestResultState.reviewed => const StatusStyle(
-      label: 'Reviewed',
+    TestResultState.reviewed => StatusStyle(
+      label: texts.testStylesForStaffReviewed,
       tone: StatusTone.success,
       icon: Icons.task_alt_rounded,
     ),
@@ -84,13 +121,13 @@ class TestStyles {
   static StatusStyle forPatient(TestOrder order) => switch (order.resultState) {
     TestResultState.none => _patient[order.status]!,
     TestResultState.waitingForReview => _waiting,
-    TestResultState.correcting => const StatusStyle(
-      label: 'Being corrected',
+    TestResultState.correcting => StatusStyle(
+      label: texts.testStylesForPatientCorrecting,
       tone: StatusTone.info,
       icon: Icons.edit_rounded,
     ),
-    TestResultState.reviewed => const StatusStyle(
-      label: 'Result ready',
+    TestResultState.reviewed => StatusStyle(
+      label: texts.testStylesForPatientReviewed,
       tone: StatusTone.success,
       icon: Icons.task_alt_rounded,
     ),

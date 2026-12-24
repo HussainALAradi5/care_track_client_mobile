@@ -42,13 +42,13 @@ class AllergyHistory extends ConsumerWidget {
           FilledButton.tonalIcon(
             onPressed: () => _open(context, AddAllergySheet(patientId: patientId), AllergyTexts.added),
             icon: const Icon(Icons.add_rounded),
-            label: const Text(AllergyTexts.add),
+            label: Text(AllergyTexts.add),
           ),
           if (overview.state != AllergyState.recorded)
             OutlinedButton(
               onPressed: () =>
                   _open(context, ConfirmNoAllergiesSheet(patientId: patientId), AllergyTexts.confirmedNone),
-              child: const Text(AllergyTexts.confirmNone),
+              child: Text(AllergyTexts.confirmNone),
             ),
         ],
       ),

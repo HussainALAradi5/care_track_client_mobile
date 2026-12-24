@@ -52,9 +52,9 @@ class BookingCard extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(
+                    TextSpan(
                       text: '${BookingTexts.rejectedBecause}: ',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     TextSpan(text: booking.rejectionReason),
                   ],
@@ -64,7 +64,7 @@ class BookingCard extends StatelessWidget {
             ],
             if (booking.waiting && onWithdraw != null)
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: AppButton(label: BookingTexts.withdraw, variant: ButtonVariant.text, onPressed: onWithdraw),
               ),
           ],

@@ -1,4 +1,5 @@
 import '../../enums/notifications/notification_link_type.dart';
+import '../../constants/texts/notification_texts.dart';
 
 /// Server NotificationDto: one inbox row. It says what happened and what it opens, never clinical or salary details.
 class AppNotification {
@@ -18,12 +19,17 @@ class AppNotification {
 
   /// The server's notification type, as sent.
   final String type;
+
+  /// The server's words, in English.
   final String title;
   final NotificationLinkType linkType;
   final String? linkId;
   final String? hospitalId;
   final bool read;
   final DateTime createdAt;
+
+  /// What happened, in the reader's language.
+  String get sentence => NotificationTexts.sentence(type, title);
 
   /// The child, when the person hears about it as a guardian.
   final String? aboutPatientId;

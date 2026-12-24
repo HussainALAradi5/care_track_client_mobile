@@ -1,3 +1,5 @@
+import '../../constants/texts/common_texts.dart';
+
 const _hourMinutes = 60;
 const _dayMinutes = 24 * _hourMinutes;
 
@@ -5,9 +7,11 @@ const _dayMinutes = 24 * _hourMinutes;
 String? remainingLabel(DateTime until, DateTime now) {
   final minutes = until.difference(now).inMinutes;
   if (minutes <= 0) return null;
-  if (minutes >= _dayMinutes) return '${minutes ~/ _dayMinutes} d ${(minutes % _dayMinutes) ~/ _hourMinutes} h';
-  if (minutes >= _hourMinutes) return '${minutes ~/ _hourMinutes} h ${minutes % _hourMinutes} min';
-  return '$minutes min';
+  if (minutes >= _dayMinutes) {
+    return CommonTexts.shortDays(minutes ~/ _dayMinutes, (minutes % _dayMinutes) ~/ _hourMinutes);
+  }
+  if (minutes >= _hourMinutes) return CommonTexts.shortHours(minutes ~/ _hourMinutes, minutes % _hourMinutes);
+  return CommonTexts.shortMinutes(minutes);
 }
 
 /// How much of [start, end) is left at [now], from 1 (all) to 0 (none).

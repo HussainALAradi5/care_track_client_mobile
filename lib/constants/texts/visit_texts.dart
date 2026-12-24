@@ -1,63 +1,61 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
 import '../../enums/care/treatment_category.dart';
 
 /// Text of the clinician's visit screen.
 class VisitTexts {
   const VisitTexts._();
 
-  static const title = 'Visit';
-  static const section = 'Visit';
-  static const patientNotArrived = 'The patient has not been checked in.';
-  static const noRoom = 'You have no room planned today. Ask the scheduler to plan one.';
-  static String checkIn(String room) => 'Check in to $room';
-  static String checkedIn(String room) => 'You are checked in to $room.';
-  static String inRoom(String room, String until) => 'You are in $room, planned until $until.';
-  static const checkOut = 'Check out';
-  static String checkedOut(String room) => 'You checked out of $room.';
+  static String get title => texts.visitTitle;
+  static String get section => texts.visitSection;
+  static String get patientNotArrived => texts.visitPatientNotArrived;
+  static String get noRoom => texts.visitNoRoom;
+  static String checkIn(String room) => texts.visitCheckIn(isolate(room));
+  static String checkedIn(String room) => texts.visitCheckedIn(isolate(room));
+  static String inRoom(String room, String until) => texts.visitInRoom(isolate(room), isolate(until));
+  static String get checkOut => texts.visitCheckOut;
+  static String checkedOut(String room) => texts.visitCheckedOut(isolate(room));
 
-  static const start = 'Start visit';
-  static const notStarted = 'This visit has not started yet.';
-  static const started = 'Visit started.';
-  static const doctor = 'Doctor';
-  static const startedAt = 'Started';
-  static const endedAt = 'Ended';
-  static const summary = 'Summary';
+  static String get start => texts.visitStart;
+  static String get notStarted => texts.visitNotStarted;
+  static String get started => texts.visitStarted;
+  static String get doctor => texts.visitDoctor;
+  static String get startedAt => texts.visitStartedAt;
+  static String get endedAt => texts.visitEndedAt;
+  static String get summary => texts.visitSummary;
 
-  static const treatments = 'Treatments';
-  static const noTreatments = 'No treatments recorded yet';
-  static const addTreatment = 'Add treatment';
-  static const treatmentAdded = 'Treatment added.';
-  static const treatmentAlreadySaved = 'This treatment was already saved. Check the list.';
-  static const treatmentType = 'Treatment';
-  static const chooseTreatment = 'Choose a treatment';
-  static const whatWasDone = 'What was done';
-  static const outcome = 'Outcome';
-  static String outcomeLine(String outcome) => 'Outcome: $outcome';
-  static String typeDetail(TreatmentCategory category, int minutes) => '${categories[category]} · $minutes min';
+  static String get treatments => texts.visitTreatments;
+  static String get noTreatments => texts.visitNoTreatments;
+  static String get addTreatment => texts.visitAddTreatment;
+  static String get treatmentAdded => texts.visitTreatmentAdded;
+  static String get treatmentAlreadySaved => texts.visitTreatmentAlreadySaved;
+  static String get treatmentType => texts.visitTreatmentType;
+  static String get chooseTreatment => texts.visitChooseTreatment;
+  static String get whatWasDone => texts.visitWhatWasDone;
+  static String get outcome => texts.visitOutcome;
+  static String outcomeLine(String outcome) => texts.visitOutcomeLine(isolate(outcome));
+  static String typeDetail(TreatmentCategory category, int minutes) =>
+      texts.visitTypeDetail(categories[category]!, minutes);
 
-  static const handOver = 'Hand over';
-  static const handOverTitle = 'Hand over this visit';
-  static const handOverHint =
-      'A doctor in the room gets the visit at once. A doctor who is free elsewhere is asked first, and you stay '
-      'responsible until they accept.';
-  static const noCandidates =
-      "No other doctor of this patient's care team is in the room, or at work and free. An administrator can add a "
-      'doctor to the care team.';
-  static const checkAgain = 'Check again';
-  static const reason = 'Reason';
-  static String handedOver(String name) => 'Visit handed over to $name.';
+  static String get handOver => texts.visitHandOver;
+  static String get handOverTitle => texts.visitHandOverTitle;
+  static String get handOverHint => texts.visitHandOverHint;
+  static String get noCandidates => texts.visitNoCandidates;
+  static String get checkAgain => texts.visitCheckAgain;
+  static String get reason => texts.visitReason;
+  static String handedOver(String name) => texts.visitHandedOver(isolate(name));
 
-  static const finish = 'Finish visit';
-  static const finishTitle = 'Finish this visit';
-  static const finishHint =
-      'The patient can read this summary once the visit is finished. It cannot be changed afterwards.';
-  static const finished = 'Visit finished. The patient can now read the summary.';
+  static String get finish => texts.visitFinish;
+  static String get finishTitle => texts.visitFinishTitle;
+  static String get finishHint => texts.visitFinishHint;
+  static String get finished => texts.visitFinished;
 
-  static const categories = {
-    TreatmentCategory.consultation: 'Consultation',
-    TreatmentCategory.procedure: 'Procedure',
-    TreatmentCategory.imaging: 'Imaging',
-    TreatmentCategory.laboratory: 'Laboratory',
-    TreatmentCategory.emergency: 'Emergency',
-    TreatmentCategory.therapy: 'Therapy',
+  static Map<TreatmentCategory, String> get categories => {
+    TreatmentCategory.consultation: texts.visitCategoriesConsultation,
+    TreatmentCategory.procedure: texts.visitCategoriesProcedure,
+    TreatmentCategory.imaging: texts.visitCategoriesImaging,
+    TreatmentCategory.laboratory: texts.visitCategoriesLaboratory,
+    TreatmentCategory.emergency: texts.visitCategoriesEmergency,
+    TreatmentCategory.therapy: texts.visitCategoriesTherapy,
   };
 }

@@ -1,29 +1,32 @@
+import '../../utilities/text/isolate.dart';
+import '../../l10n/texts.dart';
+
 /// Text of the shifts screen.
 class ShiftTexts {
   const ShiftTexts._();
 
-  static const title = 'Shifts';
-  static const subtitle = "Who works when. A booking can only be confirmed inside the doctor's shift.";
-  static const addTitle = 'Add a shift';
-  static const clinician = 'Doctor or nurse';
-  static const date = 'Date';
-  static const start = 'Starts at';
-  static const length = 'Length';
-  static String hours(int hours) => '$hours h';
-  static const add = 'Add shift';
-  static const added = 'Shift added.';
-  static const noClinicians = 'No doctors or nurses have a clinical role at this hospital yet.';
-  static const everyone = 'Everyone';
-  static const empty = 'No upcoming shifts.';
-  static const emptyHint = 'Add a shift so booking requests in that time can be confirmed.';
-  static const onShift = 'On shift';
-  static const shiftEnded = 'Shift ended';
-  static String startsIn(String label) => 'Starts in $label';
-  static const remove = 'Remove';
-  static const removeTitle = 'Remove this shift?';
-  static const removeBody = 'Bookings in this time can no longer be confirmed for this person.';
-  static const removed = 'Shift removed.';
-  static const inPast = 'Choose a start time in the future.';
-  static const pickClinician = 'Choose who works this shift.';
-  static const preview = 'New shift';
+  static String get title => texts.shiftTitle;
+  static String get subtitle => texts.shiftSubtitle;
+  static String get addTitle => texts.shiftAddTitle;
+  static String get clinician => texts.shiftClinician;
+  static String get date => texts.shiftDate;
+  static String get start => texts.shiftStart;
+  static String get length => texts.shiftLength;
+  static String hours(int hours) => texts.shiftHours(hours);
+  static String get add => texts.shiftAdd;
+  static String get added => texts.shiftAdded;
+  static String get noClinicians => texts.shiftNoClinicians;
+  static String get everyone => texts.shiftEveryone;
+  static String get empty => texts.shiftEmpty;
+  static String get emptyHint => texts.shiftEmptyHint;
+  static String get onShift => texts.shiftOnShift;
+  static String get shiftEnded => texts.shiftShiftEnded;
+  static String startsIn(String label) => texts.shiftStartsIn(isolate(label));
+  static String get remove => texts.shiftRemove;
+  static String get removeTitle => texts.shiftRemoveTitle;
+  static String get removeBody => texts.shiftRemoveBody;
+  static String get removed => texts.shiftRemoved;
+  static String get inPast => texts.shiftInPast;
+  static String get pickClinician => texts.shiftPickClinician;
+  static String get preview => texts.shiftPreview;
 }

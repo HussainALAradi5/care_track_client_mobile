@@ -52,7 +52,7 @@ class StaffShell extends ConsumerWidget {
                     label: item.label,
                   ),
                 if (more.isNotEmpty)
-                  const NavigationDestination(icon: Icon(Icons.more_horiz_rounded), label: StaffTexts.navMore),
+                  NavigationDestination(icon: const Icon(Icons.more_horiz_rounded), label: StaffTexts.navMore),
               ],
             ),
     );

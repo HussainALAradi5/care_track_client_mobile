@@ -74,7 +74,7 @@ class NotificationOpener {
       final children = await _ref.read(familyProvider.future).catchError((Object _) => const <MyChild>[]);
       child = ChildInCare.of(children).where((person) => person.id == childId).firstOrNull;
       if (child == null) {
-        _ref.read(appToastProvider.notifier).show(const AppToast(message: FamilyTexts.accessEnded));
+        _ref.read(appToastProvider.notifier).show(AppToast(message: FamilyTexts.accessEnded));
         return false;
       }
     }

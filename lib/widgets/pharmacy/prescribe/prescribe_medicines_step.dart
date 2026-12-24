@@ -37,7 +37,7 @@ class PrescribeMedicinesStep extends ConsumerWidget {
           OutlinedButton.icon(
             onPressed: ref.read(prescriptionDraftProvider(appointmentId).notifier).addItem,
             icon: const Icon(Icons.add_rounded),
-            label: const Text(PrescriptionTexts.addMedicine),
+            label: Text(PrescriptionTexts.addMedicine),
           ),
         ],
       ],

@@ -12,7 +12,7 @@ class PatientHistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text(HistoryTexts.section)),
+    appBar: AppBar(title: Text(HistoryTexts.section)),
     body: ListView(
       padding: AppSpacing.page,
       children: [HistorySection(patientId: patientId)],

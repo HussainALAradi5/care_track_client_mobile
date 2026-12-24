@@ -38,6 +38,6 @@ class _SaveFileButtonState extends ConsumerState<SaveFileButton> {
     final onPressed = _busy ? null : _save;
     return widget.compact
         ? IconButton(tooltip: FileTexts.save, onPressed: onPressed, icon: icon)
-        : TextButton.icon(onPressed: onPressed, icon: icon, label: const Text(FileTexts.savePdf));
+        : TextButton.icon(onPressed: onPressed, icon: icon, label: Text(FileTexts.savePdf));
   }
 }

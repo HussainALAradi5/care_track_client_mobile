@@ -65,6 +65,6 @@ class _DecodedPictureState extends State<DecodedPicture> {
     fit: BoxFit.contain,
     excludeFromSemantics: true,
     frameBuilder: (_, picture, _, _) => widget.frame(picture),
-    errorBuilder: (_, _, _) => PictureFailure(error: const UserFacingError(FileTexts.broken), onRetry: widget.onRetry),
+    errorBuilder: (_, _, _) => PictureFailure(error: UserFacingError(FileTexts.broken), onRetry: widget.onRetry),
   );
 }

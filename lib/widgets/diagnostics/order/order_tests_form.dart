@@ -83,7 +83,7 @@ class _OrderTestsFormState extends ConsumerState<OrderTestsForm> {
   List<Widget> _actions(TestOrderDraft draft) => [
     if (_error != null) FormError(error: _error!),
     if (_confirming == null)
-      FilledButton(onPressed: draft.isComplete ? () => _goTo(draft) : null, child: const Text(TestTexts.checkList))
+      FilledButton(onPressed: draft.isComplete ? () => _goTo(draft) : null, child: Text(TestTexts.checkList))
     else ...[
       AppButton(
         label: TestTexts.order,
@@ -93,7 +93,7 @@ class _OrderTestsFormState extends ConsumerState<OrderTestsForm> {
         onDone: _sent,
         onError: _refused,
       ),
-      TextButton(onPressed: _busy ? null : () => _goTo(null), child: const Text(TestTexts.change)),
+      TextButton(onPressed: _busy ? null : () => _goTo(null), child: Text(TestTexts.change)),
     ],
   ];
 
@@ -113,7 +113,7 @@ class _OrderTestsFormState extends ConsumerState<OrderTestsForm> {
             onPressed: _busy ? null : () => Navigator.pop(context),
             icon: const Icon(Icons.close_rounded),
           ),
-          title: const Text(TestTexts.order),
+          title: Text(TestTexts.order),
         ),
         body: SafeArea(
           child: Column(

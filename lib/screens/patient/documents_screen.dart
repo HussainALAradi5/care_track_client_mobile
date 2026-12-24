@@ -21,7 +21,7 @@ class DocumentsScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          const PageHeading(title: DocumentTexts.myDocumentsTitle, subtitle: DocumentTexts.myDocumentsSubtitle),
+          PageHeading(title: DocumentTexts.myDocumentsTitle, subtitle: DocumentTexts.myDocumentsSubtitle),
           const SizedBox(height: 16),
           PagedList<WrittenDocument>(
             value: ref.watch(myDocumentsProvider),
