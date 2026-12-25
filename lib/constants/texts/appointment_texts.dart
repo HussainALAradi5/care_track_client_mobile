@@ -1,3 +1,4 @@
+import '../../enums/care/cancellation_asked_by.dart';
 import '../../l10n/texts.dart';
 import '../../utilities/text/isolate.dart';
 
@@ -13,6 +14,10 @@ class AppointmentTexts {
   static String get cancelConfirm => texts.appointmentCancelConfirm;
   static String get cancelReason => texts.appointmentCancelReason;
   static String get cancelled => texts.appointmentCancelled;
+  static String cancelledByStaff(CancellationAskedBy asker, String reason) => switch (asker) {
+    CancellationAskedBy.hospital => texts.appointmentCancelledByStaff(isolate(reason)),
+    CancellationAskedBy.patient => texts.appointmentCancelledAsAsked(isolate(reason)),
+  };
   static String closedByHospital(String reason) => texts.appointmentClosedByHospital(isolate(reason));
   static String get bookAgain => texts.appointmentBookAgain;
   static String get cancelWindow => texts.appointmentCancelWindow;

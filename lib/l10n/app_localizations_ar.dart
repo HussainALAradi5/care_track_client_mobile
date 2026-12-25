@@ -816,6 +816,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String appointmentCancelledByStaff(String reason) {
+    return 'ألغى المستشفى هذه الزيارة: $reason';
+  }
+
+  @override
+  String appointmentCancelledAsAsked(String reason) {
+    return 'أُلغيت بناءً على طلبكم: $reason';
+  }
+
+  @override
   String appointmentClosedByHospital(String reason) {
     return 'المستشفى مغلق في ذلك اليوم: $reason';
   }
@@ -2402,6 +2412,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationTypeLabelsVisitCancelled => 'زيارة ألغاها المستشفى';
+
+  @override
+  String get notificationTypeLabelsVisitCancelledAsAsked => 'إلغاء الزيارة بناءً على طلبكم';
 
   @override
   String get notificationTypeLabelsPrescriptionReady => 'وصفة طبية جديدة';
@@ -4293,6 +4306,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationSentencesVisitCancelled => 'ألغى المستشفى زيارتكم';
+
+  @override
+  String get notificationSentencesVisitCancelledAsAsked => 'أُلغيت زيارتكم بناءً على طلبكم';
 
   @override
   String get notificationSentencesPrescriptionReady => 'لديكم وصفة طبية جديدة';
