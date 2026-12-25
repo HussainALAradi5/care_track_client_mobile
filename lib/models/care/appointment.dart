@@ -1,5 +1,6 @@
 import '../../enums/care/appointment_room_source.dart';
 import '../../enums/care/appointment_status.dart';
+import '../../enums/care/cancellation_asked_by.dart';
 import '../../enums/identity/user_type.dart';
 import 'move_request.dart';
 
@@ -35,6 +36,7 @@ class Appointment {
     this.price,
     this.cancellationReason,
     this.cancelledByHospital = false,
+    this.cancellationAskedBy,
     this.referralHospitalName,
     this.moveRequest,
     this.movedToAppointmentId,
@@ -80,6 +82,9 @@ class Appointment {
   /// What the patient was shown, in BHD; null on those from before prices were kept.
   final double? price;
   final String? cancellationReason;
+
+  /// Set only when staff cancelled this one visit.
+  final CancellationAskedBy? cancellationAskedBy;
 
   /// The hospital closed on that day, and perhaps named another one to go to.
   final bool cancelledByHospital;
@@ -131,6 +136,7 @@ class Appointment {
     referralHospitalName: json['referralHospitalName'] as String?,
     cancellationReason: json['cancellationReason'] as String?,
     cancelledByHospital: json['cancelledByHospital'] as bool? ?? false,
+    cancellationAskedBy: CancellationAskedBy.fromWire(json['cancellationAskedBy'] as String?),
     moveRequest: json['moveRequest'] == null ? null : MoveRequest.fromJson(json['moveRequest'] as Map<String, dynamic>),
     movedToAppointmentId: json['movedToAppointmentId'] as String?,
     movedTo: _optionalDate(json['movedTo']),

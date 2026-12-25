@@ -233,4 +233,33 @@ void main() {
     await tester.tap(find.text('Book again'));
     expect(again, isTrue);
   });
+
+  testWidgets('a visit staff cancelled says for whom and why, and offers another', (tester) async {
+    for (final (asker, sentence) in [
+      ('HOSPITAL', 'The hospital cancelled this visit: Doctor is ill'),
+      ('PATIENT', 'Cancelled as you asked: Doctor is ill'),
+    ]) {
+      final visit = Appointment.fromJson({
+        'id': 'a1',
+        'code': 'APT-1',
+        'hospitalId': 'h1',
+        'clinicianId': 'd1',
+        'startsAt': '2026-12-16T05:00:00Z',
+        'endsAt': '2026-12-16T05:30:00Z',
+        'cancellationDeadlineAt': '2026-12-15T05:00:00Z',
+        'createdAt': '2026-12-01T05:00:00Z',
+        'status': 'CANCELLED',
+        'version': 1,
+        'cancellationReason': 'Doctor is ill',
+        'cancellationAskedBy': asker,
+      });
+      await pumpScreen(
+        tester,
+        AppointmentCard(appointment: visit, now: DateTime(2026, 12, 14), onBookAgain: () {}),
+        (_) => null,
+      );
+      expect(find.text(sentence), findsOneWidget);
+      expect(find.text('Book again'), findsOneWidget);
+    }
+  });
 }

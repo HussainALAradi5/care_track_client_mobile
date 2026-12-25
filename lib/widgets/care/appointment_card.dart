@@ -109,21 +109,28 @@ class AppointmentCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           VisitPlace(appointment: a),
+          if (a.cancellationAskedBy case final asker?) ...[
+            const SizedBox(height: 12),
+            Text(
+              AppointmentTexts.cancelledByStaff(asker, a.cancellationReason ?? ''),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
           if (a.cancelledByHospital) ...[
             const SizedBox(height: 12),
             Text(AppointmentTexts.closedByHospital(a.cancellationReason ?? ''), style: theme.textTheme.bodySmall),
             if (a.referralHospitalName case final other?)
               Text(BookingTexts.goInstead(other), style: theme.textTheme.bodySmall),
-            if (onBookAgain != null)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  onPressed: onBookAgain,
-                  icon: const Icon(Icons.event_available_rounded),
-                  label: Text(AppointmentTexts.bookAgain),
-                ),
-              ),
           ],
+          if (onBookAgain != null && (a.cancelledByHospital || a.cancellationAskedBy != null))
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                onPressed: onBookAgain,
+                icon: const Icon(Icons.event_available_rounded),
+                label: Text(AppointmentTexts.bookAgain),
+              ),
+            ),
           if (a.movedTo case final moved?)
             Align(
               alignment: AlignmentDirectional.centerStart,

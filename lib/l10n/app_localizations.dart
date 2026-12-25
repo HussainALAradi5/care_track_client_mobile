@@ -1532,6 +1532,18 @@ abstract class AppLocalizations {
   /// **'{amount} BHD, paid at the hospital'**
   String pricePaidThere(String amount);
 
+  /// No description provided for @appointmentCancelledByStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital cancelled this visit: {reason}'**
+  String appointmentCancelledByStaff(String reason);
+
+  /// No description provided for @appointmentCancelledAsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled as you asked: {reason}'**
+  String appointmentCancelledAsAsked(String reason);
+
   /// No description provided for @appointmentClosedByHospital.
   ///
   /// In en, this message translates to:
@@ -4369,6 +4381,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visit cancelled by the hospital'**
   String get notificationTypeLabelsVisitCancelled;
+
+  /// No description provided for @notificationTypeLabelsVisitCancelledAsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit cancelled as you asked'**
+  String get notificationTypeLabelsVisitCancelledAsAsked;
 
   /// No description provided for @notificationTypeLabelsPrescriptionReady.
   ///
@@ -7855,6 +7873,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The hospital cancelled your visit'**
   String get notificationSentencesVisitCancelled;
+
+  /// No description provided for @notificationSentencesVisitCancelledAsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit was cancelled as you asked'**
+  String get notificationSentencesVisitCancelledAsAsked;
 
   /// No description provided for @notificationSentencesPrescriptionReady.
   ///

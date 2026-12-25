@@ -433,6 +433,22 @@
       }
     }
   },
+  "appointmentCancelledByStaff": "The hospital cancelled this visit: {reason}",
+  "@appointmentCancelledByStaff": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentCancelledAsAsked": "Cancelled as you asked: {reason}",
+  "@appointmentCancelledAsAsked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentClosedByHospital": "The hospital is closed on that day: {reason}",
   "@appointmentClosedByHospital": {
     "placeholders": {
@@ -1279,6 +1295,7 @@
   "notificationTypeLabelsBookingRejected": "Booking declined",
   "notificationTypeLabelsAppointmentCancelled": "Appointment cancelled",
   "notificationTypeLabelsVisitCancelled": "Visit cancelled by the hospital",
+  "notificationTypeLabelsVisitCancelledAsAsked": "Visit cancelled as you asked",
   "notificationTypeLabelsPrescriptionReady": "New prescription",
   "notificationTypeLabelsPrescriptionCancelled": "Prescription cancelled",
   "notificationTypeLabelsPaymentRecorded": "Payment recorded",
@@ -2233,6 +2250,7 @@
   "notificationSentencesBookingRejected": "Your booking request was declined",
   "notificationSentencesAppointmentCancelled": "An appointment was cancelled",
   "notificationSentencesVisitCancelled": "The hospital cancelled your visit",
+  "notificationSentencesVisitCancelledAsAsked": "Your visit was cancelled as you asked",
   "notificationSentencesPrescriptionReady": "You have a new prescription",
   "notificationSentencesPrescriptionCancelled": "A prescription was cancelled",
   "notificationSentencesPaymentRecorded": "Your payment was recorded",
