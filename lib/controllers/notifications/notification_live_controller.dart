@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/realtime.dart';
@@ -13,6 +15,7 @@ import '../ui/app_toast_controller.dart';
 import '../workforce/my_rooms_controller.dart';
 import 'notification_inbox_controller.dart';
 import 'unread_count_controller.dart';
+import 'visit_reminders_controller.dart';
 
 /// Runs the live channel while someone is signed in: new rows and read changes flow into the inbox and the badge.
 /// After a reconnect the inbox and count are read again, since messages sent during the gap are gone.
@@ -29,6 +32,10 @@ final notificationLiveProvider = Provider<void>((ref) {
       if (isNew && live.notification.linkType == NotificationLinkType.visit) {
         ref.invalidate(visitProvider);
         ref.invalidate(myRoomsProvider);
+      }
+      // Confirmed or cancelled: the phone's own reminders change with it.
+      if (isNew && live.notification.linkType == NotificationLinkType.appointment) {
+        unawaited(ref.read(visitRemindersProvider.notifier).sync());
       }
       // During quiet hours it still counts, but nothing pops up.
       if (isNew && !live.quiet) {

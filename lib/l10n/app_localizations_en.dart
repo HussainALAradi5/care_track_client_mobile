@@ -10,6 +10,68 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get notificationTypeLabelsVisitReminder => 'Visit reminder';
+
+  @override
+  String get notificationSentencesVisitReminder => 'You have a visit coming up';
+
+  @override
+  String get reminderChannel => 'Visit reminders';
+
+  @override
+  String get reminderQuietChannel => 'Visit reminders in quiet hours';
+
+  @override
+  String get reminderAlertTitle => 'Visit reminder';
+
+  @override
+  String reminderHospitalTime(String time) {
+    return '$time (hospital time)';
+  }
+
+  @override
+  String reminderTwoDays(String time) {
+    return 'You have a visit in two days, at $time. You can still cancel it.';
+  }
+
+  @override
+  String reminderTomorrow(String time) {
+    return 'You have a visit tomorrow at $time.';
+  }
+
+  @override
+  String reminderChildTwoDays(String time) {
+    return 'A child you look after has a visit in two days, at $time. You can still cancel it.';
+  }
+
+  @override
+  String reminderChildTomorrow(String time) {
+    return 'A child you look after has a visit tomorrow at $time.';
+  }
+
+  @override
+  String get reminderOfferTitle => 'Shall we remind you of your visits?';
+
+  @override
+  String get reminderOfferMessage =>
+      'Your phone can remind you two evenings before a visit and the evening before, also when CareTrack is closed. It shows only the time, without names or the hospital. Your phone will ask you to allow it.';
+
+  @override
+  String get reminderOfferAccept => 'Remind me';
+
+  @override
+  String get reminderOfferDecline => 'Not now';
+
+  @override
+  String get reminderStatusOn => 'This phone shows visit reminders';
+
+  @override
+  String get reminderStatusOff => 'This phone does not show visit reminders';
+
+  @override
+  String get reminderTurnOn => 'Turn on';
+
+  @override
   String get paymentTitle => 'Payments';
 
   @override
@@ -2163,7 +2225,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPreferencesProviderNote =>
-      'In the app works now; push and email are saved for when they are connected.';
+      'In the app works now. Push works for visit reminders, which the mobile app shows as alerts of the phone. Other push choices and email are saved for when they are connected.';
 
   @override
   String get notificationInApp => 'In the app';

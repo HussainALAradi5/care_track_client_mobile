@@ -10,6 +10,68 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get notificationTypeLabelsVisitReminder => 'تذكير بزيارة';
+
+  @override
+  String get notificationSentencesVisitReminder => 'لديكم زيارة قريبة';
+
+  @override
+  String get reminderChannel => 'تذكيرات الزيارات';
+
+  @override
+  String get reminderQuietChannel => 'تذكيرات الزيارات في ساعات الهدوء';
+
+  @override
+  String get reminderAlertTitle => 'تذكير بزيارة';
+
+  @override
+  String reminderHospitalTime(String time) {
+    return '$time (بتوقيت المستشفى)';
+  }
+
+  @override
+  String reminderTwoDays(String time) {
+    return 'لديكم زيارة بعد يومين، الساعة $time. ما زال بإمكانكم إلغاؤها.';
+  }
+
+  @override
+  String reminderTomorrow(String time) {
+    return 'لديكم زيارة غدًا الساعة $time.';
+  }
+
+  @override
+  String reminderChildTwoDays(String time) {
+    return 'لدى طفل ترعونه زيارة بعد يومين، الساعة $time. ما زال بإمكانكم إلغاؤها.';
+  }
+
+  @override
+  String reminderChildTomorrow(String time) {
+    return 'لدى طفل ترعونه زيارة غدًا الساعة $time.';
+  }
+
+  @override
+  String get reminderOfferTitle => 'هل نذكّركم بزياراتكم؟';
+
+  @override
+  String get reminderOfferMessage =>
+      'يمكن لهاتفكم تذكيركم قبل الزيارة بمساءين وفي المساء السابق لها، حتى عندما يكون CareTrack مغلقًا. يظهر الوقت فقط، دون أسماء أو اسم المستشفى. سيطلب منكم الهاتف السماح بذلك.';
+
+  @override
+  String get reminderOfferAccept => 'ذكّروني';
+
+  @override
+  String get reminderOfferDecline => 'ليس الآن';
+
+  @override
+  String get reminderStatusOn => 'يعرض هذا الهاتف تذكيرات الزيارات';
+
+  @override
+  String get reminderStatusOff => 'لا يعرض هذا الهاتف تذكيرات الزيارات';
+
+  @override
+  String get reminderTurnOn => 'تشغيل';
+
+  @override
   String get paymentTitle => 'المدفوعات';
 
   @override
@@ -2196,7 +2258,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPreferencesProviderNote =>
-      'الإشعارات داخل التطبيق تعمل الآن؛ أما الإشعارات الفورية والبريد الإلكتروني فيُحفظ اختياركم لها إلى أن يتم ربطها.';
+      'داخل التطبيق يعمل الآن. وتعمل الإشعارات الفورية لتذكيرات الزيارات، ويعرضها تطبيق الهاتف كتنبيهات من الهاتف. أما خيارات الإشعارات الفورية الأخرى والبريد الإلكتروني فتُحفظ إلى حين ربطها.';
 
   @override
   String get notificationInApp => 'في التطبيق';

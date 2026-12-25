@@ -32,5 +32,9 @@ class AppConstants {
   static const staffHospitalKey = 'caretrack.staffHospital';
   static const staffOrganizationKey = 'caretrack.staffOrganization';
   static const careModeKey = 'caretrack.careMode';
+
+  /// The reason for reminders was shown once, and the phone's own question was asked once.
+  static const remindersOfferedKey = 'caretrack.remindersOffered';
+  static const remindersAskedKey = 'caretrack.remindersAsked';
   static const tokenKey = 'caretrack.tokens';
 }

@@ -6,6 +6,7 @@ import 'config/theme/app_theme.dart';
 import 'constants/app_constants.dart';
 import 'controllers/ui/theme_controller.dart';
 import 'widgets/notifications/app_toast_host.dart';
+import 'widgets/notifications/reminders/visit_alert_host.dart';
 import 'controllers/ui/language_controller.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/layout/redraw_on_language.dart';
@@ -28,7 +29,7 @@ class CareTrackApp extends ConsumerWidget {
       routerConfig: ref.watch(appRouterProvider),
       builder: (_, child) => RedrawOnLanguage(
         language: language,
-        child: AppToastHost(child: child!),
+        child: AppToastHost(child: VisitAlertHost(child: child!)),
       ),
     );
   }
