@@ -17,7 +17,6 @@ import '../../services/auth/token_storage.dart';
 import '../../services/care/allergy_service.dart';
 import '../../services/care/appointment_service.dart';
 import '../../services/care/booking_service.dart';
-import '../../services/care/care_team_service.dart';
 import '../../services/care/clinical_history_service.dart';
 import '../../services/care/takeover_service.dart';
 import '../../services/care/visit_service.dart';
@@ -70,7 +69,6 @@ final signUpServiceProvider = Provider((ref) => SignUpService(ref.watch(apiClien
 final publicCatalogServiceProvider = Provider((ref) => PublicCatalogService(ref.watch(apiClientProvider)));
 final hospitalServiceProvider = Provider((ref) => HospitalService(ref.watch(apiClientProvider)));
 final enrollmentServiceProvider = Provider((ref) => EnrollmentService(ref.watch(apiClientProvider)));
-final careTeamServiceProvider = Provider((ref) => CareTeamService(ref.watch(apiClientProvider)));
 final bookingServiceProvider = Provider((ref) => BookingService(ref.watch(apiClientProvider)));
 final appointmentServiceProvider = Provider((ref) => AppointmentService(ref.watch(apiClientProvider)));
 final takeoverServiceProvider = Provider((ref) => TakeoverService(ref.watch(apiClientProvider)));

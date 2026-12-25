@@ -20,11 +20,23 @@ String _written(String pattern, DateTime value) {
   return texts.localeName == 'ar' ? text.replaceAll(',', '،') : text;
 }
 
-/// "Tue, 4 Nov · 09:30 – 10:00" in the device's locale and time zone.
-String visitTime(DateTime startsAt, DateTime endsAt) {
+/// The moment on a clock that is [utcOffsetMinutes] ahead of UTC; only its day and time of day mean something.
+DateTime onClock(DateTime moment, int utcOffsetMinutes) => moment.toUtc().add(Duration(minutes: utcOffsetMinutes));
+
+/// "Tue, 4 Nov · 09:30 – 10:00" in the device's locale. With the hospital's offset it is the time on the hospital's
+/// clock, and [timeZone] is named when this device's clock differs; without one, the device's time.
+String visitTime(DateTime startsAt, DateTime endsAt, {int? utcOffsetMinutes, String? timeZone}) {
   final time = DateFormat.Hm();
-  return isolate('${_written('EEE, d MMM', startsAt)} · ${time.format(startsAt)} – ${time.format(endsAt)}');
+  final offset = utcOffsetMinutes ?? startsAt.toLocal().timeZoneOffset.inMinutes;
+  final (from, to) = (onClock(startsAt, offset), onClock(endsAt, offset));
+  final text = '${_written('EEE, d MMM', from)} · ${time.format(from)} – ${time.format(to)}';
+  final zone = timeZone == null ? null : otherZoneName(timeZone, offset, startsAt);
+  return isolate(zone == null ? text : '$text ($zone)');
 }
+
+/// "Dubai" from "Asia/Dubai" when the hospital's clock differs from this device's at that moment, else null.
+String? otherZoneName(String timeZone, int utcOffsetMinutes, DateTime at) =>
+    at.toLocal().timeZoneOffset.inMinutes == utcOffsetMinutes ? null : timeZone.split('/').last.replaceAll('_', ' ');
 
 String shortDateTime(DateTime value) => isolate(_written('d MMM, HH:mm', value));
 

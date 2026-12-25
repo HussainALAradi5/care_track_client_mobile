@@ -3,7 +3,9 @@ import '../../constants/permission_codes.dart';
 import '../../dtos/care/create_booking_request.dart';
 import '../../dtos/common/page_request.dart';
 import '../../dtos/common/versioned_reason_request.dart';
+import '../../models/care/bookable_doctor.dart';
 import '../../models/care/booking.dart';
+import '../../models/care/booking_options.dart';
 import '../../models/common/page_result.dart';
 import '../api/api_client.dart';
 
@@ -11,6 +13,20 @@ class BookingService {
   BookingService(this._api);
 
   final ApiClient _api;
+
+  /// The price, the coming days and the open times at a hospital the patient has joined.
+  Future<BookingOptions> options(String hospitalId) async =>
+      BookingOptions.fromJson(await _api.get(Endpoints.bookingOptions(hospitalId)));
+
+  /// The hospital's doctors, the patient's own first.
+  Future<PageResult<BookableDoctor>> doctors(String hospitalId, PageRequest request, String search) async =>
+      PageResult.fromJson(
+        await _api.get(
+          Endpoints.bookableDoctors(hospitalId),
+          query: {...request.toQuery(), if (search.isNotEmpty) 'q': search},
+        ),
+        BookableDoctor.fromJson,
+      );
 
   Future<PageResult<Booking>> mine(String hospitalId, PageRequest request) async =>
       PageResult.fromJson(await _api.get(Endpoints.myBookings(hospitalId), query: request.toQuery()), Booking.fromJson);

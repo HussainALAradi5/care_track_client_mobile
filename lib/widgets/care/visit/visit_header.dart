@@ -50,7 +50,12 @@ class VisitHeader extends StatelessWidget {
                       ),
                       if (appointment != null)
                         Text(
-                          visitTime(appointment.startsAt, appointment.endsAt),
+                          visitTime(
+                            appointment.startsAt,
+                            appointment.endsAt,
+                            utcOffsetMinutes: appointment.utcOffsetMinutes,
+                            timeZone: appointment.timeZone,
+                          ),
                           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                         ),
                     ],

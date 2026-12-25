@@ -12,6 +12,7 @@ class HospitalSummary {
     this.countryName,
     this.flagEmoji,
     this.opening,
+    this.consultationPrice,
   });
 
   final String id;
@@ -23,6 +24,9 @@ class HospitalSummary {
   final String? flagEmoji;
   final OpeningStatus? opening;
 
+  /// In BHD: 0 is free, null when a private hospital has no price yet.
+  final double? consultationPrice;
+
   factory HospitalSummary.fromJson(Map<String, dynamic> json) => HospitalSummary(
     id: json['id'] as String,
     name: json['name'] as String,
@@ -32,5 +36,6 @@ class HospitalSummary {
     countryName: json['countryName'] as String?,
     flagEmoji: json['flagEmoji'] as String?,
     opening: json['opening'] == null ? null : OpeningStatus.fromJson(json['opening'] as Map<String, dynamic>),
+    consultationPrice: (json['consultationPrice'] as num?)?.toDouble(),
   );
 }

@@ -1,34 +1,42 @@
 import '../../constants/scheduling.dart';
-import '../../utilities/time/dates.dart';
+import 'bookable_doctor.dart';
 import 'time_slot.dart';
 
 /// What the person has chosen so far in the booking wizard.
 class BookingDraft {
-  BookingDraft({
+  const BookingDraft({
     this.step = 0,
-    this.clinicianId,
-    DateTime? day,
+    this.doctor,
+    this.day,
     this.durationMinutes = Scheduling.defaultDurationMinutes,
     this.slot,
-  }) : day = day ?? startOfDay(DateTime.now());
+    this.priceChanged = false,
+  });
 
   final int step;
-  final String? clinicianId;
-  final DateTime day;
+  final BookableDoctor? doctor;
+
+  /// '2026-12-16' on the hospital's calendar; null until the person picks one.
+  final String? day;
   final int durationMinutes;
   final TimeSlot? slot;
 
+  /// The review shows a price that is not the one from before.
+  final bool priceChanged;
+
   BookingDraft copyWith({
     int? step,
-    String? Function()? clinicianId,
-    DateTime? day,
+    BookableDoctor? doctor,
+    String? day,
     int? durationMinutes,
     TimeSlot? Function()? slot,
+    bool? priceChanged,
   }) => BookingDraft(
     step: step ?? this.step,
-    clinicianId: clinicianId == null ? this.clinicianId : clinicianId(),
+    doctor: doctor ?? this.doctor,
     day: day ?? this.day,
     durationMinutes: durationMinutes ?? this.durationMinutes,
     slot: slot == null ? this.slot : slot(),
+    priceChanged: priceChanged ?? this.priceChanged,
   );
 }

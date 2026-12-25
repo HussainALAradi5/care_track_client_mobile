@@ -29,6 +29,12 @@ class Appointment {
     this.noShowReason,
     this.notSeenAt,
     this.notSeenReason,
+    this.timeZone,
+    this.utcOffsetMinutes,
+    this.price,
+    this.cancellationReason,
+    this.cancelledByHospital = false,
+    this.referralHospitalName,
   });
 
   final String id;
@@ -62,6 +68,18 @@ class Appointment {
   final DateTime? notSeenAt;
   final String? notSeenReason;
 
+  /// The hospital's time zone, and how far its clock is ahead of UTC at the start.
+  final String? timeZone;
+  final int? utcOffsetMinutes;
+
+  /// What the patient was shown, in BHD; null on those from before prices were kept.
+  final double? price;
+  final String? cancellationReason;
+
+  /// The hospital closed on that day, and perhaps named another one to go to.
+  final bool cancelledByHospital;
+  final String? referralHospitalName;
+
   bool get scheduled => status == AppointmentStatus.scheduled;
 
   static DateTime? _optionalDate(Object? value) => value == null ? null : DateTime.parse(value as String).toLocal();
@@ -91,5 +109,11 @@ class Appointment {
     noShowReason: json['noShowReason'] as String?,
     notSeenAt: _optionalDate(json['notSeenAt']),
     notSeenReason: json['notSeenReason'] as String?,
+    timeZone: json['timeZone'] as String?,
+    utcOffsetMinutes: (json['utcOffsetMinutes'] as num?)?.toInt(),
+    price: (json['price'] as num?)?.toDouble(),
+    referralHospitalName: json['referralHospitalName'] as String?,
+    cancellationReason: json['cancellationReason'] as String?,
+    cancelledByHospital: json['cancelledByHospital'] as bool? ?? false,
   );
 }

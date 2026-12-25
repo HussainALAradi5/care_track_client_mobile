@@ -20,6 +20,7 @@ Map<String, dynamic> hospital({String id = 'h1', String name = 'Salmaniya', Stri
   'countryName': 'Bahrain',
   'countryIsoCode': 'BH',
   'timeZone': 'Asia/Bahrain',
+  'consultationPrice': 0,
   'opening': {'state': state, 'nextChangeAt': null},
 };
 
@@ -49,10 +50,11 @@ void main() {
       overrides: [authControllerProvider.overrideWith(() => FixedAuth(null))],
     );
     expect(find.text('Salmaniya'), findsOneWidget);
+    expect(find.text('Free consultation'), findsOneWidget);
     expect(find.text('Sign in to book a visit'), findsOneWidget);
     expect(find.text('Register as a patient here'), findsNothing);
 
-    await tester.tap(find.text('Private · paid'));
+    await tester.tap(find.text('Private'));
     await tester.pumpAndSettle();
     expect(server.requests.last.queryParameters['type'], 'PRIVATE');
     await tester.tap(find.text('Open now').first);

@@ -6,7 +6,7 @@ import '../../constants/motion.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/booking_texts.dart';
 import '../../controllers/care/booking_draft_controller.dart';
-import '../../controllers/care/care_team_controller.dart';
+import '../../controllers/care/booking_options_controller.dart';
 import '../../controllers/care/patient_context_controller.dart';
 import '../../widgets/care/book/clinician_step.dart';
 import '../../widgets/care/book/hospital_step.dart';
@@ -26,9 +26,9 @@ class BookScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final draft = ref.watch(bookingDraftProvider);
-    // Watched so "Continue" re-evaluates when the Hospital or care team changes.
+    // Watched so "Continue" re-evaluates when the hospital or its price changes.
     ref.watch(selectedHospitalProvider);
-    ref.watch(bookableDoctorsProvider);
+    ref.watch(bookingOptionsProvider);
     final controller = ref.read(bookingDraftProvider.notifier);
     final step = switch (draft.step) {
       0 => const HospitalStep(),
@@ -38,7 +38,10 @@ class BookScreen extends ConsumerWidget {
     };
     return PatientPage(
       title: BookingTexts.wizardTitle,
-      onRefresh: () async => ref.invalidate(careTeamProvider),
+      onRefresh: () async {
+        ref.invalidate(bookingOptionsProvider);
+        ref.invalidate(bookableDoctorsProvider);
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -80,6 +83,11 @@ class BookScreen extends ConsumerWidget {
                   onDone: () {
                     AppSnack.success(context, BookingTexts.submitted);
                     context.go(RoutePaths.requests);
+                    controller.restart();
+                  },
+                  // A refusal may lead back to an earlier step, which removes this button.
+                  onError: (error) {
+                    if (context.mounted) AppSnack.error(context, error);
                   },
                 ),
             ],

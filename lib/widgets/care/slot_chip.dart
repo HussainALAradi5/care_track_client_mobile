@@ -20,7 +20,7 @@ class SlotChip extends StatelessWidget {
       duration: Motion.fast,
       child: ChoiceChip(
         label: Text(
-          DateFormat.Hm().format(slot.startsAt),
+          DateFormat.Hm().format(slot.clock),
           style: TextStyle(
             fontWeight: FontWeight.w700,
             decoration: slot.past ? TextDecoration.lineThrough : null,

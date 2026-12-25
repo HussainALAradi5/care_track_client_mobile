@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/texts/booking_texts.dart';
 import '../../controllers/care/bookings_controller.dart';
-import '../../controllers/care/care_team_controller.dart';
 import '../../models/care/booking.dart';
 import '../../models/ui/confirm_config.dart';
 import '../../widgets/care/booking_card.dart';
@@ -19,7 +18,6 @@ class BookingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bookings = ref.watch(bookingsProvider);
-    final names = ref.watch(clinicianNamesProvider);
     final controller = ref.read(bookingsProvider.notifier);
     return PatientPage(
       title: BookingTexts.listTitle,
@@ -32,11 +30,7 @@ class BookingsScreen extends ConsumerWidget {
         emptyHint: BookingTexts.emptyListHint,
         onRetry: controller.refresh,
         onLoadMore: controller.loadMore,
-        itemBuilder: (item) => BookingCard(
-          booking: item,
-          clinicianName: names[item.clinicianId] ?? '',
-          onWithdraw: () => _withdraw(context, ref, item),
-        ),
+        itemBuilder: (item) => BookingCard(booking: item, onWithdraw: () => _withdraw(context, ref, item)),
       ),
     );
   }

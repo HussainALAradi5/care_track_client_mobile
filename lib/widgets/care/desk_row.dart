@@ -44,7 +44,7 @@ class DeskRow extends StatelessWidget {
                       Text(a.patientName, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
                       ChildBadge(birthDate: a.patientDateOfBirth),
                       Text(
-                        '${visitTime(a.startsAt, a.endsAt)} · ${StaffTexts.withClinician(clinicianLabel(a))}',
+                        '${visitTime(a.startsAt, a.endsAt, utcOffsetMinutes: a.utcOffsetMinutes, timeZone: a.timeZone)} · ${StaffTexts.withClinician(clinicianLabel(a))}',
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                       ),
                     ],

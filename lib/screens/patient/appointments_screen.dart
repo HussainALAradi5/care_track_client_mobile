@@ -6,7 +6,6 @@ import '../../constants/route_paths.dart';
 import '../../constants/scheduling.dart';
 import '../../constants/texts/appointment_texts.dart';
 import '../../controllers/care/appointments_controller.dart';
-import '../../controllers/care/care_team_controller.dart';
 import '../../controllers/ui/clock_controller.dart';
 import '../../enums/care/appointment_status.dart';
 import '../../models/care/appointment.dart';
@@ -27,7 +26,6 @@ class AppointmentsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appointments = ref.watch(appointmentsProvider);
-    final names = ref.watch(clinicianNamesProvider);
     final now = ref.watch(nowProvider);
     final controller = ref.read(appointmentsProvider.notifier);
     return PatientPage(
@@ -43,9 +41,9 @@ class AppointmentsScreen extends ConsumerWidget {
         onLoadMore: controller.loadMore,
         itemBuilder: (item) => AppointmentCard(
           appointment: item,
-          clinicianName: names[item.clinicianId] ?? '',
           now: now,
           onCancel: () => _cancel(context, ref, item),
+          onBookAgain: () => context.go(RoutePaths.book),
           onOpen: _started.contains(item.status) ? () => context.push(RoutePaths.visit(item.id)) : null,
         ),
       ),

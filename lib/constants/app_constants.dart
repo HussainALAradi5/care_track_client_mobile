@@ -12,7 +12,6 @@ class AppConstants {
   /// The status filter of a picker that offers only what is in use.
   static const activeStatus = 'ACTIVE';
   static const maxEnrollments = 50;
-  static const maxCareTeam = 50;
   static const maxStaffHospitals = 50;
   static const clockTick = Duration(seconds: 30);
   static const connectTimeout = Duration(seconds: 15);

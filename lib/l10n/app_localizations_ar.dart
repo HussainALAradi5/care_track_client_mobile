@@ -465,10 +465,79 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingNoHospitalsHint => 'ابحثوا عن مستشفى قريب منكم وسجلوا فيه كمرضى، أو اسألوا الاستقبال فيه.';
 
   @override
-  String get bookingNoCareTeam => 'لم يتم تعيين طبيب لكم هنا بعد.';
+  String get bookingOtherHospital => 'البحث عن مستشفى آخر';
 
   @override
-  String get bookingNoCareTeamHint => 'يعيّن المستشفى فريق رعاية لكم قبل أن تتمكنوا من الحجز.';
+  String get bookingNoPrice => 'لم تحدد هذه العيادة سعرها بعد، لذلك لا يمكن الحجز فيها.';
+
+  @override
+  String get bookingSearchDoctor => 'البحث عن طبيب';
+
+  @override
+  String get bookingYourDoctor => 'طبيبكم';
+
+  @override
+  String get bookingNoDoctors => 'لا يوجد أطباء هنا بعد';
+
+  @override
+  String get bookingNoDoctorsHint => 'لا يوجد في هذا المستشفى أطباء يمكن الحجز لديهم.';
+
+  @override
+  String get bookingNoDoctorMatch => 'لا يوجد طبيب مطابق';
+
+  @override
+  String get bookingNoDoctorMatchHint => 'جربوا اسمًا آخر.';
+
+  @override
+  String get bookingClosedDay => 'مغلقة';
+
+  @override
+  String get bookingNoOpenTimes => 'لا توجد أوقات عمل خلال الأسبوعين القادمين.';
+
+  @override
+  String get bookingPrice => 'السعر';
+
+  @override
+  String bookingClosed(String reason) {
+    return 'مغلق: $reason';
+  }
+
+  @override
+  String bookingGoInstead(String hospital) {
+    return 'يمكنكم التوجه إلى $hospital بدلًا منه.';
+  }
+
+  @override
+  String bookingZoneNote(String zone) {
+    return 'الأوقات بحسب توقيت المستشفى: $zone';
+  }
+
+  @override
+  String get priceNotSet => 'لم يُحدَّد السعر بعد';
+
+  @override
+  String get priceFreeConsultation => 'استشارة مجانية';
+
+  @override
+  String get priceFree => 'مجاني';
+
+  @override
+  String priceConsultation(String amount) {
+    return 'الاستشارة $amount د.ب';
+  }
+
+  @override
+  String pricePaidThere(String amount) {
+    return '$amount د.ب، تُدفع في المستشفى';
+  }
+
+  @override
+  String appointmentClosedByHospital(String reason) {
+    return 'المستشفى مغلق في ذلك اليوم: $reason';
+  }
+
+  @override
+  String get appointmentBookAgain => 'الحجز مرة أخرى';
 
   @override
   String get bookingDuration => 'المدة';
@@ -871,13 +940,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonErrorCodesRateLimited => 'طلبات كثيرة جدًا. حاولوا مرة أخرى بعد قليل.';
 
   @override
-  String get commonErrorCodesSchedulingNotReady => 'لا يستقبل هذا المستشفى الحجوزات عبر الإنترنت بعد.';
+  String get commonErrorCodesHospitalClosedThen => 'المستشفى مغلق في ذلك الوقت. اختاروا وقتًا آخر.';
+
+  @override
+  String get commonErrorCodesPriceChanged => 'تغيّر السعر. راجعوه قبل الإرسال.';
+
+  @override
+  String get commonErrorCodesPriceNotConfigured => 'لم يحدد المستشفى هذا السعر بعد.';
+
+  @override
+  String get commonErrorCodesClosureImpactChanged => 'تغيّر عدد الزيارات في ذلك اليوم. راجعوه مرة أخرى.';
 
   @override
   String get commonErrorCodesBookingIntervalInvalid => 'اختاروا وقتًا في المستقبل لا تتجاوز مدته ساعتين.';
-
-  @override
-  String get commonErrorCodesClinicianNotAssigned => 'لم يعد هذا الطبيب ضمن فريق الرعاية الخاص بكم.';
 
   @override
   String get commonErrorCodesClinicianHospitalRoleRequired => 'لا يمكن لهذا الطبيب استقبال الحجوزات هنا الآن.';
@@ -913,9 +988,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get commonErrorCodesClinicianOffShift =>
       'لا توجد للطبيب مناوبة تغطي هذا الوقت. أضيفوا مناوبة في تبويب المناوبات أولًا، أو ارفضوا الطلب.';
-
-  @override
-  String get commonErrorCodesCareAssignmentEnded => 'لم يعد هذا الطبيب ضمن فريق رعاية المريض.';
 
   @override
   String get commonErrorCodesClinicianRoleEnded => 'لم يعد هذا الطبيب يقدم استشارات هنا.';
@@ -1653,7 +1725,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeNoNextVisit => 'لا توجد زيارة محجوزة';
 
   @override
-  String get homeNoNextVisitHint => 'اطلبوا وقتًا مع فريق الرعاية وسيظهر هنا بعد تأكيده.';
+  String get homeNoNextVisitHint => 'اطلبوا موعدًا مع طبيب وسيظهر هنا بعد تأكيده.';
 
   @override
   String get homeJourney => 'مسار الزيارة';
@@ -2043,6 +2115,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationTypeLabelsAppointmentCancelled => 'تم إلغاء الموعد';
+
+  @override
+  String get notificationTypeLabelsVisitCancelled => 'زيارة ألغاها المستشفى';
 
   @override
   String get notificationTypeLabelsPrescriptionReady => 'وصفة طبية جديدة';
@@ -3702,10 +3777,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hospitalStylesOpeningClosedNow => 'مغلق الآن';
 
   @override
-  String get hospitalStylesTypePublic => 'حكومي · مجاني';
+  String get hospitalStylesTypePublic => 'حكومي';
 
   @override
-  String get hospitalStylesTypePrivate => 'خاص · مدفوع';
+  String get hospitalStylesTypePrivate => 'خاص';
 
   @override
   String get identityStylesUserTypeLabelsPatient => 'مريض';
@@ -3931,6 +4006,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationSentencesAppointmentCancelled => 'تم إلغاء موعد';
+
+  @override
+  String get notificationSentencesVisitCancelled => 'ألغى المستشفى زيارتكم';
 
   @override
   String get notificationSentencesPrescriptionReady => 'لديكم وصفة طبية جديدة';
