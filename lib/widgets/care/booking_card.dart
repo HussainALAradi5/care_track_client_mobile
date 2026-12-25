@@ -4,6 +4,7 @@ import '../../constants/status_styles.dart';
 import '../../constants/texts/booking_texts.dart';
 import '../../enums/ui/button_variant.dart';
 import '../../models/care/booking.dart';
+import '../../utilities/billing/price_label.dart';
 import '../../utilities/time/dates.dart';
 import '../common/buttons/app_button.dart';
 import '../common/display/avatar.dart';
@@ -11,10 +12,9 @@ import '../common/status/status_chip.dart';
 
 /// One booking request: when, with whom, its decision, the decline reason and a withdraw action while waiting.
 class BookingCard extends StatelessWidget {
-  const BookingCard({super.key, required this.booking, required this.clinicianName, this.onWithdraw});
+  const BookingCard({super.key, required this.booking, this.onWithdraw});
 
   final Booking booking;
-  final String clinicianName;
   final Future<void> Function()? onWithdraw;
 
   @override
@@ -35,12 +35,25 @@ class BookingCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(visitTime(booking.startsAt, booking.endsAt), style: theme.textTheme.titleSmall),
                       Text(
-                        clinicianName.isEmpty ? booking.code : clinicianName,
+                        visitTime(
+                          booking.startsAt,
+                          booking.endsAt,
+                          utcOffsetMinutes: booking.utcOffsetMinutes,
+                          timeZone: booking.timeZone,
+                        ),
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      Text(
+                        booking.clinicianName.isEmpty ? booking.code : booking.clinicianName,
                         style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                         overflow: TextOverflow.ellipsis,
                       ),
+                      if (booking.price case final price?)
+                        Text(
+                          priceToPay(price),
+                          style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
                     ],
                   ),
                 ),
@@ -61,6 +74,8 @@ class BookingCard extends StatelessWidget {
                 ),
                 style: theme.textTheme.bodySmall,
               ),
+              if (booking.referralHospitalName case final other?)
+                Text(BookingTexts.goInstead(other), style: theme.textTheme.bodySmall),
             ],
             if (booking.waiting && onWithdraw != null)
               Align(

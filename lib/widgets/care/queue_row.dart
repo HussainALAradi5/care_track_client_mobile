@@ -39,7 +39,7 @@ class QueueRow extends StatelessWidget {
                       Text(b.patientName, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
                       ChildBadge(birthDate: b.patientDateOfBirth),
                       Text(
-                        '${visitTime(b.startsAt, b.endsAt)} · ${StaffTexts.withClinician(b.clinicianName)}',
+                        '${visitTime(b.startsAt, b.endsAt, utcOffsetMinutes: b.utcOffsetMinutes, timeZone: b.timeZone)} · ${StaffTexts.withClinician(b.clinicianName)}',
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                       ),
                     ],

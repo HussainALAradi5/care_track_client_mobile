@@ -926,17 +926,131 @@ abstract class AppLocalizations {
   /// **'Find a hospital near you and register as a patient, or ask its reception.'**
   String get bookingNoHospitalsHint;
 
-  /// No description provided for @bookingNoCareTeam.
+  /// No description provided for @bookingOtherHospital.
   ///
   /// In en, this message translates to:
-  /// **'No doctor is assigned to you here yet.'**
-  String get bookingNoCareTeam;
+  /// **'Find another hospital'**
+  String get bookingOtherHospital;
 
-  /// No description provided for @bookingNoCareTeamHint.
+  /// No description provided for @bookingNoPrice.
   ///
   /// In en, this message translates to:
-  /// **'Your hospital assigns a care team before you can book.'**
-  String get bookingNoCareTeamHint;
+  /// **'This clinic hasn\'t set its price yet, so it can\'t be booked.'**
+  String get bookingNoPrice;
+
+  /// No description provided for @bookingSearchDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a doctor'**
+  String get bookingSearchDoctor;
+
+  /// No description provided for @bookingYourDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Your doctor'**
+  String get bookingYourDoctor;
+
+  /// No description provided for @bookingNoDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors here yet'**
+  String get bookingNoDoctors;
+
+  /// No description provided for @bookingNoDoctorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This hospital has no doctors that can be booked.'**
+  String get bookingNoDoctorsHint;
+
+  /// No description provided for @bookingNoDoctorMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctor matches'**
+  String get bookingNoDoctorMatch;
+
+  /// No description provided for @bookingNoDoctorMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name.'**
+  String get bookingNoDoctorMatchHint;
+
+  /// No description provided for @bookingClosedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get bookingClosedDay;
+
+  /// No description provided for @bookingNoOpenTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'No open times in the next two weeks.'**
+  String get bookingNoOpenTimes;
+
+  /// No description provided for @bookingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get bookingPrice;
+
+  /// No description provided for @bookingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed: {reason}'**
+  String bookingClosed(String reason);
+
+  /// No description provided for @bookingGoInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'You can go to {hospital} instead.'**
+  String bookingGoInstead(String hospital);
+
+  /// No description provided for @bookingZoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are on the hospital\'s clock: {zone}'**
+  String bookingZoneNote(String zone);
+
+  /// No description provided for @priceNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Price not set yet'**
+  String get priceNotSet;
+
+  /// No description provided for @priceFreeConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Free consultation'**
+  String get priceFreeConsultation;
+
+  /// No description provided for @priceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get priceFree;
+
+  /// No description provided for @priceConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation {amount} BHD'**
+  String priceConsultation(String amount);
+
+  /// No description provided for @pricePaidThere.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} BHD, paid at the hospital'**
+  String pricePaidThere(String amount);
+
+  /// No description provided for @appointmentClosedByHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital is closed on that day: {reason}'**
+  String appointmentClosedByHospital(String reason);
+
+  /// No description provided for @appointmentBookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Book again'**
+  String get appointmentBookAgain;
 
   /// No description provided for @bookingDuration.
   ///
@@ -1610,23 +1724,35 @@ abstract class AppLocalizations {
   /// **'Too many requests. Try again in a moment.'**
   String get commonErrorCodesRateLimited;
 
-  /// No description provided for @commonErrorCodesSchedulingNotReady.
+  /// No description provided for @commonErrorCodesHospitalClosedThen.
   ///
   /// In en, this message translates to:
-  /// **'This hospital does not take online bookings yet.'**
-  String get commonErrorCodesSchedulingNotReady;
+  /// **'The hospital is closed at that time. Choose another time.'**
+  String get commonErrorCodesHospitalClosedThen;
+
+  /// No description provided for @commonErrorCodesPriceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed. Check it before you send.'**
+  String get commonErrorCodesPriceChanged;
+
+  /// No description provided for @commonErrorCodesPriceNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital hasn\'t set this price yet.'**
+  String get commonErrorCodesPriceNotConfigured;
+
+  /// No description provided for @commonErrorCodesClosureImpactChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of visits on that day has changed. Check it again.'**
+  String get commonErrorCodesClosureImpactChanged;
 
   /// No description provided for @commonErrorCodesBookingIntervalInvalid.
   ///
   /// In en, this message translates to:
   /// **'Choose a future time of at most two hours.'**
   String get commonErrorCodesBookingIntervalInvalid;
-
-  /// No description provided for @commonErrorCodesClinicianNotAssigned.
-  ///
-  /// In en, this message translates to:
-  /// **'This doctor is not on your care team any more.'**
-  String get commonErrorCodesClinicianNotAssigned;
 
   /// No description provided for @commonErrorCodesClinicianHospitalRoleRequired.
   ///
@@ -1693,12 +1819,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The doctor has no shift covering this time. Add one on the Shifts tab first, or decline.'**
   String get commonErrorCodesClinicianOffShift;
-
-  /// No description provided for @commonErrorCodesCareAssignmentEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'This doctor is no longer on the patient\'s care team.'**
-  String get commonErrorCodesCareAssignmentEnded;
 
   /// No description provided for @commonErrorCodesClinicianRoleEnded.
   ///
@@ -3059,7 +3179,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeNoNextVisitHint.
   ///
   /// In en, this message translates to:
-  /// **'Request a time with the care team and it will appear here once confirmed.'**
+  /// **'Request a time with a doctor and it will appear here once confirmed.'**
   String get homeNoNextVisitHint;
 
   /// No description provided for @homeJourney.
@@ -3751,6 +3871,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appointment cancelled'**
   String get notificationTypeLabelsAppointmentCancelled;
+
+  /// No description provided for @notificationTypeLabelsVisitCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit cancelled by the hospital'**
+  String get notificationTypeLabelsVisitCancelled;
 
   /// No description provided for @notificationTypeLabelsPrescriptionReady.
   ///
@@ -6773,13 +6899,13 @@ abstract class AppLocalizations {
   /// No description provided for @hospitalStylesTypePublic.
   ///
   /// In en, this message translates to:
-  /// **'Public · free'**
+  /// **'Public'**
   String get hospitalStylesTypePublic;
 
   /// No description provided for @hospitalStylesTypePrivate.
   ///
   /// In en, this message translates to:
-  /// **'Private · paid'**
+  /// **'Private'**
   String get hospitalStylesTypePrivate;
 
   /// No description provided for @identityStylesUserTypeLabelsPatient.
@@ -7231,6 +7357,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An appointment was cancelled'**
   String get notificationSentencesAppointmentCancelled;
+
+  /// No description provided for @notificationSentencesVisitCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital cancelled your visit'**
+  String get notificationSentencesVisitCancelled;
 
   /// No description provided for @notificationSentencesPrescriptionReady.
   ///

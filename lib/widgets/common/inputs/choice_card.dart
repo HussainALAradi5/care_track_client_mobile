@@ -10,12 +10,16 @@ class ChoiceCard extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.subtitle,
+    this.mark,
     this.icon,
     this.initials,
   });
 
   final String title;
   final String? subtitle;
+
+  /// A short mark under the title, for example 'Your doctor'.
+  final String? mark;
   final IconData? icon;
   final String? initials;
   final bool selected;
@@ -70,6 +74,14 @@ class ChoiceCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title, style: theme.textTheme.titleSmall?.copyWith(color: foreground)),
+                      if (mark != null)
+                        Text(
+                          mark!,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: selected ? foreground : scheme.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       if (subtitle != null)
                         Text(
                           subtitle!,

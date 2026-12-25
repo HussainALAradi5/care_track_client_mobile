@@ -467,10 +467,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingNoHospitalsHint => 'Find a hospital near you and register as a patient, or ask its reception.';
 
   @override
-  String get bookingNoCareTeam => 'No doctor is assigned to you here yet.';
+  String get bookingOtherHospital => 'Find another hospital';
 
   @override
-  String get bookingNoCareTeamHint => 'Your hospital assigns a care team before you can book.';
+  String get bookingNoPrice => 'This clinic hasn\'t set its price yet, so it can\'t be booked.';
+
+  @override
+  String get bookingSearchDoctor => 'Search for a doctor';
+
+  @override
+  String get bookingYourDoctor => 'Your doctor';
+
+  @override
+  String get bookingNoDoctors => 'No doctors here yet';
+
+  @override
+  String get bookingNoDoctorsHint => 'This hospital has no doctors that can be booked.';
+
+  @override
+  String get bookingNoDoctorMatch => 'No doctor matches';
+
+  @override
+  String get bookingNoDoctorMatchHint => 'Try another name.';
+
+  @override
+  String get bookingClosedDay => 'Closed';
+
+  @override
+  String get bookingNoOpenTimes => 'No open times in the next two weeks.';
+
+  @override
+  String get bookingPrice => 'Price';
+
+  @override
+  String bookingClosed(String reason) {
+    return 'Closed: $reason';
+  }
+
+  @override
+  String bookingGoInstead(String hospital) {
+    return 'You can go to $hospital instead.';
+  }
+
+  @override
+  String bookingZoneNote(String zone) {
+    return 'Times are on the hospital\'s clock: $zone';
+  }
+
+  @override
+  String get priceNotSet => 'Price not set yet';
+
+  @override
+  String get priceFreeConsultation => 'Free consultation';
+
+  @override
+  String get priceFree => 'Free';
+
+  @override
+  String priceConsultation(String amount) {
+    return 'Consultation $amount BHD';
+  }
+
+  @override
+  String pricePaidThere(String amount) {
+    return '$amount BHD, paid at the hospital';
+  }
+
+  @override
+  String appointmentClosedByHospital(String reason) {
+    return 'The hospital is closed on that day: $reason';
+  }
+
+  @override
+  String get appointmentBookAgain => 'Book again';
 
   @override
   String get bookingDuration => 'Length';
@@ -847,13 +916,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonErrorCodesRateLimited => 'Too many requests. Try again in a moment.';
 
   @override
-  String get commonErrorCodesSchedulingNotReady => 'This hospital does not take online bookings yet.';
+  String get commonErrorCodesHospitalClosedThen => 'The hospital is closed at that time. Choose another time.';
+
+  @override
+  String get commonErrorCodesPriceChanged => 'The price has changed. Check it before you send.';
+
+  @override
+  String get commonErrorCodesPriceNotConfigured => 'The hospital hasn\'t set this price yet.';
+
+  @override
+  String get commonErrorCodesClosureImpactChanged => 'The number of visits on that day has changed. Check it again.';
 
   @override
   String get commonErrorCodesBookingIntervalInvalid => 'Choose a future time of at most two hours.';
-
-  @override
-  String get commonErrorCodesClinicianNotAssigned => 'This doctor is not on your care team any more.';
 
   @override
   String get commonErrorCodesClinicianHospitalRoleRequired => 'This doctor cannot take bookings here right now.';
@@ -890,9 +965,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commonErrorCodesClinicianOffShift =>
       'The doctor has no shift covering this time. Add one on the Shifts tab first, or decline.';
-
-  @override
-  String get commonErrorCodesCareAssignmentEnded => 'This doctor is no longer on the patient\'s care team.';
 
   @override
   String get commonErrorCodesClinicianRoleEnded => 'This doctor no longer takes consultations here.';
@@ -1631,7 +1703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNoNextVisit => 'No visit booked';
 
   @override
-  String get homeNoNextVisitHint => 'Request a time with the care team and it will appear here once confirmed.';
+  String get homeNoNextVisitHint => 'Request a time with a doctor and it will appear here once confirmed.';
 
   @override
   String get homeJourney => 'Visit journey';
@@ -2013,6 +2085,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationTypeLabelsAppointmentCancelled => 'Appointment cancelled';
+
+  @override
+  String get notificationTypeLabelsVisitCancelled => 'Visit cancelled by the hospital';
 
   @override
   String get notificationTypeLabelsPrescriptionReady => 'New prescription';
@@ -3643,10 +3718,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hospitalStylesOpeningClosedNow => 'Closed now';
 
   @override
-  String get hospitalStylesTypePublic => 'Public · free';
+  String get hospitalStylesTypePublic => 'Public';
 
   @override
-  String get hospitalStylesTypePrivate => 'Private · paid';
+  String get hospitalStylesTypePrivate => 'Private';
 
   @override
   String get identityStylesUserTypeLabelsPatient => 'Patient';
@@ -3872,6 +3947,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationSentencesAppointmentCancelled => 'An appointment was cancelled';
+
+  @override
+  String get notificationSentencesVisitCancelled => 'The hospital cancelled your visit';
 
   @override
   String get notificationSentencesPrescriptionReady => 'You have a new prescription';

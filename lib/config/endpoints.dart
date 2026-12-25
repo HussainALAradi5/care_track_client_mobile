@@ -61,7 +61,8 @@ class Endpoints {
 
   static const myHospitals = '/patients/me/hospitals';
   static const enrollMe = '/patients/me/hospitals';
-  static String myCareTeam(String hospitalId) => '/hospitals/$hospitalId/patients/me/care-team';
+  static String bookingOptions(String hospitalId) => '/hospitals/$hospitalId/booking-options';
+  static String bookableDoctors(String hospitalId) => '/hospitals/$hospitalId/bookable-doctors';
   static String myAppointments(String hospitalId) => '/hospitals/$hospitalId/patients/me/appointments';
   static String createBooking(String hospitalId) => '/hospitals/$hospitalId/bookings';
   static String myBookings(String hospitalId) => '/hospitals/$hospitalId/bookings/mine';

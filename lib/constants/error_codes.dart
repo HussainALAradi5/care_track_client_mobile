@@ -5,6 +5,9 @@ class ErrorCodes {
   static const actingNotAllowed = 'ACTING_NOT_ALLOWED';
   static const medicineControlled = 'MEDICINE_CONTROLLED';
   static const birthDateRequired = 'BIRTH_DATE_REQUIRED';
+  static const hospitalClosedThen = 'HOSPITAL_CLOSED_THEN';
+  static const priceChanged = 'PRICE_CHANGED';
+  static const priceNotConfigured = 'PRICE_NOT_CONFIGURED';
   static const underAge = 'UNDER_AGE';
   static const signInAgain = 'SIGN_IN_AGAIN';
   static const signUpRequired = 'SIGN_UP_REQUIRED';

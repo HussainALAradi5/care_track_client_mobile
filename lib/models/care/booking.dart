@@ -15,6 +15,10 @@ class Booking {
     this.patientDateOfBirth,
     this.clinicianName = '',
     this.rejectionReason,
+    this.timeZone,
+    this.utcOffsetMinutes,
+    this.price,
+    this.referralHospitalName,
   });
 
   final String id;
@@ -29,6 +33,16 @@ class Booking {
   final DateTime? patientDateOfBirth;
   final String clinicianName;
   final String? rejectionReason;
+
+  /// The hospital's time zone, and how far its clock is ahead of UTC at the start.
+  final String? timeZone;
+  final int? utcOffsetMinutes;
+
+  /// What the patient was shown, in BHD; null on those from before prices were kept.
+  final double? price;
+
+  /// Where to go instead, when the hospital closed on that day.
+  final String? referralHospitalName;
 
   bool get waiting => status == BookingStatus.requested;
 
@@ -47,5 +61,9 @@ class Booking {
         : DateTime.parse(json['patientDateOfBirth'] as String),
     clinicianName: json['clinicianName'] as String? ?? '',
     rejectionReason: json['rejectionReason'] as String?,
+    timeZone: json['timeZone'] as String?,
+    utcOffsetMinutes: (json['utcOffsetMinutes'] as num?)?.toInt(),
+    price: (json['price'] as num?)?.toDouble(),
+    referralHospitalName: json['referralHospitalName'] as String?,
   );
 }

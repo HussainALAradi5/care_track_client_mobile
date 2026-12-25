@@ -8,7 +8,6 @@ class Scheduling {
   static const slotStepMinutes = 15;
   static const dayStartHour = 8;
   static const dayEndHour = 20;
-  static const bookableDays = 14;
   static const reasonMaxLength = 500;
   static const urgentFraction = 0.25;
 

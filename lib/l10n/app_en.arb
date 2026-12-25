@@ -284,8 +284,69 @@
   "bookingStepReview": "Review",
   "bookingNoHospitals": "You are not enrolled at a hospital yet.",
   "bookingNoHospitalsHint": "Find a hospital near you and register as a patient, or ask its reception.",
-  "bookingNoCareTeam": "No doctor is assigned to you here yet.",
-  "bookingNoCareTeamHint": "Your hospital assigns a care team before you can book.",
+  "bookingOtherHospital": "Find another hospital",
+  "bookingNoPrice": "This clinic hasn't set its price yet, so it can't be booked.",
+  "bookingSearchDoctor": "Search for a doctor",
+  "bookingYourDoctor": "Your doctor",
+  "bookingNoDoctors": "No doctors here yet",
+  "bookingNoDoctorsHint": "This hospital has no doctors that can be booked.",
+  "bookingNoDoctorMatch": "No doctor matches",
+  "bookingNoDoctorMatchHint": "Try another name.",
+  "bookingClosedDay": "Closed",
+  "bookingNoOpenTimes": "No open times in the next two weeks.",
+  "bookingPrice": "Price",
+  "bookingClosed": "Closed: {reason}",
+  "@bookingClosed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingGoInstead": "You can go to {hospital} instead.",
+  "@bookingGoInstead": {
+    "placeholders": {
+      "hospital": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingZoneNote": "Times are on the hospital's clock: {zone}",
+  "@bookingZoneNote": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "priceNotSet": "Price not set yet",
+  "priceFreeConsultation": "Free consultation",
+  "priceFree": "Free",
+  "priceConsultation": "Consultation {amount} BHD",
+  "@priceConsultation": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePaidThere": "{amount} BHD, paid at the hospital",
+  "@pricePaidThere": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentClosedByHospital": "The hospital is closed on that day: {reason}",
+  "@appointmentClosedByHospital": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentBookAgain": "Book again",
   "bookingDuration": "Length",
   "bookingMinutes": "{m} min",
   "@bookingMinutes": {
@@ -484,9 +545,11 @@
   "commonErrorCodesUnderAge": "A parent or guardian looks after your care here.",
   "commonErrorCodesVisitHidingInvalid": "Only a visit of a child can be hidden from the guardians.",
   "commonErrorCodesRateLimited": "Too many requests. Try again in a moment.",
-  "commonErrorCodesSchedulingNotReady": "This hospital does not take online bookings yet.",
+  "commonErrorCodesHospitalClosedThen": "The hospital is closed at that time. Choose another time.",
+  "commonErrorCodesPriceChanged": "The price has changed. Check it before you send.",
+  "commonErrorCodesPriceNotConfigured": "The hospital hasn't set this price yet.",
+  "commonErrorCodesClosureImpactChanged": "The number of visits on that day has changed. Check it again.",
   "commonErrorCodesBookingIntervalInvalid": "Choose a future time of at most two hours.",
-  "commonErrorCodesClinicianNotAssigned": "This doctor is not on your care team any more.",
   "commonErrorCodesClinicianHospitalRoleRequired": "This doctor cannot take bookings here right now.",
   "commonErrorCodesCancellationWindowClosed": "The cancellation window for this appointment has closed.",
   "commonErrorCodesVersionConflict": "This changed meanwhile. The latest version is now shown.",
@@ -498,7 +561,6 @@
   "commonErrorCodesNoShowTooEarly": "A missed visit can be recorded 30 minutes after it ends.",
   "commonErrorCodesNotSeenTooEarly": "The consultation can still start; try again after the late-start grace.",
   "commonErrorCodesClinicianOffShift": "The doctor has no shift covering this time. Add one on the Shifts tab first, or decline.",
-  "commonErrorCodesCareAssignmentEnded": "This doctor is no longer on the patient's care team.",
   "commonErrorCodesClinicianRoleEnded": "This doctor no longer takes consultations here.",
   "commonErrorCodesPatientAccountInactive": "The patient's account is not active.",
   "commonErrorCodesIdempotencyConflict": "This request was already decided by someone else.",
@@ -891,7 +953,7 @@
   "homeCompleted": "Completed",
   "homeNextVisit": "Next visit",
   "homeNoNextVisit": "No visit booked",
-  "homeNoNextVisitHint": "Request a time with the care team and it will appear here once confirmed.",
+  "homeNoNextVisitHint": "Request a time with a doctor and it will appear here once confirmed.",
   "homeJourney": "Visit journey",
   "hospitalNearTitle": "Hospitals near you",
   "hospitalNearSubtitle": "Hospitals and clinics in your city first, then those serving it. See who is open now before you go.",
@@ -1121,6 +1183,7 @@
   "notificationTypeLabelsBookingConfirmed": "Booking confirmed",
   "notificationTypeLabelsBookingRejected": "Booking declined",
   "notificationTypeLabelsAppointmentCancelled": "Appointment cancelled",
+  "notificationTypeLabelsVisitCancelled": "Visit cancelled by the hospital",
   "notificationTypeLabelsPrescriptionReady": "New prescription",
   "notificationTypeLabelsPrescriptionCancelled": "Prescription cancelled",
   "notificationTypeLabelsPaymentRecorded": "Payment recorded",
@@ -1997,8 +2060,8 @@
   "hospitalStylesOpeningOpenNow": "Open now",
   "hospitalStylesOpeningClosingSoon": "Closing soon",
   "hospitalStylesOpeningClosedNow": "Closed now",
-  "hospitalStylesTypePublic": "Public · free",
-  "hospitalStylesTypePrivate": "Private · paid",
+  "hospitalStylesTypePublic": "Public",
+  "hospitalStylesTypePrivate": "Private",
   "identityStylesUserTypeLabelsPatient": "Patient",
   "identityStylesUserTypeLabelsDoctor": "Doctor",
   "identityStylesUserTypeLabelsNurse": "Nurse",
@@ -2074,6 +2137,7 @@
   "notificationSentencesBookingConfirmed": "Your booking is confirmed",
   "notificationSentencesBookingRejected": "Your booking request was declined",
   "notificationSentencesAppointmentCancelled": "An appointment was cancelled",
+  "notificationSentencesVisitCancelled": "The hospital cancelled your visit",
   "notificationSentencesPrescriptionReady": "You have a new prescription",
   "notificationSentencesPrescriptionCancelled": "A prescription was cancelled",
   "notificationSentencesPaymentRecorded": "Your payment was recorded",

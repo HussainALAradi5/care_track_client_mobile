@@ -4,10 +4,11 @@ import '../../utilities/text/isolate.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/hospital_styles.dart';
 import '../../models/facilities/hospital_summary.dart';
+import '../../utilities/billing/price_label.dart';
 import '../../utilities/facilities/opening_label.dart';
 import '../common/status/status_chip.dart';
 
-/// One hospital in a list: name and place, public or private, open or closed now; [action] goes underneath.
+/// One hospital in a list: name and place, public or private, what a consultation costs, open or closed now; [action] goes underneath.
 class HospitalCard extends StatelessWidget {
   const HospitalCard({super.key, required this.hospital, this.action});
 
@@ -41,6 +42,10 @@ class HospitalCard extends StatelessWidget {
               children: [
                 if (h.opening != null) StatusChip(status: HospitalStyles.opening[h.opening!.state]!),
                 StatusChip(status: HospitalStyles.type[h.type]!),
+                Text(
+                  consultationLabel(h.consultationPrice),
+                  style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                ),
                 if (next != null) Text(next, style: theme.textTheme.bodySmall),
               ],
             ),
