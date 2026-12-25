@@ -8,9 +8,11 @@ import '../../constants/route_paths.dart';
 import '../../constants/texts/booking_texts.dart';
 import '../../constants/texts/home_texts.dart';
 import '../../controllers/auth/auth_controller.dart';
+import '../../controllers/billing/my_payments_controller.dart';
 import '../../controllers/care/home_summary_controller.dart';
 import '../../controllers/ui/clock_controller.dart';
 import '../../utilities/care/journey.dart';
+import '../../widgets/billing/payments_link.dart';
 import '../../widgets/care/appointment_card.dart';
 import '../../widgets/common/feedback/async_body.dart';
 import '../../widgets/common/feedback/empty_state.dart';
@@ -21,7 +23,7 @@ import '../../widgets/diagnostics/my_tests_link.dart';
 import '../../widgets/layout/patient_page.dart';
 import '../../widgets/pharmacy/prescriptions_link.dart';
 
-/// Overview: greeting, counts, the ways to the prescriptions and the results,
+/// Overview: greeting, counts, the ways to the prescriptions, the results, and the payments,
 /// the next visit with its cancellation window, and that visit's journey.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -33,7 +35,11 @@ class HomeScreen extends ConsumerWidget {
     final summary = ref.watch(homeSummaryProvider);
     final now = ref.watch(nowProvider);
     final theme = Theme.of(context);
-    Future<void> refresh() => ref.refresh(homeSummaryProvider.future);
+    Future<void> refresh() {
+      ref.invalidate(myOpenChargesProvider);
+      return ref.refresh(homeSummaryProvider.future);
+    }
+
     return PatientPage(
       title: child == null ? HomeTexts.greeting(user?.firstName ?? '') : FamilyTexts.careOf(child.name),
       subtitle: HomeTexts.subtitle,
@@ -76,6 +82,8 @@ class HomeScreen extends ConsumerWidget {
             const FadeSlideIn(index: 3, child: PrescriptionsLink()),
             const SizedBox(height: 12),
             const FadeSlideIn(index: 4, child: MyTestsLink()),
+            const SizedBox(height: 12),
+            const FadeSlideIn(index: 5, child: PaymentsLink()),
             const SizedBox(height: 24),
             Text(HomeTexts.nextVisit, style: theme.textTheme.titleMedium),
             const SizedBox(height: 10),

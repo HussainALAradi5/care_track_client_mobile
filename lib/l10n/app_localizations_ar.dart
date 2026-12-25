@@ -10,6 +10,125 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get paymentTitle => 'المدفوعات';
+
+  @override
+  String get paymentSubtitle => 'ما بقي للدفع، وإيصالاتكم.';
+
+  @override
+  String get paymentToPay => 'المستحق';
+
+  @override
+  String get paymentWhere => 'ادفعوا في استقبال المستشفى.';
+
+  @override
+  String get paymentNothing => 'لا يوجد ما يُدفع';
+
+  @override
+  String get paymentReceipts => 'الإيصالات';
+
+  @override
+  String get paymentNoReceipts => 'لا توجد إيصالات بعد';
+
+  @override
+  String get paymentNoReceiptsHint => 'تظهر الإيصالات هنا بعد أن تدفعوا في مستشفى.';
+
+  @override
+  String get paymentReceipt => 'الإيصال';
+
+  @override
+  String get paymentPatient => 'المريض';
+
+  @override
+  String get paymentDate => 'التاريخ';
+
+  @override
+  String get paymentMethod => 'طريقة الدفع';
+
+  @override
+  String get paymentReference => 'رقم القسيمة';
+
+  @override
+  String get paymentTakenBy => 'استلمها';
+
+  @override
+  String get paymentTotal => 'مجموع المدفوع';
+
+  @override
+  String get paymentGivenBack => 'المُعاد';
+
+  @override
+  String get paymentStillOpen => 'المتبقي للدفع اليوم';
+
+  @override
+  String get paymentCancelled => 'ملغى';
+
+  @override
+  String get paymentCancelledNote => 'أُدخل هذا الإيصال بالخطأ ولا يُحتسب.';
+
+  @override
+  String get paymentRefunded => 'أُعيد مال';
+
+  @override
+  String get paymentConsultation => 'استشارة';
+
+  @override
+  String get paymentMedicine => 'دواء';
+
+  @override
+  String get paymentCash => 'نقدًا';
+
+  @override
+  String get paymentCard => 'بطاقة';
+
+  @override
+  String get paymentBankTransfer => 'تحويل مصرفي';
+
+  @override
+  String paymentOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة مفتوحة',
+      many: '$count دفعة مفتوحة',
+      few: '$count دفعات مفتوحة',
+      two: 'دفعتان مفتوحتان',
+      one: 'دفعة واحدة مفتوحة',
+      zero: '$count مدفوعات مفتوحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentAmount(String amount) {
+    return '$amount د.ب';
+  }
+
+  @override
+  String paymentLeftOf(String left, String all) {
+    return '$left من $all د.ب';
+  }
+
+  @override
+  String get notificationTypeLabelsPaymentCancelled => 'أُلغيت الدفعة';
+
+  @override
+  String get notificationSentencesPaymentCancelled => 'أُدخلت دفعة بالخطأ وأُلغيت';
+
+  @override
+  String get serverErrorPaymentReceiptCancelled => 'أُلغي هذا الإيصال.';
+
+  @override
+  String get serverErrorPaymentReceiptCancelTooLate =>
+      'لا يمكن إلغاء الإيصال إلا في يوم الدفع. أعيدوا المال بدلًا من ذلك.';
+
+  @override
+  String get serverErrorPaymentReceiptHasRefund => 'أُعيد مال من هذا الإيصال، لذلك لا يمكن إلغاؤه.';
+
+  @override
+  String get serverErrorPaymentReceiptNotFound => 'الإيصال غير موجود.';
+
+  @override
   String get accountingNavBooks => 'الدفاتر';
 
   @override
@@ -2222,10 +2341,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationActionLabelsVisit => 'فتح الزيارة';
 
   @override
-  String get notificationActionLabelsPayment => 'عرض الزيارات';
+  String get notificationActionLabelsPayment => 'عرض الإيصال';
 
   @override
-  String get notificationActionLabelsRefund => 'عرض الزيارات';
+  String get notificationActionLabelsRefund => 'عرض المدفوعات';
 
   @override
   String get notificationActionLabelsLeaveRequest => 'عرض الإجازة';

@@ -10,6 +10,122 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get paymentTitle => 'Payments';
+
+  @override
+  String get paymentSubtitle => 'What is still to pay, and your receipts.';
+
+  @override
+  String get paymentToPay => 'To pay';
+
+  @override
+  String get paymentWhere => 'Pay at the desk of the hospital.';
+
+  @override
+  String get paymentNothing => 'Nothing to pay';
+
+  @override
+  String get paymentReceipts => 'Receipts';
+
+  @override
+  String get paymentNoReceipts => 'No receipts yet';
+
+  @override
+  String get paymentNoReceiptsHint => 'Receipts appear here after you pay at a hospital.';
+
+  @override
+  String get paymentReceipt => 'Receipt';
+
+  @override
+  String get paymentPatient => 'Patient';
+
+  @override
+  String get paymentDate => 'Date';
+
+  @override
+  String get paymentMethod => 'Paid by';
+
+  @override
+  String get paymentReference => 'Slip number';
+
+  @override
+  String get paymentTakenBy => 'Taken by';
+
+  @override
+  String get paymentTotal => 'Total paid';
+
+  @override
+  String get paymentGivenBack => 'Given back';
+
+  @override
+  String get paymentStillOpen => 'Still to pay today';
+
+  @override
+  String get paymentCancelled => 'Cancelled';
+
+  @override
+  String get paymentCancelledNote => 'This receipt was entered by mistake and doesn\'t count.';
+
+  @override
+  String get paymentRefunded => 'Money given back';
+
+  @override
+  String get paymentConsultation => 'Consultation';
+
+  @override
+  String get paymentMedicine => 'Medicine';
+
+  @override
+  String get paymentCash => 'Cash';
+
+  @override
+  String get paymentCard => 'Card';
+
+  @override
+  String get paymentBankTransfer => 'Bank transfer';
+
+  @override
+  String paymentOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments are open',
+      one: '1 payment is open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paymentAmount(String amount) {
+    return '$amount BHD';
+  }
+
+  @override
+  String paymentLeftOf(String left, String all) {
+    return '$left of $all BHD';
+  }
+
+  @override
+  String get notificationTypeLabelsPaymentCancelled => 'Payment cancelled';
+
+  @override
+  String get notificationSentencesPaymentCancelled => 'A payment was entered by mistake and cancelled';
+
+  @override
+  String get serverErrorPaymentReceiptCancelled => 'This receipt was cancelled.';
+
+  @override
+  String get serverErrorPaymentReceiptCancelTooLate =>
+      'A receipt can be cancelled only on the day of the payment. Give the money back instead.';
+
+  @override
+  String get serverErrorPaymentReceiptHasRefund =>
+      'Money of this receipt was already given back, so it can\'t be cancelled.';
+
+  @override
+  String get serverErrorPaymentReceiptNotFound => 'Receipt not found.';
+
+  @override
   String get accountingNavBooks => 'Books';
 
   @override
@@ -2192,10 +2308,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationActionLabelsVisit => 'Open visit';
 
   @override
-  String get notificationActionLabelsPayment => 'View visits';
+  String get notificationActionLabelsPayment => 'View receipt';
 
   @override
-  String get notificationActionLabelsRefund => 'View visits';
+  String get notificationActionLabelsRefund => 'View payments';
 
   @override
   String get notificationActionLabelsLeaveRequest => 'View leave';

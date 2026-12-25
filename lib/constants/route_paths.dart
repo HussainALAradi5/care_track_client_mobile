@@ -12,6 +12,8 @@ class RoutePaths {
   static const documents = '/documents';
   static const prescriptions = '/prescriptions';
   static String prescription(String id) => '/prescriptions/$id';
+  static const payments = '/payments';
+  static String receipt(String id) => '/payments/$id';
   static const results = '/results';
   static String result(String orderId) => '/results/$orderId';
   static const find = '/find';

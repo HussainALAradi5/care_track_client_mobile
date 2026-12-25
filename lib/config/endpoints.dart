@@ -174,6 +174,10 @@ class Endpoints {
   static String medicines(String hospitalId) => '/hospitals/$hospitalId/medicines';
   static String ingredients(String hospitalId) => '/hospitals/$hospitalId/ingredients';
   static String ingredientGroups(String hospitalId) => '/hospitals/$hospitalId/ingredient-groups';
+  static const myCharges = '/patients/me/charges';
+  static const myReceipts = '/patients/me/receipts';
+  static String myReceipt(String receiptId) => '$myReceipts/$receiptId';
+
   static const myPrescriptions = '/patients/me/prescriptions';
   static String myPrescription(String prescriptionId) => '$myPrescriptions/$prescriptionId';
 
