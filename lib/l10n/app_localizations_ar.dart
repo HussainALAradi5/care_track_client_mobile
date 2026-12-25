@@ -25,13 +25,116 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderAlertTitle => 'تذكير بزيارة';
 
   @override
+  String get moveMove => 'تغيير الوقت';
+
+  @override
+  String get moveTitle => 'تغيير وقت هذه الزيارة';
+
+  @override
+  String get moveSubtitle => 'اختاروا وقتًا آخر مع الطبيب نفسه، ثم يؤكده المستشفى.';
+
+  @override
+  String get moveNow => 'زيارتكم الآن';
+
+  @override
+  String get moveNewTime => 'الوقت الجديد';
+
+  @override
+  String get moveChooseTime => 'اختاروا وقتًا من الأعلى';
+
+  @override
+  String moveStays(String time) {
+    return 'تبقى زيارتكم في $time كما هي حتى يؤكد المستشفى الوقت الجديد.';
+  }
+
+  @override
+  String get moveSend => 'طلب تغيير الوقت';
+
+  @override
+  String get moveSent => 'تم إرسال الطلب. تبقى زيارتكم كما هي حتى يؤكد المستشفى الوقت الجديد.';
+
+  @override
+  String get moveNotMovable => 'لا يمكن تغيير وقت هذه الزيارة';
+
+  @override
+  String get moveNotMovableHint => 'لقد تغيّرت الزيارة، أو انتهت مهلة إلغائها أو تغيير وقتها.';
+
+  @override
+  String get moveKeep => 'الإبقاء على الوقت القديم';
+
+  @override
+  String moveAsked(String time) {
+    return 'طلبتم نقل هذه الزيارة إلى $time';
+  }
+
+  @override
+  String get moveWithdraw => 'سحب';
+
+  @override
+  String get moveWithdrawTitle => 'سحب هذا الطلب؟';
+
+  @override
+  String get moveWithdrawBody => 'تبقى زيارتكم في الوقت القديم.';
+
+  @override
+  String get moveCancelBody => 'ينتهي أيضًا طلبكم لوقت آخر. أخبروا المستشفى بالسبب، ليتمكن من إتاحة الوقت لشخص آخر.';
+
+  @override
+  String moveMovedTo(String time) {
+    return 'نُقلت إلى $time';
+  }
+
+  @override
+  String moveFrom(String time) {
+    return 'بدلًا من $time';
+  }
+
+  @override
+  String get moveConfirmTitle => 'تغيير وقت هذه الزيارة؟';
+
+  @override
+  String moveConfirmBody(String time) {
+    return 'يصبح وقت الزيارة في $time متاحًا بعد ذلك.';
+  }
+
+  @override
+  String get moveConfirmed => 'تم تغيير وقت الزيارة. سيُبلَّغ المريض بذلك.';
+
+  @override
+  String get moveRejectBody => 'تبقى الزيارة كما هي. يرى المريض السبب الذي تكتبونه.';
+
+  @override
+  String get notificationSentencesVisitMoved => 'تم تغيير وقت زيارتكم';
+
+  @override
+  String get notificationTypeLabelsVisitMoved => 'تغيير وقت زيارة';
+
+  @override
+  String get notificationSentencesVisitNotMoved => 'تبقى زيارتكم في الوقت القديم';
+
+  @override
+  String get notificationTypeLabelsVisitNotMoved => 'لم يتغير وقت الزيارة';
+
+  @override
+  String get notificationSentencesAppointmentMoved => 'تم تغيير وقت زيارة';
+
+  @override
+  String get notificationTypeLabelsAppointmentMoved => 'تغيير وقت زيارة مريض';
+
+  @override
+  String get commonErrorCodesMoveAlreadyRequested => 'لقد طلبتم بالفعل تغيير وقت هذه الزيارة.';
+
+  @override
+  String get commonErrorCodesSameTime => 'الزيارة في هذا الوقت بالفعل. اختاروا وقتًا آخر.';
+
+  @override
   String reminderHospitalTime(String time) {
     return '$time (بتوقيت المستشفى)';
   }
 
   @override
   String reminderTwoDays(String time) {
-    return 'لديكم زيارة بعد يومين، الساعة $time. ما زال بإمكانكم إلغاؤها.';
+    return 'لديكم زيارة بعد يومين، الساعة $time. ما زال بإمكانكم تغيير وقتها أو إلغاؤها.';
   }
 
   @override
@@ -41,7 +144,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reminderChildTwoDays(String time) {
-    return 'لدى طفل ترعونه زيارة بعد يومين، الساعة $time. ما زال بإمكانكم إلغاؤها.';
+    return 'لدى طفل ترعونه زيارة بعد يومين، الساعة $time. ما زال بإمكانكم تغيير وقتها أو إلغاؤها.';
   }
 
   @override

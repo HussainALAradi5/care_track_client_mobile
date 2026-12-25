@@ -25,4 +25,6 @@ class ErrorCodes {
   static const takeoverNotFound = 'TAKEOVER_NOT_FOUND';
   static const prescriptionAllergy = 'PRESCRIPTION_ALLERGY';
   static const attendanceNotAssigned = 'ATTENDANCE_NOT_ASSIGNED';
+  static const moveAlreadyRequested = 'MOVE_ALREADY_REQUESTED';
+  static const cancellationWindowClosed = 'CANCELLATION_WINDOW_CLOSED';
 }

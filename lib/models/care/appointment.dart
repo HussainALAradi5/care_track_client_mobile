@@ -1,6 +1,7 @@
 import '../../enums/care/appointment_room_source.dart';
 import '../../enums/care/appointment_status.dart';
 import '../../enums/identity/user_type.dart';
+import 'move_request.dart';
 
 /// Server AppointmentDto, with where the visit happens: Hospital, the clinician's department and the room.
 class Appointment {
@@ -35,6 +36,10 @@ class Appointment {
     this.cancellationReason,
     this.cancelledByHospital = false,
     this.referralHospitalName,
+    this.moveRequest,
+    this.movedToAppointmentId,
+    this.movedTo,
+    this.movedToUtcOffsetMinutes,
   });
 
   final String id;
@@ -80,6 +85,17 @@ class Appointment {
   final bool cancelledByHospital;
   final String? referralHospitalName;
 
+  /// The open request for another time.
+  final MoveRequest? moveRequest;
+
+  /// The visit that replaced this one, and when it starts.
+  final String? movedToAppointmentId;
+  final DateTime? movedTo;
+  final int? movedToUtcOffsetMinutes;
+
+  /// Whether the patient can still cancel it, or ask for another time.
+  bool canChangeAt(DateTime now) => scheduled && cancellationDeadlineAt.isAfter(now);
+
   bool get scheduled => status == AppointmentStatus.scheduled;
 
   static DateTime? _optionalDate(Object? value) => value == null ? null : DateTime.parse(value as String).toLocal();
@@ -115,5 +131,9 @@ class Appointment {
     referralHospitalName: json['referralHospitalName'] as String?,
     cancellationReason: json['cancellationReason'] as String?,
     cancelledByHospital: json['cancelledByHospital'] as bool? ?? false,
+    moveRequest: json['moveRequest'] == null ? null : MoveRequest.fromJson(json['moveRequest'] as Map<String, dynamic>),
+    movedToAppointmentId: json['movedToAppointmentId'] as String?,
+    movedTo: _optionalDate(json['movedTo']),
+    movedToUtcOffsetMinutes: (json['movedToUtcOffsetMinutes'] as num?)?.toInt(),
   );
 }

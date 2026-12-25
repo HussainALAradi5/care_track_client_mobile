@@ -16,6 +16,7 @@ import '../billing/my_payments_controller.dart';
 import '../care/appointments_controller.dart';
 import '../care/patient_context_controller.dart';
 import '../care/visit_controller.dart';
+import '../care/visit_news.dart';
 import '../diagnostics/my_tests_controller.dart';
 import '../diagnostics/test_order_controller.dart';
 import '../diagnostics/tests_to_review_controller.dart';
@@ -108,6 +109,8 @@ class NotificationOpener {
   /// One already open may have changed since, so it is read again.
   void _forget(NotificationLinkType type) {
     switch (type) {
+      case NotificationLinkType.appointment || NotificationLinkType.booking:
+        visitNewsProviders.forEach(_ref.invalidate);
       case NotificationLinkType.prescription:
         _ref.invalidate(myPrescriptionsProvider);
         _ref.invalidate(myPrescriptionProvider);

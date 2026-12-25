@@ -100,7 +100,12 @@ class HomeScreen extends ConsumerWidget {
             else ...[
               FadeSlideIn(
                 index: 3,
-                child: AppointmentCard(appointment: s.next!, now: now, highlight: true),
+                child: AppointmentCard(
+                  appointment: s.next!,
+                  now: now,
+                  highlight: true,
+                  onMove: () => context.go(RoutePaths.moveVisit(s.next!.id)),
+                ),
               ),
               const SizedBox(height: 24),
               Text(HomeTexts.journey, style: theme.textTheme.titleMedium),

@@ -19,6 +19,8 @@ class Booking {
     this.utcOffsetMinutes,
     this.price,
     this.referralHospitalName,
+    this.movesFrom,
+    this.movesFromUtcOffsetMinutes,
   });
 
   final String id;
@@ -44,6 +46,11 @@ class Booking {
   /// Where to go instead, when the hospital closed on that day.
   final String? referralHospitalName;
 
+  /// When the visit starts that this request wants to move; null for an ordinary request.
+  final DateTime? movesFrom;
+  final int? movesFromUtcOffsetMinutes;
+
+  bool get isMove => movesFrom != null;
   bool get waiting => status == BookingStatus.requested;
 
   factory Booking.fromJson(Map<String, dynamic> json) => Booking(
@@ -65,5 +72,7 @@ class Booking {
     utcOffsetMinutes: (json['utcOffsetMinutes'] as num?)?.toInt(),
     price: (json['price'] as num?)?.toDouble(),
     referralHospitalName: json['referralHospitalName'] as String?,
+    movesFrom: json['movesFrom'] == null ? null : DateTime.parse(json['movesFrom'] as String).toLocal(),
+    movesFromUtcOffsetMinutes: (json['movesFromUtcOffsetMinutes'] as num?)?.toInt(),
   );
 }

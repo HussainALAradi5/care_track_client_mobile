@@ -9,6 +9,7 @@ class RoutePaths {
   static const requests = '/requests';
   static const visits = '/visits';
   static String visit(String appointmentId) => '/visits/$appointmentId';
+  static String moveVisit(String appointmentId) => '/visits/$appointmentId/move';
   static const documents = '/documents';
   static const prescriptions = '/prescriptions';
   static String prescription(String id) => '/prescriptions/$id';

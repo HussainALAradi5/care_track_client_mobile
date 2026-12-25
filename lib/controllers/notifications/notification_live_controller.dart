@@ -10,6 +10,7 @@ import '../../models/notifications/live_notification.dart';
 import '../../models/notifications/notification_read_state.dart';
 import '../auth/auth_controller.dart';
 import '../care/visit_controller.dart';
+import '../care/visit_news.dart';
 import '../core/service_providers.dart';
 import '../ui/app_toast_controller.dart';
 import '../workforce/my_rooms_controller.dart';
@@ -33,6 +34,7 @@ final notificationLiveProvider = Provider<void>((ref) {
         ref.invalidate(visitProvider);
         ref.invalidate(myRoomsProvider);
       }
+      if (isNew && visitNews.contains(live.notification.linkType)) visitNewsProviders.forEach(ref.invalidate);
       // Confirmed or cancelled: the phone's own reminders change with it.
       if (isNew && live.notification.linkType == NotificationLinkType.appointment) {
         unawaited(ref.read(visitRemindersProvider.notifier).sync());

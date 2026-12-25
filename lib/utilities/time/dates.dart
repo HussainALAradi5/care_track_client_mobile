@@ -24,12 +24,14 @@ String _written(String pattern, DateTime value) {
 DateTime onClock(DateTime moment, int utcOffsetMinutes) => moment.toUtc().add(Duration(minutes: utcOffsetMinutes));
 
 /// "Tue, 4 Nov · 09:30 – 10:00" in the device's locale. With the hospital's offset it is the time on the hospital's
-/// clock, and [timeZone] is named when this device's clock differs; without one, the device's time.
-String visitTime(DateTime startsAt, DateTime endsAt, {int? utcOffsetMinutes, String? timeZone}) {
+/// clock, and [timeZone] is named when this device's clock differs; without one, the device's time. Without an end, only
+/// the start is written.
+String visitTime(DateTime startsAt, DateTime? endsAt, {int? utcOffsetMinutes, String? timeZone}) {
   final time = DateFormat.Hm();
   final offset = utcOffsetMinutes ?? startsAt.toLocal().timeZoneOffset.inMinutes;
-  final (from, to) = (onClock(startsAt, offset), onClock(endsAt, offset));
-  final text = '${_written('EEE, d MMM', from)} · ${time.format(from)} – ${time.format(to)}';
+  final from = onClock(startsAt, offset);
+  final end = endsAt == null ? '' : ' – ${time.format(onClock(endsAt, offset))}';
+  final text = '${_written('EEE, d MMM', from)} · ${time.format(from)}$end';
   final zone = timeZone == null ? null : otherZoneName(timeZone, offset, startsAt);
   return isolate(zone == null ? text : '$text ($zone)');
 }

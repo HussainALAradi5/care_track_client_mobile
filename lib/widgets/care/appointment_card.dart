@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../constants/status_styles.dart';
 import '../../constants/texts/appointment_texts.dart';
 import '../../constants/texts/booking_texts.dart';
+import '../../constants/texts/move_texts.dart';
 import '../../constants/texts/my_visit_texts.dart';
 import '../../enums/ui/button_variant.dart';
 import '../../models/care/appointment.dart';
@@ -18,7 +19,7 @@ import 'visit_place.dart';
 
 /// One appointment: when, with whom (the doctor's or nurse's title on their name) and where (hospital, department
 /// and room badges). While scheduled, a draining meter shows how long free cancellation stays open
-/// (the server's stored deadline); the cancel action disappears once the window has closed.
+/// (the server's stored deadline); moving and cancelling disappear once the window has closed.
 class AppointmentCard extends StatelessWidget {
   const AppointmentCard({
     super.key,
@@ -26,6 +27,9 @@ class AppointmentCard extends StatelessWidget {
     required this.now,
     this.highlight = false,
     this.onCancel,
+    this.onMove,
+    this.onWithdrawMove,
+    this.onOpenMoved,
     this.onOpen,
     this.onBookAgain,
   });
@@ -34,6 +38,15 @@ class AppointmentCard extends StatelessWidget {
   final DateTime now;
   final bool highlight;
   final Future<void> Function()? onCancel;
+
+  /// Opens the page to ask for another time; null hides it.
+  final VoidCallback? onMove;
+
+  /// Withdraws the open request for another time; null hides it.
+  final Future<void> Function()? onWithdrawMove;
+
+  /// Opens the visit that replaced this one.
+  final VoidCallback? onOpenMoved;
 
   /// Opens what happened at the visit; null hides it.
   final VoidCallback? onOpen;
@@ -47,7 +60,8 @@ class AppointmentCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final a = appointment;
     final onCard = highlight ? scheme.onPrimary : null;
-    final canCancel = a.scheduled && a.cancellationDeadlineAt.isAfter(now) && onCancel != null;
+    final canCancel = a.canChangeAt(now) && onCancel != null;
+    final canMove = a.canChangeAt(now) && a.moveRequest == null && onMove != null;
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
@@ -110,6 +124,33 @@ class AppointmentCard extends StatelessWidget {
                 ),
               ),
           ],
+          if (a.movedTo case final moved?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: onOpenMoved,
+                icon: const Icon(Icons.edit_calendar_rounded),
+                label: Text(
+                  MoveTexts.movedTo(
+                    visitTime(moved, null, utcOffsetMinutes: a.movedToUtcOffsetMinutes, timeZone: a.timeZone),
+                  ),
+                ),
+              ),
+            ),
+          if (a.moveRequest case final move? when a.scheduled) ...[
+            const SizedBox(height: 12),
+            Text(
+              MoveTexts.asked(
+                visitTime(move.startsAt, null, utcOffsetMinutes: move.utcOffsetMinutes, timeZone: a.timeZone),
+              ),
+              style: theme.textTheme.bodyMedium?.copyWith(color: onCard, fontWeight: FontWeight.w600),
+            ),
+            if (onWithdrawMove != null)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: AppButton(label: MoveTexts.withdraw, variant: ButtonVariant.text, onPressed: onWithdrawMove),
+              ),
+          ],
           if (a.scheduled) ...[
             const SizedBox(height: 16),
             CountdownMeter(
@@ -129,7 +170,7 @@ class AppointmentCard extends StatelessWidget {
                 label: Text(MyVisitTexts.open),
               ),
             ),
-          if (canCancel)
+          if (canCancel || canMove)
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: Padding(
@@ -142,7 +183,14 @@ class AppointmentCard extends StatelessWidget {
                           ),
                         )
                       : theme,
-                  child: AppButton(label: AppointmentTexts.cancel, variant: ButtonVariant.text, onPressed: onCancel),
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      if (canMove) TextButton(onPressed: onMove, child: Text(MoveTexts.move)),
+                      if (canCancel)
+                        AppButton(label: AppointmentTexts.cancel, variant: ButtonVariant.text, onPressed: onCancel),
+                    ],
+                  ),
                 ),
               ),
             ),

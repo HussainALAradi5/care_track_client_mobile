@@ -25,7 +25,7 @@ void main() {
     expect(visitAlert(reminder(), 'u1').body, 'You have a visit tomorrow at ${clock(here)}.');
     expect(
       visitAlert(reminder(isDayBefore: false), 'u1').body,
-      'You have a visit in two days, at ${clock(here)}. You can still cancel it.',
+      'You have a visit in two days, at ${clock(here)}. You can still move or cancel it.',
     );
     expect(
       visitAlert(reminder(child: 'c1'), 'u1').body,
