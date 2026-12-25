@@ -92,6 +92,210 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('en')];
 
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentTitle;
+
+  /// No description provided for @paymentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to pay, and your receipts.'**
+  String get paymentSubtitle;
+
+  /// No description provided for @paymentToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get paymentToPay;
+
+  /// No description provided for @paymentWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at the desk of the hospital.'**
+  String get paymentWhere;
+
+  /// No description provided for @paymentNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get paymentNothing;
+
+  /// No description provided for @paymentReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get paymentReceipts;
+
+  /// No description provided for @paymentNoReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipts yet'**
+  String get paymentNoReceipts;
+
+  /// No description provided for @paymentNoReceiptsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts appear here after you pay at a hospital.'**
+  String get paymentNoReceiptsHint;
+
+  /// No description provided for @paymentReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get paymentReceipt;
+
+  /// No description provided for @paymentPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get paymentPatient;
+
+  /// No description provided for @paymentDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get paymentDate;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get paymentMethod;
+
+  /// No description provided for @paymentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Slip number'**
+  String get paymentReference;
+
+  /// No description provided for @paymentTakenBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken by'**
+  String get paymentTakenBy;
+
+  /// No description provided for @paymentTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get paymentTotal;
+
+  /// No description provided for @paymentGivenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Given back'**
+  String get paymentGivenBack;
+
+  /// No description provided for @paymentStillOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay today'**
+  String get paymentStillOpen;
+
+  /// No description provided for @paymentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get paymentCancelled;
+
+  /// No description provided for @paymentCancelledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This receipt was entered by mistake and doesn\'t count.'**
+  String get paymentCancelledNote;
+
+  /// No description provided for @paymentRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Money given back'**
+  String get paymentRefunded;
+
+  /// No description provided for @paymentConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get paymentConsultation;
+
+  /// No description provided for @paymentMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get paymentMedicine;
+
+  /// No description provided for @paymentCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get paymentCash;
+
+  /// No description provided for @paymentCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get paymentCard;
+
+  /// No description provided for @paymentBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get paymentBankTransfer;
+
+  /// No description provided for @paymentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment is open} other{{count} payments are open}}'**
+  String paymentOpen(int count);
+
+  /// No description provided for @paymentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} BHD'**
+  String paymentAmount(String amount);
+
+  /// No description provided for @paymentLeftOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {all} BHD'**
+  String paymentLeftOf(String left, String all);
+
+  /// No description provided for @notificationTypeLabelsPaymentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment cancelled'**
+  String get notificationTypeLabelsPaymentCancelled;
+
+  /// No description provided for @notificationSentencesPaymentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment was entered by mistake and cancelled'**
+  String get notificationSentencesPaymentCancelled;
+
+  /// No description provided for @serverErrorPaymentReceiptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This receipt was cancelled.'**
+  String get serverErrorPaymentReceiptCancelled;
+
+  /// No description provided for @serverErrorPaymentReceiptCancelTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'A receipt can be cancelled only on the day of the payment. Give the money back instead.'**
+  String get serverErrorPaymentReceiptCancelTooLate;
+
+  /// No description provided for @serverErrorPaymentReceiptHasRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Money of this receipt was already given back, so it can\'t be cancelled.'**
+  String get serverErrorPaymentReceiptHasRefund;
+
+  /// No description provided for @serverErrorPaymentReceiptNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt not found.'**
+  String get serverErrorPaymentReceiptNotFound;
+
   /// No description provided for @accountingNavBooks.
   ///
   /// In en, this message translates to:
@@ -4085,13 +4289,13 @@ abstract class AppLocalizations {
   /// No description provided for @notificationActionLabelsPayment.
   ///
   /// In en, this message translates to:
-  /// **'View visits'**
+  /// **'View receipt'**
   String get notificationActionLabelsPayment;
 
   /// No description provided for @notificationActionLabelsRefund.
   ///
   /// In en, this message translates to:
-  /// **'View visits'**
+  /// **'View payments'**
   String get notificationActionLabelsRefund;
 
   /// No description provided for @notificationActionLabelsLeaveRequest.

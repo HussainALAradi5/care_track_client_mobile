@@ -12,6 +12,7 @@ import '../../enums/notifications/notification_link_type.dart';
 import '../../models/notifications/app_notification.dart';
 import '../../utilities/notifications/notification_route.dart';
 import '../auth/auth_controller.dart';
+import '../billing/my_payments_controller.dart';
 import '../care/patient_context_controller.dart';
 import '../care/visit_controller.dart';
 import '../diagnostics/my_tests_controller.dart';
@@ -36,7 +37,12 @@ const _asPatient = {
   NotificationLinkType.myData,
 };
 
-const _ownCare = {NotificationLinkType.prescription, NotificationLinkType.testResult};
+const _ownCare = {
+  NotificationLinkType.prescription,
+  NotificationLinkType.testResult,
+  NotificationLinkType.payment,
+  NotificationLinkType.refund,
+};
 
 /// Always work, also for staff who look at their own care.
 const _work = {NotificationLinkType.testOrder, NotificationLinkType.visit};
@@ -88,6 +94,10 @@ class NotificationOpener {
       case NotificationLinkType.prescription:
         _ref.invalidate(myPrescriptionsProvider);
         _ref.invalidate(myPrescriptionProvider);
+      case NotificationLinkType.payment || NotificationLinkType.refund:
+        _ref.invalidate(myOpenChargesProvider);
+        _ref.invalidate(myReceiptsProvider);
+        _ref.invalidate(myReceiptProvider);
       case NotificationLinkType.testResult:
         _ref.invalidate(myTestsProvider);
         _ref.invalidate(myTestProvider);

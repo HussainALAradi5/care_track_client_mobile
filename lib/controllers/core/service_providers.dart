@@ -14,6 +14,7 @@ import '../../services/identity/sign_up_service.dart';
 import '../../services/api/api_client.dart';
 import '../../services/auth/auth_service.dart';
 import '../../services/auth/token_storage.dart';
+import '../../services/billing/payment_service.dart';
 import '../../services/care/allergy_service.dart';
 import '../../services/care/appointment_service.dart';
 import '../../services/care/booking_service.dart';
@@ -95,6 +96,7 @@ final realtimeChannelProvider = Provider<RealtimeChannel>(
 final privacyServiceProvider = Provider((ref) => PrivacyService(ref.watch(apiClientProvider)));
 final staffOrganizationServiceProvider = Provider((ref) => StaffOrganizationService(ref.watch(apiClientProvider)));
 final accountingServiceProvider = Provider((ref) => AccountingService(ref.watch(apiClientProvider)));
+final paymentServiceProvider = Provider((ref) => PaymentService(ref.watch(apiClientProvider)));
 final prescriptionServiceProvider = Provider((ref) => PrescriptionService(ref.watch(apiClientProvider)));
 final testOrderServiceProvider = Provider((ref) => TestOrderService(ref.watch(apiClientProvider)));
 final writtenDocumentServiceProvider = Provider((ref) => WrittenDocumentService(ref.watch(apiClientProvider)));

@@ -20,7 +20,9 @@ import '../../screens/patient/book_screen.dart';
 import '../../screens/patient/bookings_screen.dart';
 import '../../screens/patient/documents_screen.dart';
 import '../../screens/patient/home_screen.dart';
+import '../../screens/patient/payments_screen.dart';
 import '../../screens/patient/prescription_screen.dart';
+import '../../screens/patient/receipt_screen.dart';
 import '../../screens/patient/prescriptions_screen.dart';
 import '../../screens/patient/result_screen.dart';
 import '../../screens/patient/results_screen.dart';
@@ -84,6 +86,16 @@ List<RouteBase> appRoutes() => [
               GoRoute(
                 path: ':prescriptionId',
                 builder: (_, state) => PrescriptionScreen(prescriptionId: state.pathParameters['prescriptionId']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: RoutePaths.payments,
+            builder: (_, _) => const PaymentsScreen(),
+            routes: [
+              GoRoute(
+                path: ':receiptId',
+                builder: (_, state) => ReceiptScreen(receiptId: state.pathParameters['receiptId']!),
               ),
             ],
           ),
