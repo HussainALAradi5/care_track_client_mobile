@@ -29,4 +29,29 @@ void main() {
     expect(listSeparator, '، ');
     expect(shortDateTime(DateTime(2026, 12, 24, 9, 5)), isNot(contains(',')));
   });
+
+  test('a day with its time starts with the day, also in Arabic', () {
+    final at = DateTime(2026, 12, 25, 0, 30);
+    expect(dayAndTime(at), '25 Dec 2026 · 00:30');
+    expect(dayAndTime(at, zone: 'Dubai'), '25 Dec 2026 · 00:30 (Dubai)');
+
+    useTexts(const Locale('ar'));
+    // As it is drawn: a detail line isolates its value once more.
+    final text = isolate(dayAndTime(at, zone: 'Dubai'));
+    final painter = TextPainter(
+      text: TextSpan(text: text),
+      textDirection: TextDirection.rtl,
+    )..layout();
+    addTearDown(painter.dispose);
+    double left(String part) {
+      final start = text.indexOf(part);
+      return painter
+          .getBoxesForSelection(TextSelection(baseOffset: start, extentOffset: start + part.length))
+          .first
+          .left;
+    }
+
+    expect(left('25'), greaterThan(left('00:30')));
+    expect(left('00:30'), greaterThan(left('Dubai')));
+  });
 }

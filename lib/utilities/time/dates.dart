@@ -58,5 +58,11 @@ String longDate(DateTime value) => isolate(_written('EEE, d MMM y', value));
 /// '3 Feb 1990': a calendar day such as a date of birth.
 String calendarDay(DateTime value) => isolate(DateFormat('d MMM y').format(value));
 
+/// '3 Feb 2026 · 16:30', with ' (Dubai)' behind it when [zone] is given. One value, so Arabic keeps the day first.
+String dayAndTime(DateTime value, {String? zone}) {
+  final text = '${DateFormat('d MMM y').format(value)} · ${timeOfDayLabel(value)}';
+  return isolate(zone == null ? text : '$text (${isolate(zone)})');
+}
+
 /// '08:30': a time of day, always 24-hour.
 String hourMinute(TimeOfDay time) => '${_twoDigits(time.hour)}:${_twoDigits(time.minute)}';
