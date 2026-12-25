@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/texts/booking_texts.dart';
+import '../../constants/texts/move_texts.dart';
 import '../../controllers/care/bookings_controller.dart';
 import '../../models/care/booking.dart';
 import '../../models/ui/confirm_config.dart';
@@ -38,7 +39,7 @@ class BookingsScreen extends ConsumerWidget {
   Future<void> _withdraw(BuildContext context, WidgetRef ref, Booking booking) async {
     final config = ConfirmConfig(
       title: BookingTexts.cancelTitle,
-      message: BookingTexts.cancelBody,
+      message: booking.isMove ? MoveTexts.withdrawBody : BookingTexts.cancelBody,
       confirmLabel: BookingTexts.withdraw,
       danger: true,
     );

@@ -3,13 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/permission_codes.dart';
 import '../../constants/scheduling.dart';
+import '../../constants/texts/move_texts.dart';
 import '../../constants/texts/staff_texts.dart';
 import '../../controllers/care/queue_controller.dart';
 import '../../controllers/identity/staff_context_controller.dart';
 import '../../models/care/booking.dart';
 import '../../models/ui/confirm_config.dart';
+import '../../utilities/time/dates.dart';
 import '../../widgets/care/queue_row.dart';
 import '../../widgets/common/feedback/app_snack.dart';
+import '../../widgets/common/feedback/confirm_sheet.dart';
 import '../../widgets/common/feedback/paged_list.dart';
 import '../../widgets/common/feedback/reason_sheet.dart';
 import '../../widgets/layout/staff_page.dart';
@@ -47,14 +50,28 @@ class QueueScreen extends ConsumerWidget {
   }
 
   Future<void> _confirm(BuildContext context, QueueController controller, Booking booking) async {
+    if (booking.movesFrom case final from?) {
+      final old = visitTime(
+        from,
+        null,
+        utcOffsetMinutes: booking.movesFromUtcOffsetMinutes,
+        timeZone: booking.timeZone,
+      );
+      final config = ConfirmConfig(
+        title: MoveTexts.confirmTitle,
+        message: MoveTexts.confirmBody(old),
+        confirmLabel: MoveTexts.move,
+      );
+      if (!await showConfirmSheet(context, config)) return;
+    }
     await controller.confirm(booking);
-    if (context.mounted) AppSnack.success(context, StaffTexts.confirmed);
+    if (context.mounted) AppSnack.success(context, booking.isMove ? MoveTexts.confirmed : StaffTexts.confirmed);
   }
 
   Future<void> _reject(BuildContext context, QueueController controller, Booking booking) async {
     final config = ConfirmConfig(
       title: StaffTexts.rejectTitle,
-      message: StaffTexts.rejectBody,
+      message: booking.isMove ? MoveTexts.rejectBody : StaffTexts.rejectBody,
       confirmLabel: StaffTexts.reject,
       danger: true,
     );

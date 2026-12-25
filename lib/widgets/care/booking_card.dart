@@ -9,6 +9,7 @@ import '../../utilities/time/dates.dart';
 import '../common/buttons/app_button.dart';
 import '../common/display/avatar.dart';
 import '../common/status/status_chip.dart';
+import 'move_line.dart';
 
 /// One booking request: when, with whom, its decision, the decline reason and a withdraw action while waiting.
 class BookingCard extends StatelessWidget {
@@ -60,6 +61,7 @@ class BookingCard extends StatelessWidget {
                 StatusChip(status: StatusStyles.booking[booking.status]!, live: booking.waiting),
               ],
             ),
+            MoveLine(booking: booking),
             if (booking.rejectionReason != null) ...[
               const SizedBox(height: 10),
               Text.rich(

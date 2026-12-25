@@ -122,6 +122,192 @@ abstract class AppLocalizations {
   /// **'Visit reminder'**
   String get reminderAlertTitle;
 
+  /// No description provided for @moveMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get moveMove;
+
+  /// No description provided for @moveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move this visit'**
+  String get moveTitle;
+
+  /// No description provided for @moveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another time with the same doctor. The hospital then confirms it.'**
+  String get moveSubtitle;
+
+  /// No description provided for @moveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit now'**
+  String get moveNow;
+
+  /// No description provided for @moveNewTime.
+  ///
+  /// In en, this message translates to:
+  /// **'New time'**
+  String get moveNewTime;
+
+  /// No description provided for @moveChooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time above'**
+  String get moveChooseTime;
+
+  /// No description provided for @moveStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit on {time} stays until the hospital confirms the new time.'**
+  String moveStays(String time);
+
+  /// No description provided for @moveSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to move'**
+  String get moveSend;
+
+  /// No description provided for @moveSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Your visit stays until the hospital confirms the new time.'**
+  String get moveSent;
+
+  /// No description provided for @moveNotMovable.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit can\'t be moved'**
+  String get moveNotMovable;
+
+  /// No description provided for @moveNotMovableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It has changed, or the time to cancel or move it has passed.'**
+  String get moveNotMovableHint;
+
+  /// No description provided for @moveKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the old time'**
+  String get moveKeep;
+
+  /// No description provided for @moveAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked to move this to {time}'**
+  String moveAsked(String time);
+
+  /// No description provided for @moveWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get moveWithdraw;
+
+  /// No description provided for @moveWithdrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this request?'**
+  String get moveWithdrawTitle;
+
+  /// No description provided for @moveWithdrawBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit stays at the old time.'**
+  String get moveWithdrawBody;
+
+  /// No description provided for @moveCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for another time ends too. Tell the hospital why, so they can offer the time to someone else.'**
+  String get moveCancelBody;
+
+  /// No description provided for @moveMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {time}'**
+  String moveMovedTo(String time);
+
+  /// No description provided for @moveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {time}'**
+  String moveFrom(String time);
+
+  /// No description provided for @moveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move this visit?'**
+  String get moveConfirmTitle;
+
+  /// No description provided for @moveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The visit on {time} is then free.'**
+  String moveConfirmBody(String time);
+
+  /// No description provided for @moveConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit moved. The patient is told.'**
+  String get moveConfirmed;
+
+  /// No description provided for @moveRejectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The visit stays as it is. The patient sees your reason.'**
+  String get moveRejectBody;
+
+  /// No description provided for @notificationSentencesVisitMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit was moved'**
+  String get notificationSentencesVisitMoved;
+
+  /// No description provided for @notificationTypeLabelsVisitMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit moved'**
+  String get notificationTypeLabelsVisitMoved;
+
+  /// No description provided for @notificationSentencesVisitNotMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit stays at the old time'**
+  String get notificationSentencesVisitNotMoved;
+
+  /// No description provided for @notificationTypeLabelsVisitNotMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit not moved'**
+  String get notificationTypeLabelsVisitNotMoved;
+
+  /// No description provided for @notificationSentencesAppointmentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'A visit was moved'**
+  String get notificationSentencesAppointmentMoved;
+
+  /// No description provided for @notificationTypeLabelsAppointmentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'A patient\'s visit moved'**
+  String get notificationTypeLabelsAppointmentMoved;
+
+  /// No description provided for @commonErrorCodesMoveAlreadyRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'You already asked to move this visit.'**
+  String get commonErrorCodesMoveAlreadyRequested;
+
+  /// No description provided for @commonErrorCodesSameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The visit is already at this time. Choose another.'**
+  String get commonErrorCodesSameTime;
+
   /// No description provided for @reminderHospitalTime.
   ///
   /// In en, this message translates to:
@@ -131,7 +317,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderTwoDays.
   ///
   /// In en, this message translates to:
-  /// **'You have a visit in two days, at {time}. You can still cancel it.'**
+  /// **'You have a visit in two days, at {time}. You can still move or cancel it.'**
   String reminderTwoDays(String time);
 
   /// No description provided for @reminderTomorrow.
@@ -143,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderChildTwoDays.
   ///
   /// In en, this message translates to:
-  /// **'A child you look after has a visit in two days, at {time}. You can still cancel it.'**
+  /// **'A child you look after has a visit in two days, at {time}. You can still move or cancel it.'**
   String reminderChildTwoDays(String time);
 
   /// No description provided for @reminderChildTomorrow.

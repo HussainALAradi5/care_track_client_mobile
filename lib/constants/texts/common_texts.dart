@@ -57,6 +57,8 @@ class CommonTexts {
     'BOOKING_STATE_INVALID': texts.commonErrorCodesBookingStateInvalid,
     'APPOINTMENT_STATE_INVALID': texts.commonErrorCodesAppointmentStateInvalid,
     'BOOKING_OVERLAP': texts.commonErrorCodesBookingOverlap,
+    'MOVE_ALREADY_REQUESTED': texts.commonErrorCodesMoveAlreadyRequested,
+    'SAME_TIME': texts.commonErrorCodesSameTime,
     'SLOT_UNAVAILABLE': texts.commonErrorCodesSlotUnavailable,
     'CHECK_IN_WINDOW_CLOSED': texts.commonErrorCodesCheckInWindowClosed,
     'NO_SHOW_TOO_EARLY': texts.commonErrorCodesNoShowTooEarly,

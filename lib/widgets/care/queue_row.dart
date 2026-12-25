@@ -7,6 +7,7 @@ import '../../models/care/booking.dart';
 import '../../utilities/time/dates.dart';
 import '../common/buttons/app_button.dart';
 import '../common/display/avatar.dart';
+import 'move_line.dart';
 
 /// One waiting request in the staff queue: who, with whom, when, and confirm / decline when allowed.
 class QueueRow extends StatelessWidget {
@@ -47,6 +48,7 @@ class QueueRow extends StatelessWidget {
                 ),
               ],
             ),
+            MoveLine(booking: b),
             if (onConfirm != null) ...[
               const SizedBox(height: 12),
               Row(

@@ -1,11 +1,14 @@
 import '../../config/endpoints.dart';
 import '../../constants/permission_codes.dart';
 import '../../dtos/care/create_booking_request.dart';
+import '../../dtos/care/move_visit_request.dart';
 import '../../dtos/common/page_request.dart';
 import '../../dtos/common/versioned_reason_request.dart';
+import '../../models/care/appointment.dart';
 import '../../models/care/bookable_doctor.dart';
 import '../../models/care/booking.dart';
 import '../../models/care/booking_options.dart';
+import '../../models/care/move_request.dart';
 import '../../models/common/page_result.dart';
 import '../api/api_client.dart';
 
@@ -35,12 +38,18 @@ class BookingService {
       Booking.fromJson(await _api.post(Endpoints.createBooking(hospitalId), body: request.toJson()));
 
   /// Patient withdraws a request that is still waiting for a decision.
-  Future<Booking> cancel(Booking booking) async => Booking.fromJson(
-    await _api.post(
-      Endpoints.cancelBooking(booking.hospitalId, booking.id),
-      query: {'expectedVersion': booking.version},
-    ),
-  );
+  Future<void> cancel(Booking booking) => _withdraw(booking.hospitalId, booking.id, booking.version);
+
+  /// Asks for another time for a visit, which stays until the hospital confirms.
+  Future<Booking> move(Appointment visit, MoveVisitRequest request) async =>
+      Booking.fromJson(await _api.post(Endpoints.moveAppointment(visit.hospitalId, visit.id), body: request.toJson()));
+
+  /// Withdraws the open request for another time; the visit stays as it is.
+  Future<void> withdrawMove(Appointment visit, MoveRequest move) =>
+      _withdraw(visit.hospitalId, move.bookingId, move.version);
+
+  Future<void> _withdraw(String hospitalId, String bookingId, int version) =>
+      _api.post(Endpoints.cancelBooking(hospitalId, bookingId), query: {'expectedVersion': version});
 
   /// Staff: the hospital's requests (the queue asks for `status=REQUESTED`, oldest first).
   Future<PageResult<Booking>> list(String hospitalId, PageRequest request) async => PageResult.fromJson(

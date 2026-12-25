@@ -25,13 +25,117 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderAlertTitle => 'Visit reminder';
 
   @override
+  String get moveMove => 'Move';
+
+  @override
+  String get moveTitle => 'Move this visit';
+
+  @override
+  String get moveSubtitle => 'Choose another time with the same doctor. The hospital then confirms it.';
+
+  @override
+  String get moveNow => 'Your visit now';
+
+  @override
+  String get moveNewTime => 'New time';
+
+  @override
+  String get moveChooseTime => 'Choose a time above';
+
+  @override
+  String moveStays(String time) {
+    return 'Your visit on $time stays until the hospital confirms the new time.';
+  }
+
+  @override
+  String get moveSend => 'Ask to move';
+
+  @override
+  String get moveSent => 'Request sent. Your visit stays until the hospital confirms the new time.';
+
+  @override
+  String get moveNotMovable => 'This visit can\'t be moved';
+
+  @override
+  String get moveNotMovableHint => 'It has changed, or the time to cancel or move it has passed.';
+
+  @override
+  String get moveKeep => 'Keep the old time';
+
+  @override
+  String moveAsked(String time) {
+    return 'You asked to move this to $time';
+  }
+
+  @override
+  String get moveWithdraw => 'Withdraw';
+
+  @override
+  String get moveWithdrawTitle => 'Withdraw this request?';
+
+  @override
+  String get moveWithdrawBody => 'Your visit stays at the old time.';
+
+  @override
+  String get moveCancelBody =>
+      'Your request for another time ends too. Tell the hospital why, so they can offer the time to someone else.';
+
+  @override
+  String moveMovedTo(String time) {
+    return 'Moved to $time';
+  }
+
+  @override
+  String moveFrom(String time) {
+    return 'Instead of $time';
+  }
+
+  @override
+  String get moveConfirmTitle => 'Move this visit?';
+
+  @override
+  String moveConfirmBody(String time) {
+    return 'The visit on $time is then free.';
+  }
+
+  @override
+  String get moveConfirmed => 'Visit moved. The patient is told.';
+
+  @override
+  String get moveRejectBody => 'The visit stays as it is. The patient sees your reason.';
+
+  @override
+  String get notificationSentencesVisitMoved => 'Your visit was moved';
+
+  @override
+  String get notificationTypeLabelsVisitMoved => 'Visit moved';
+
+  @override
+  String get notificationSentencesVisitNotMoved => 'Your visit stays at the old time';
+
+  @override
+  String get notificationTypeLabelsVisitNotMoved => 'Visit not moved';
+
+  @override
+  String get notificationSentencesAppointmentMoved => 'A visit was moved';
+
+  @override
+  String get notificationTypeLabelsAppointmentMoved => 'A patient\'s visit moved';
+
+  @override
+  String get commonErrorCodesMoveAlreadyRequested => 'You already asked to move this visit.';
+
+  @override
+  String get commonErrorCodesSameTime => 'The visit is already at this time. Choose another.';
+
+  @override
   String reminderHospitalTime(String time) {
     return '$time (hospital time)';
   }
 
   @override
   String reminderTwoDays(String time) {
-    return 'You have a visit in two days, at $time. You can still cancel it.';
+    return 'You have a visit in two days, at $time. You can still move or cancel it.';
   }
 
   @override
@@ -41,7 +145,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reminderChildTwoDays(String time) {
-    return 'A child you look after has a visit in two days, at $time. You can still cancel it.';
+    return 'A child you look after has a visit in two days, at $time. You can still move or cancel it.';
   }
 
   @override

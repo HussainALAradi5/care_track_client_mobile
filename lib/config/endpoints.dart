@@ -69,6 +69,8 @@ class Endpoints {
   static String myBookings(String hospitalId) => '/hospitals/$hospitalId/bookings/mine';
   static String cancelBooking(String hospitalId, String bookingId) =>
       '/hospitals/$hospitalId/bookings/$bookingId/cancel';
+  static String moveAppointment(String hospitalId, String appointmentId) =>
+      '/hospitals/$hospitalId/appointments/$appointmentId/move';
   static String cancelAppointment(String hospitalId, String appointmentId) =>
       '/hospitals/$hospitalId/appointments/$appointmentId/cancel';
 

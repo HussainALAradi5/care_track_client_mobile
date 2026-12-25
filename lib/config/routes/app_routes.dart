@@ -20,6 +20,7 @@ import '../../screens/patient/book_screen.dart';
 import '../../screens/patient/bookings_screen.dart';
 import '../../screens/patient/documents_screen.dart';
 import '../../screens/patient/home_screen.dart';
+import '../../screens/patient/move_visit_screen.dart';
 import '../../screens/patient/payments_screen.dart';
 import '../../screens/patient/prescription_screen.dart';
 import '../../screens/patient/receipt_screen.dart';
@@ -123,6 +124,10 @@ List<RouteBase> appRoutes() => [
           GoRoute(
             path: '${RoutePaths.visits}/:appointmentId',
             builder: (_, state) => MyVisitScreen(appointmentId: state.pathParameters['appointmentId']!),
+          ),
+          GoRoute(
+            path: '${RoutePaths.visits}/:appointmentId/move',
+            builder: (_, state) => MoveVisitScreen(appointmentId: state.pathParameters['appointmentId']!),
           ),
         ],
       ),
