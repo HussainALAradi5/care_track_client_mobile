@@ -11,6 +11,7 @@ import '../../common/feedback/app_snack.dart';
 import '../../common/feedback/async_body.dart';
 import 'preference_row.dart';
 import 'quiet_hours_fields.dart';
+import '../reminders/reminder_status.dart';
 
 /// On My profile: how each kind of news reaches the person, and the quiet-hours window.
 class NotificationPreferencesSection extends ConsumerWidget {
@@ -29,6 +30,7 @@ class NotificationPreferencesSection extends ConsumerWidget {
       hint: NotificationTexts.preferencesHint,
       children: [
         Text(NotificationTexts.preferencesProviderNote, style: Theme.of(context).textTheme.bodySmall),
+        const ReminderStatus(),
         const SizedBox(height: AppSpacing.medium),
         AsyncBody<NotificationPreferences?>(
           value: ref.watch(notificationPreferencesProvider),

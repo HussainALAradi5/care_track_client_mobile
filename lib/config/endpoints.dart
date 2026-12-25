@@ -38,6 +38,7 @@ class Endpoints {
   static const notifications = '/notifications';
   static const notificationsUnreadCount = '/notifications/unread-count';
   static const notificationsReadAll = '/notifications/read-all';
+  static const visitReminders = '/patients/me/visit-reminders';
   static const notificationPreferences = '/notifications/preferences';
   static String notificationRead(String id) => '/notifications/$id/read';
   static const privacyNotices = '/privacy/notices';

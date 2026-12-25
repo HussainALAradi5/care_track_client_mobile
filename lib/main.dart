@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'controllers/core/service_providers.dart';
+import 'services/notifications/device_phone_alerts.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +14,11 @@ Future<void> main() async {
     ProviderScope(
       // Failures surface as an error panel with "Try again" instead of silent automatic retries.
       retry: (_, _) => null,
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        if (DevicePhoneAlerts.isOnThisDevice)
+          phoneAlertsProvider.overrideWithValue(DevicePhoneAlerts(FlutterLocalNotificationsPlugin())),
+      ],
       child: const CareTrackApp(),
     ),
   );

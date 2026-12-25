@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../dtos/common/page_request.dart';
@@ -5,6 +7,7 @@ import '../../models/care/appointment.dart';
 import '../../models/common/page_result.dart';
 import '../../models/common/paged_items.dart';
 import '../core/service_providers.dart';
+import '../notifications/visit_reminders_controller.dart';
 import 'hospital_paged_controller.dart';
 
 class AppointmentsController extends HospitalPagedController<Appointment> {
@@ -14,6 +17,7 @@ class AppointmentsController extends HospitalPagedController<Appointment> {
 
   Future<void> cancel(Appointment appointment, String reason) async {
     await ref.read(appointmentServiceProvider).cancel(appointment, reason);
+    unawaited(ref.read(visitRemindersProvider.notifier).sync());
     await refresh();
   }
 }

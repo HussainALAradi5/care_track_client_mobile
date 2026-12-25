@@ -1,5 +1,6 @@
 import 'package:care_track_client_mobile/constants/route_paths.dart';
 import 'package:care_track_client_mobile/controllers/auth/auth_controller.dart';
+import 'package:care_track_client_mobile/controllers/core/service_providers.dart';
 import 'package:care_track_client_mobile/models/care/appointment.dart';
 import 'package:care_track_client_mobile/screens/patient/book_screen.dart';
 import 'package:care_track_client_mobile/widgets/care/appointment_card.dart';
@@ -10,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../support/api_harness.dart';
+import '../support/fake_phone_alerts.dart';
 
 String _day(int ahead) => DateTime.now().toUtc().add(Duration(days: ahead)).toIso8601String().substring(0, 10);
 
@@ -150,7 +152,8 @@ void main() {
     expect(server.lastTo('/hospitals/h1/bookings').data['shownPrice'], 20);
   });
 
-  testWidgets('says that the request was sent and opens the requests', (tester) async {
+  testWidgets('says that the request was sent, opens the requests, and offers reminders once', (tester) async {
+    final phone = FakePhoneAlerts();
     final clinic = _Clinic()
       ..onBook = () => {'id': 'b1', 'code': 'B', 'hospitalId': 'h1', 'clinicianId': 'd1', ..._times};
     final router = GoRouter(
@@ -169,7 +172,10 @@ void main() {
       tester,
       MaterialApp.router(routerConfig: router),
       clinic.answer,
-      overrides: [authControllerProvider.overrideWith(() => FixedAuth(patient))],
+      overrides: [
+        authControllerProvider.overrideWith(() => FixedAuth(patient)),
+        phoneAlertsProvider.overrideWithValue(phone),
+      ],
       isApp: true,
     );
     await _toReview(tester);
@@ -177,6 +183,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('The requests'), findsOneWidget);
     expect(find.byType(SnackBar), findsOneWidget);
+    expect(phone.asked, 0, reason: 'the reason comes first');
+    await tester.tap(find.text('Remind me'));
+    await tester.pumpAndSettle();
+    expect(phone.asked, 1);
+    expect(find.text('Remind me'), findsNothing);
   });
 
   testWidgets('goes back to the times when the hospital closed meanwhile', (tester) async {

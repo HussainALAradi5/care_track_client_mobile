@@ -13,6 +13,7 @@ import '../../models/notifications/app_notification.dart';
 import '../../utilities/notifications/notification_route.dart';
 import '../auth/auth_controller.dart';
 import '../billing/my_payments_controller.dart';
+import '../care/appointments_controller.dart';
 import '../care/patient_context_controller.dart';
 import '../care/visit_controller.dart';
 import '../diagnostics/my_tests_controller.dart';
@@ -44,6 +45,9 @@ const _ownCare = {
   NotificationLinkType.refund,
 };
 
+/// Sent only to patients, also where staff get news of the same kind of link for their work.
+const _ownCareTypes = {'VISIT_REMINDER'};
+
 /// Always work, also for staff who look at their own care.
 const _work = {NotificationLinkType.testOrder, NotificationLinkType.visit};
 
@@ -56,7 +60,7 @@ class NotificationOpener {
   Future<String?> open(AppNotification notification) async {
     final isStaff = _ref.read(authControllerProvider).value?.userType.isStaff ?? false;
     final isChild = notification.aboutPatientId != null && _asPatient.contains(notification.linkType);
-    final ownCare = isChild || _ownCare.contains(notification.linkType);
+    final ownCare = isChild || _ownCare.contains(notification.linkType) || _ownCareTypes.contains(notification.type);
     final work = _work.contains(notification.linkType);
     final staffSide = isStaff && !ownCare && (work || !_ref.read(careModeProvider));
     final path = notificationRoute(notification.linkType, staff: staffSide, linkId: notification.linkId);
@@ -71,6 +75,19 @@ class NotificationOpener {
       await _ref.read(careModeProvider.notifier).set(ownCare);
     }
     return path;
+  }
+
+  /// Where a tapped reminder of the phone goes: the visits of the person it is about, at its Hospital, read again.
+  Future<String> openVisits({required String hospitalId, String? childId}) async {
+    if (!await _selectPerson(childId)) return RoutePaths.family;
+    // The person's Hospitals may still be loading when the alert started the app.
+    await _ref.read(patientContextProvider.future).then((_) {}, onError: (Object _) {});
+    _selectHospital(hospitalId, false);
+    _ref.invalidate(appointmentsProvider);
+    if (_ref.read(authControllerProvider).value?.userType.isStaff ?? false) {
+      await _ref.read(careModeProvider.notifier).set(true);
+    }
+    return RoutePaths.visits;
   }
 
   /// The child the news is about, else the person themself. False when they no longer look after the child.

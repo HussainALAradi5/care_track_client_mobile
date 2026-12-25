@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,7 @@ import '../../constants/texts/booking_texts.dart';
 import '../../controllers/care/booking_draft_controller.dart';
 import '../../controllers/care/booking_options_controller.dart';
 import '../../controllers/care/patient_context_controller.dart';
+import '../../controllers/notifications/reminder_permission_controller.dart';
 import '../../widgets/care/book/clinician_step.dart';
 import '../../widgets/care/book/hospital_step.dart';
 import '../../widgets/care/book/review_step.dart';
@@ -16,6 +19,7 @@ import '../../widgets/common/buttons/app_button.dart';
 import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/common/progress/step_progress.dart';
 import '../../widgets/layout/patient_page.dart';
+import '../../widgets/notifications/reminders/reminder_offer.dart';
 
 const _reviewStep = 3;
 
@@ -82,8 +86,11 @@ class BookScreen extends ConsumerWidget {
                   onPressed: controller.submit,
                   onDone: () {
                     AppSnack.success(context, BookingTexts.submitted);
+                    final navigator = Navigator.of(context, rootNavigator: true);
+                    final permission = ref.read(reminderPermissionProvider);
                     context.go(RoutePaths.requests);
                     controller.restart();
+                    unawaited(offerReminders(navigator, permission));
                   },
                   // A refusal may lead back to an earlier step, which removes this button.
                   onError: (error) {

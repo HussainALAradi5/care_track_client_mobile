@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,6 +7,7 @@ import '../../models/notifications/notification_preferences.dart';
 import '../../models/notifications/notification_type_preference.dart';
 import '../auth/auth_controller.dart';
 import '../core/service_providers.dart';
+import 'visit_reminders_controller.dart';
 
 /// The notification settings while they are edited; saving sends them all. Empty signed out.
 class NotificationPreferencesController extends AsyncNotifier<NotificationPreferences?> {
@@ -30,6 +33,7 @@ class NotificationPreferencesController extends AsyncNotifier<NotificationPrefer
     final current = state.value;
     if (current == null) return;
     state = AsyncData(await ref.read(notificationServiceProvider).savePreferences(current));
+    unawaited(ref.read(visitRemindersProvider.notifier).sync());
   }
 }
 

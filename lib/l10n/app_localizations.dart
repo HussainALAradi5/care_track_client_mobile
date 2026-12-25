@@ -92,6 +92,108 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('en')];
 
+  /// No description provided for @notificationTypeLabelsVisitReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit reminder'**
+  String get notificationTypeLabelsVisitReminder;
+
+  /// No description provided for @notificationSentencesVisitReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a visit coming up'**
+  String get notificationSentencesVisitReminder;
+
+  /// No description provided for @reminderChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit reminders'**
+  String get reminderChannel;
+
+  /// No description provided for @reminderQuietChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit reminders in quiet hours'**
+  String get reminderQuietChannel;
+
+  /// No description provided for @reminderAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit reminder'**
+  String get reminderAlertTitle;
+
+  /// No description provided for @reminderHospitalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} (hospital time)'**
+  String reminderHospitalTime(String time);
+
+  /// No description provided for @reminderTwoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a visit in two days, at {time}. You can still cancel it.'**
+  String reminderTwoDays(String time);
+
+  /// No description provided for @reminderTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a visit tomorrow at {time}.'**
+  String reminderTomorrow(String time);
+
+  /// No description provided for @reminderChildTwoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'A child you look after has a visit in two days, at {time}. You can still cancel it.'**
+  String reminderChildTwoDays(String time);
+
+  /// No description provided for @reminderChildTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'A child you look after has a visit tomorrow at {time}.'**
+  String reminderChildTomorrow(String time);
+
+  /// No description provided for @reminderOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we remind you of your visits?'**
+  String get reminderOfferTitle;
+
+  /// No description provided for @reminderOfferMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone can remind you two evenings before a visit and the evening before, also when CareTrack is closed. It shows only the time, without names or the hospital. Your phone will ask you to allow it.'**
+  String get reminderOfferMessage;
+
+  /// No description provided for @reminderOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get reminderOfferAccept;
+
+  /// No description provided for @reminderOfferDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get reminderOfferDecline;
+
+  /// No description provided for @reminderStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone shows visit reminders'**
+  String get reminderStatusOn;
+
+  /// No description provided for @reminderStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone does not show visit reminders'**
+  String get reminderStatusOff;
+
+  /// No description provided for @reminderTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get reminderTurnOn;
+
   /// No description provided for @paymentTitle.
   ///
   /// In en, this message translates to:
@@ -4001,7 +4103,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPreferencesProviderNote.
   ///
   /// In en, this message translates to:
-  /// **'In the app works now; push and email are saved for when they are connected.'**
+  /// **'In the app works now. Push works for visit reminders, which the mobile app shows as alerts of the phone. Other push choices and email are saved for when they are connected.'**
   String get notificationPreferencesProviderNote;
 
   /// No description provided for @notificationInApp.

@@ -20,6 +20,7 @@ import '../../services/care/appointment_service.dart';
 import '../../services/care/booking_service.dart';
 import '../../services/care/clinical_history_service.dart';
 import '../../services/care/takeover_service.dart';
+import '../../services/care/visit_reminder_service.dart';
 import '../../services/care/visit_service.dart';
 import '../../services/identity/enrollment_service.dart';
 import '../../services/identity/session_service.dart';
@@ -36,11 +37,13 @@ import '../../services/workforce/room_coverage_service.dart';
 import '../../services/workforce/shift_service.dart';
 import '../../services/workforce/staff_request_service.dart';
 import '../../services/pharmacy/prescription_service.dart';
+import '../../services/notifications/no_phone_alerts.dart';
 import '../../services/notifications/notification_service.dart';
 import '../../services/chat/chat_service.dart';
 import '../../services/files/device_file_access.dart';
 import '../../services/files/stored_file_service.dart';
 import '../../interfaces/files/file_access.dart';
+import '../../interfaces/notifications/phone_alerts.dart';
 import '../../services/privacy/privacy_service.dart';
 import '../../services/realtime/stomp_realtime_channel.dart';
 import '../../config/app_config.dart';
@@ -86,6 +89,10 @@ final attendanceServiceProvider = Provider((ref) => AttendanceService(ref.watch(
 final shiftServiceProvider = Provider((ref) => ShiftService(ref.watch(apiClientProvider)));
 final staffRequestServiceProvider = Provider((ref) => StaffRequestService(ref.watch(apiClientProvider)));
 final notificationServiceProvider = Provider((ref) => NotificationService(ref.watch(apiClientProvider)));
+final visitReminderServiceProvider = Provider((ref) => VisitReminderService(ref.watch(apiClientProvider)));
+
+/// None by default; main() gives the ones of a real phone.
+final phoneAlertsProvider = Provider<PhoneAlerts>((ref) => const NoPhoneAlerts());
 final chatServiceProvider = Provider((ref) => ChatService(ref.watch(apiClientProvider)));
 final storedFileServiceProvider = Provider((ref) => StoredFileService(ref.watch(apiClientProvider)));
 final fileAccessProvider = Provider<FileAccess>((ref) => const DeviceFileAccess());
