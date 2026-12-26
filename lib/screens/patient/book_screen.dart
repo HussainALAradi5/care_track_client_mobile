@@ -9,6 +9,7 @@ import '../../constants/route_paths.dart';
 import '../../constants/texts/booking_texts.dart';
 import '../../controllers/care/booking_draft_controller.dart';
 import '../../controllers/care/booking_options_controller.dart';
+import '../../controllers/care/free_times_controller.dart';
 import '../../controllers/care/patient_context_controller.dart';
 import '../../controllers/notifications/reminder_permission_controller.dart';
 import '../../widgets/care/book/clinician_step.dart';
@@ -45,6 +46,7 @@ class BookScreen extends ConsumerWidget {
       onRefresh: () async {
         ref.invalidate(bookingOptionsProvider);
         ref.invalidate(bookableDoctorsProvider);
+        ref.invalidate(freeTimesProvider);
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

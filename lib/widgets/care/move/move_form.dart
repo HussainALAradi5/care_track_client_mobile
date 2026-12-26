@@ -10,13 +10,16 @@ import '../../../constants/texts/booking_texts.dart';
 import '../../../constants/texts/common_texts.dart';
 import '../../../constants/texts/move_texts.dart';
 import '../../../controllers/care/appointments_controller.dart';
-import '../../../controllers/care/booking_options_controller.dart';
+import '../../../controllers/care/free_times_controller.dart';
 import '../../../controllers/care/my_appointment_controller.dart';
 import '../../../controllers/ui/clock_controller.dart';
+import '../../../enums/care/slot_filter.dart';
 import '../../../models/care/appointment.dart';
 import '../../../models/care/booking_options.dart';
+import '../../../models/care/free_times.dart';
 import '../../../models/care/time_slot.dart';
 import '../../../utilities/billing/price_label.dart';
+import '../../../utilities/care/booking_refusal.dart';
 import '../../../utilities/http/error_message.dart';
 import '../../../utilities/time/dates.dart';
 import '../../common/buttons/app_button.dart';
@@ -24,7 +27,7 @@ import '../../common/feedback/app_snack.dart';
 import '../../common/feedback/async_body.dart';
 import '../book/booking_note.dart';
 import '../book/review_row.dart';
-import '../slot_picker.dart';
+import '../slots/slot_picker.dart';
 
 /// What the server says when the visit itself is no longer as the screen shows it.
 const _visitChanged = {
@@ -34,7 +37,7 @@ const _visitChanged = {
   ErrorCodes.moveAlreadyRequested,
 };
 
-/// The open times for a visit that can be moved, the new time with its price, and the button that asks for it.
+/// The free times for a visit that can be moved, the new time with its price, and the button that asks for it.
 class MoveForm extends ConsumerStatefulWidget {
   const MoveForm({super.key, required this.visit});
 
@@ -47,7 +50,9 @@ class MoveForm extends ConsumerStatefulWidget {
 class _MoveFormState extends ConsumerState<MoveForm> {
   String? _day;
   TimeSlot? _slot;
+  SlotFilter _filter = SlotFilter.free;
   bool _priceChanged = false;
+  FreeTimesOf get _times => (doctorId: widget.visit.clinicianId, movedId: widget.visit.id);
   late int _minutes = _lengthOf(widget.visit);
 
   /// The visit keeps its length until the person chooses another.
@@ -68,7 +73,7 @@ class _MoveFormState extends ConsumerState<MoveForm> {
       await ref.read(appointmentsProvider.notifier).move(widget.visit, slot, options.price);
     } catch (error) {
       _showWhatChanged(apiErrorCodeOf(error));
-      rethrow;
+      throw bookingRefusal(error);
     }
   }
 
@@ -79,9 +84,9 @@ class _MoveFormState extends ConsumerState<MoveForm> {
       ref.invalidate(myAppointmentProvider(widget.visit.id));
       return;
     }
-    if (code == ErrorCodes.priceChanged || code == ErrorCodes.hospitalClosedThen) {
-      ref.invalidate(bookingOptionsProvider);
-    }
+    // After a lost connection the choice stays, to send it again.
+    if (code == null) return;
+    ref.invalidate(freeTimesProvider(_times));
     setState(() {
       _priceChanged = _priceChanged || code == ErrorCodes.priceChanged;
       if (code != ErrorCodes.priceChanged) _slot = null;
@@ -90,13 +95,14 @@ class _MoveFormState extends ConsumerState<MoveForm> {
 
   @override
   Widget build(BuildContext context) => AsyncBody(
-    value: ref.watch(bookingOptionsProvider),
+    value: ref.watch(freeTimesProvider(_times)),
     skeletonRows: 3,
-    onRetry: () => ref.invalidate(bookingOptionsProvider),
-    data: (options) => options == null ? const SizedBox.shrink() : _form(context, options),
+    onRetry: () => ref.invalidate(freeTimesProvider(_times)),
+    data: (times) => times == null ? const SizedBox.shrink() : _form(context, times),
   );
 
-  Widget _form(BuildContext context, BookingOptions options) {
+  Widget _form(BuildContext context, FreeTimes times) {
+    final options = times.options;
     final visit = widget.visit;
     final (slot, price) = (_slot, options.price);
     final oldTime = visitTime(visit.startsAt, null, utcOffsetMinutes: visit.utcOffsetMinutes, timeZone: visit.timeZone);
@@ -104,27 +110,28 @@ class _MoveFormState extends ConsumerState<MoveForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SlotPicker(
-          options: options,
+          times: times,
+          currentStart: visit.startsAt,
+          filter: _filter,
           day: _day,
           durationMinutes: _minutes,
           selected: slot,
           now: ref.watch(nowProvider),
           onDay: (day) => _choose(day: day),
           onDuration: (minutes) => _choose(minutes: minutes),
+          onFilter: (filter) => setState(() => _filter = filter),
           onSlot: (chosen) => setState(() => _slot = chosen),
+          onNext: (day, chosen) => setState(() {
+            _day = day;
+            _slot = chosen;
+            _filter = SlotFilter.free;
+          }),
         ),
         const SizedBox(height: AppSpacing.medium),
         ReviewRow(
           icon: Icons.schedule_rounded,
           label: MoveTexts.newTime,
-          value: slot == null
-              ? MoveTexts.chooseTime
-              : visitTime(
-                  slot.startsAt,
-                  slot.endsAt,
-                  utcOffsetMinutes: slot.clock.difference(onClock(slot.startsAt, 0)).inMinutes,
-                  timeZone: options.timeZone,
-                ),
+          value: slot == null ? MoveTexts.chooseTime : slotTime(slot, options.timeZone),
         ),
         if (price != null) ReviewRow(icon: Icons.sell_rounded, label: BookingTexts.price, value: priceToPay(price)),
         if (_priceChanged)

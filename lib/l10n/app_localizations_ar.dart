@@ -854,9 +854,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingClosedDay => 'مغلقة';
 
   @override
-  String get bookingNoOpenTimes => 'لا توجد أوقات عمل خلال الأسبوعين القادمين.';
-
-  @override
   String get bookingPrice => 'السعر';
 
   @override
@@ -920,13 +917,87 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get bookingNoSlots => 'لم تبق أوقات متاحة في هذا اليوم.';
-
-  @override
-  String get bookingReviewNote => 'هذا طلب. يؤكده المستشفى إذا كان الطبيب في مناوبة.';
+  String get bookingReviewNote => 'هذا طلب، ولا بد أن يؤكده المستشفى.';
 
   @override
   String get bookingSubmit => 'إرسال الطلب';
+
+  @override
+  String get bookingYourChoice => 'اختياركم';
+
+  @override
+  String get bookingTaken => 'حُجز هذا الوقت قبل قليل. اختاروا وقتًا آخر.';
+
+  @override
+  String get bookingOffShift => 'الطبيب لا يعمل في هذا الوقت. اختاروا وقتًا آخر.';
+
+  @override
+  String get slotWeekBefore => 'الأسبوع السابق';
+
+  @override
+  String get slotWeekAfter => 'الأسبوع التالي';
+
+  @override
+  String get slotNext => 'أقرب وقت متاح';
+
+  @override
+  String slotFree(Object count) {
+    return 'المتاح: $count';
+  }
+
+  @override
+  String get slotNoneFree => 'لا أوقات';
+
+  @override
+  String get slotSelected => 'تم اختياره';
+
+  @override
+  String get slotHasOwn => 'لديكم زيارة أو طلب في هذا اليوم';
+
+  @override
+  String get slotNothingFree => 'لا توجد أوقات متاحة في هذا اليوم.';
+
+  @override
+  String get slotNothingMine => 'ليس لديكم زيارات أو طلبات في هذا اليوم.';
+
+  @override
+  String get slotNothingAtAll => 'لا توجد أوقات بعد. اختاروا طبيبًا آخر أو اتصلوا بالمستشفى.';
+
+  @override
+  String slotFilterFree(Object count) {
+    return 'المتاحة ($count)';
+  }
+
+  @override
+  String slotFilterAll(Object count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String slotFilterMine(Object count) {
+    return 'زياراتي ($count)';
+  }
+
+  @override
+  String get slotMyVisit => 'زيارتي';
+
+  @override
+  String get slotMyRequest => 'طلبي';
+
+  @override
+  String get slotCurrent => 'الوقت القديم';
+
+  @override
+  String get slotUnavailable => 'غير متاح';
+
+  @override
+  String get slotMorning => 'الصباح';
+
+  @override
+  String get slotAfternoon => 'بعد الظهر';
+
+  @override
+  String get slotEvening => 'المساء';
 
   @override
   String get bookingSubmitted => 'تم إرسال الطلب. سترونه هنا بعد أن يتخذ الموظفون القرار.';
@@ -4359,13 +4430,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get visitStylesHistoryUnknown => 'غير معروف';
 
   @override
-  String get shiftRulesShiftQuickStart => 'صباحًا';
+  String get shiftRulesShiftQuickStart => 'الصباح';
 
   @override
   String get shiftRulesShiftQuickStart2 => 'نهارية';
 
   @override
-  String get shiftRulesShiftQuickStart3 => 'مساءً';
+  String get shiftRulesShiftQuickStart3 => 'المساء';
 
   @override
   String get shiftRulesShiftQuickStart4 => 'ليلًا';

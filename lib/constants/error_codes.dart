@@ -6,6 +6,13 @@ class ErrorCodes {
   static const medicineControlled = 'MEDICINE_CONTROLLED';
   static const birthDateRequired = 'BIRTH_DATE_REQUIRED';
   static const hospitalClosedThen = 'HOSPITAL_CLOSED_THEN';
+  static const slotUnavailable = 'SLOT_UNAVAILABLE';
+  static const clinicianOffShift = 'CLINICIAN_OFF_SHIFT';
+  static const patientTimeTaken = 'PATIENT_TIME_TAKEN';
+  static const bookingOverlap = 'BOOKING_OVERLAP';
+
+  /// The chosen time can't be booked any more; the free times have changed.
+  static const timeRefused = {hospitalClosedThen, slotUnavailable, clinicianOffShift, patientTimeTaken, bookingOverlap};
   static const priceChanged = 'PRICE_CHANGED';
   static const priceNotConfigured = 'PRICE_NOT_CONFIGURED';
   static const underAge = 'UNDER_AGE';

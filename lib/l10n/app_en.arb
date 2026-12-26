@@ -414,7 +414,6 @@
   "bookingNoDoctorMatch": "No doctor matches",
   "bookingNoDoctorMatchHint": "Try another name.",
   "bookingClosedDay": "Closed",
-  "bookingNoOpenTimes": "No open times in the next two weeks.",
   "bookingPrice": "Price",
   "bookingClosed": "Closed: {reason}",
   "@bookingClosed": {
@@ -493,9 +492,59 @@
       }
     }
   },
-  "bookingNoSlots": "No free times left on this day.",
-  "bookingReviewNote": "This is a request. The hospital confirms it if the doctor is on shift.",
+  "bookingReviewNote": "This is a request. The hospital still has to confirm it.",
   "bookingSubmit": "Send request",
+  "bookingYourChoice": "Your choice",
+  "bookingTaken": "This time was just taken. Choose another.",
+  "bookingOffShift": "The doctor doesn't work at this time. Choose another.",
+  "slotWeekBefore": "Week before",
+  "slotWeekAfter": "Week after",
+  "slotNext": "Next free time",
+  "slotFree": "{count} free",
+  "@slotFree": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "slotNoneFree": "None free",
+  "slotSelected": "Selected",
+  "slotHasOwn": "You have a visit or a request on this day",
+  "slotNothingFree": "No free times on this day.",
+  "slotNothingMine": "You have no visits or requests on this day.",
+  "slotNothingAtAll": "No times yet. Choose another doctor, or call the hospital.",
+  "slotFilterFree": "Available ({count})",
+  "@slotFilterFree": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "slotFilterAll": "All ({count})",
+  "@slotFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "slotFilterMine": "My visits ({count})",
+  "@slotFilterMine": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "slotMyVisit": "My visit",
+  "slotMyRequest": "My request",
+  "slotCurrent": "Old time",
+  "slotUnavailable": "Unavailable",
+  "slotMorning": "Morning",
+  "slotAfternoon": "Afternoon",
+  "slotEvening": "Evening",
   "bookingSubmitted": "Request sent. You will see it here once staff decide.",
   "bookingListTitle": "My requests",
   "bookingEmptyList": "No booking requests yet.",

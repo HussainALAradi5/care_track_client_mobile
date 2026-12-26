@@ -37,7 +37,7 @@ class _Clinic {
         'consultationPrice': price,
       },
     ]),
-    '/hospitals/h1/booking-options' => {
+    '/hospitals/h1/booking-options' || '/hospitals/h1/bookable-doctors/d1/free-times' => {
       'price': price,
       'timeZone': 'Asia/Bahrain',
       'is24Hours': false,
@@ -53,6 +53,12 @@ class _Clinic {
       ],
       'openTimes': [
         {'startsAt': '${_openDay}T05:00:00Z', 'endsAt': '${_openDay}T06:00:00Z'},
+      ],
+      'freeTimes': [
+        {'startsAt': '${_openDay}T05:00:00Z', 'endsAt': '${_openDay}T05:45:00Z'},
+      ],
+      'own': [
+        {'startsAt': '${_openDay}T05:45:00Z', 'endsAt': '${_openDay}T06:00:00Z', 'kind': 'VISIT'},
       ],
     },
     '/hospitals/h1/bookable-doctors' => pageOf([
@@ -113,10 +119,23 @@ void main() {
     await tester.tap(find.text('Sara Ali'));
     await tester.pumpAndSettle();
     await _next(tester);
-    // It opens on the first day with a free time.
+    // It opens on the first day with a free time, and lists only those.
+    expect(find.text('2 free'), findsOneWidget);
     expect(find.text('08:00'), findsOneWidget);
+    expect(find.text('08:15'), findsOneWidget);
+    expect(find.text('08:30'), findsNothing);
+    await tester.tap(find.text('All (3)'));
+    await tester.pumpAndSettle();
     expect(find.text('08:30'), findsOneWidget);
-    expect(find.text('08:45'), findsNothing);
+    expect(find.text('Unavailable'), findsOneWidget);
+    await tester.tap(find.text('My visits (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('08:45'), findsOneWidget);
+    expect(find.text('My visit'), findsOneWidget);
+    await tester.tap(find.text('Next free time'));
+    await tester.pumpAndSettle();
+    expect(find.text('Selected'), findsOneWidget);
+    expect(find.textContaining('08:00 – 08:30'), findsOneWidget);
     await tester.tap(find.text('Closed'));
     await tester.pumpAndSettle();
     expect(find.text('Closed: Repairs'), findsOneWidget);
@@ -190,16 +209,23 @@ void main() {
     expect(find.text('Remind me'), findsNothing);
   });
 
-  testWidgets('goes back to the times when the hospital closed meanwhile', (tester) async {
-    final clinic = _Clinic()..onBook = () => const Failure(409, 'HOSPITAL_CLOSED_THEN');
-    await _open(tester, clinic);
-    await _toReview(tester);
-    await tester.tap(find.text('Send request'));
-    await tester.pumpAndSettle();
-    expect(find.text('08:00'), findsOneWidget);
-    expect(find.text('Send request'), findsNothing);
-    expect(find.text('The hospital is closed at that time. Choose another time.'), findsOneWidget);
-  });
+  for (final (code, words) in [
+    ('HOSPITAL_CLOSED_THEN', 'The hospital is closed at that time. Choose another time.'),
+    ('SLOT_UNAVAILABLE', 'This time was just taken. Choose another.'),
+    ('CLINICIAN_OFF_SHIFT', "The doctor doesn't work at this time. Choose another."),
+  ]) {
+    testWidgets('goes back to the times and loads them again after $code', (tester) async {
+      final clinic = _Clinic()..onBook = () => Failure(409, code);
+      final server = await _open(tester, clinic);
+      await _toReview(tester);
+      await tester.tap(find.text('Send request'));
+      await tester.pumpAndSettle();
+      expect(find.text('08:00'), findsOneWidget);
+      expect(find.text('Send request'), findsNothing);
+      expect(find.text(words), findsOneWidget);
+      expect(server.requests.where((r) => r.path.endsWith('/free-times')), hasLength(greaterThan(1)));
+    });
+  }
 
   testWidgets('a visit that the hospital cancelled says why and offers a new booking', (tester) async {
     var again = false;

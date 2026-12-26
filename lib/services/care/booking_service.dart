@@ -8,6 +8,7 @@ import '../../models/care/appointment.dart';
 import '../../models/care/bookable_doctor.dart';
 import '../../models/care/booking.dart';
 import '../../models/care/booking_options.dart';
+import '../../models/care/free_times.dart';
 import '../../models/care/move_request.dart';
 import '../../models/common/page_result.dart';
 import '../api/api_client.dart';
@@ -20,6 +21,11 @@ class BookingService {
   /// The price, the coming days and the open times at a hospital the patient has joined.
   Future<BookingOptions> options(String hospitalId) async =>
       BookingOptions.fromJson(await _api.get(Endpoints.bookingOptions(hospitalId)));
+
+  /// When the doctor can be booked; the time of the visit being moved counts as free.
+  Future<FreeTimes> freeTimes(String hospitalId, String doctorId, {String? movedId}) async => FreeTimes.fromJson(
+    await _api.get(Endpoints.freeTimes(hospitalId, doctorId), query: {'movedAppointmentId': ?movedId}),
+  );
 
   /// The hospital's doctors, the patient's own first.
   Future<PageResult<BookableDoctor>> doctors(String hospitalId, PageRequest request, String search) async =>

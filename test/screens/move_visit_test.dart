@@ -70,7 +70,7 @@ class _Hospital {
     '/patients/me/hospitals' => pageOf([
       {'id': 'h1', 'code': 'H1', 'name': 'Day Clinic', 'timeZone': 'Asia/Bahrain'},
     ]),
-    '/hospitals/h1/booking-options' => {
+    '/hospitals/h1/bookable-doctors/d1/free-times' => {
       'price': price,
       'timeZone': 'Asia/Bahrain',
       'is24Hours': false,
@@ -80,6 +80,10 @@ class _Hospital {
       'openTimes': [
         {'startsAt': '${_day}T05:00:00Z', 'endsAt': '${_day}T08:00:00Z'},
       ],
+      'freeTimes': [
+        {'startsAt': '${_day}T05:00:00Z', 'endsAt': '${_day}T08:00:00Z'},
+      ],
+      'own': <Object>[],
     },
     '/hospitals/h1/appointments/a1' => visit,
     '/hospitals/h1/patients/me/appointments' => pageOf([visit]),
@@ -139,6 +143,10 @@ void main() {
     expect(find.textContaining('Sara Ali'), findsOneWidget);
     await _tap(tester, 'Ask to move');
     expect(server.requests.where((r) => r.path.endsWith('/move')), isEmpty, reason: 'no time chosen yet');
+    expect(
+      server.lastTo('/hospitals/h1/bookable-doctors/d1/free-times').queryParameters,
+      containsPair('movedAppointmentId', 'a1'),
+    );
     await _tap(tester, '10:00');
     await _tap(tester, 'Ask to move');
     expect(server.lastTo('/hospitals/h1/appointments/a1/move').data, {
