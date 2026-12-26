@@ -34,6 +34,8 @@ Future<void> choose(WidgetTester tester, String field, String row) async {
 }
 
 Future<void> fillRequired(WidgetTester tester) async {
+  await tester.enterText(find.widgetWithText(TextFormField, 'First name'), ' Mona ');
+  await tester.enterText(find.widgetWithText(TextFormField, 'Family name'), 'Ali');
   await tester.tap(find.text('Female'));
   await tester.tap(find.text('Married'));
   await tester.tap(find.text('Date of birth'), warnIfMissed: false);
@@ -55,7 +57,7 @@ void main() {
     final server = await pumpScreen(tester, const SignUpScreen(), accepting);
     await tester.tap(find.widgetWithText(FilledButton, 'Finish signing up'));
     await tester.pumpAndSettle();
-    expect(find.text('Required'), findsNWidgets(7));
+    expect(find.text('Required'), findsNWidgets(9));
     expect(find.text('Enter your address.'), findsOneWidget);
     expect(find.text('Fill in the highlighted fields first.'), findsOneWidget);
     expect(server.requests.where((r) => r.path == '/auth/sign-up'), isEmpty);
@@ -67,6 +69,9 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Finish signing up'));
     await tester.pumpAndSettle();
     expect(server.lastTo('/auth/sign-up').data, {
+      'firstName': 'Mona',
+      'middleName': null,
+      'familyName': 'Ali',
       'phoneNumber': null,
       'dateOfBirth': '${DateTime.now().year - 30}-01-01',
       'gender': 'FEMALE',
@@ -115,6 +120,32 @@ void main() {
     expect(find.text('A parent or guardian looks after your care here'), findsOneWidget);
     expect(find.text('Nationality'), findsNothing);
     expect(find.text('Use another account'), findsOneWidget);
+  });
+
+  testWidgets('a code from the hospital is sent with the birth date, and nothing else is asked', (tester) async {
+    final server = await pumpScreen(
+      tester,
+      const SignUpScreen(),
+      (r) => r.path == '/auth/link-code' ? const Failure(422, 'SIGN_IN_CODE_INVALID') : catalog(r),
+    );
+    await tester.tap(find.text('I have a code'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nationality'), findsNothing);
+    await tester.tap(find.text('Open my record'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter the code and your birth date.'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, 'Code'), ' ABCDE-12345 ');
+    await tester.tap(find.text('Birth date'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open my record'));
+    await tester.pumpAndSettle();
+    expect(server.lastTo('/auth/link-code').data, {
+      'code': 'ABCDE-12345',
+      'birthDate': '${DateTime.now().year - 30}-01-01',
+    });
+    expect(find.textContaining("This code doesn't work"), findsOneWidget);
   });
 
   testWidgets('a mistyped mobile number is flagged', (tester) async {

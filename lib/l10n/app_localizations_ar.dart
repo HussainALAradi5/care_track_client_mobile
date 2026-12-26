@@ -10,6 +10,84 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get identityFirstName => 'الاسم الأول';
+
+  @override
+  String get identityMiddleName => 'الاسم الأوسط';
+
+  @override
+  String get identityFamilyName => 'اسم العائلة';
+
+  @override
+  String get identityNameHint => 'أدخلوا أسماءكم كما هي في بطاقة الهوية.';
+
+  @override
+  String get identityAskQuestion => 'هل أعطاكم أحد المستشفيات رمزًا؟';
+
+  @override
+  String get identityAskHint => 'تجدونه في الورقة التي طبعها لكم الاستقبال. وهو يفتح السجل الموجود لدى المستشفى.';
+
+  @override
+  String get identityHaveCode => 'لدي رمز';
+
+  @override
+  String get identityNoCode => 'ليس لدي رمز';
+
+  @override
+  String get identityCode => 'الرمز';
+
+  @override
+  String get identityCodeHint => 'عشرة أحرف وأرقام';
+
+  @override
+  String get identityBirthDate => 'تاريخ الميلاد';
+
+  @override
+  String get identityOpen => 'فتح سجلي';
+
+  @override
+  String get identityOpened => 'مرحبًا بكم في CareTrack. تم فتح سجلكم.';
+
+  @override
+  String get identityWantsBoth => 'أدخلوا الرمز وتاريخ ميلادكم.';
+
+  @override
+  String get identityNameTitle => 'اسمكم';
+
+  @override
+  String get identityNameSave => 'حفظ الاسم';
+
+  @override
+  String get identityNameSaved => 'تم حفظ الاسم.';
+
+  @override
+  String get identityNameLocked => 'تم التحقق منه ببطاقة هويتكم. اطلبوا من الاستقبال تغييره.';
+
+  @override
+  String get identityBringCard => 'أحضروا بطاقة هويتكم في زيارتكم القادمة.';
+
+  @override
+  String get identityCardChecked => 'تم التحقق من بطاقة الهوية';
+
+  @override
+  String identityCprEnd(String digits) {
+    return 'ينتهي الرقم الشخصي بـ $digits';
+  }
+
+  @override
+  String get notificationTypeLabelsHospitalJoined => 'التسجيل في مستشفى';
+
+  @override
+  String get notificationSentencesHospitalJoined => 'تم تسجيلكم في مستشفى';
+
+  @override
+  String get serverErrorNameChecked => 'اطلبوا من المستشفى تغيير هذا الاسم.';
+
+  @override
+  String get serverErrorSignInCodeInvalid =>
+      'هذا الرمز لا يعمل. تحققوا منه ومن تاريخ ميلادكم، أو اطلبوا رمزًا جديدًا من الاستقبال.';
+
+  @override
   String get notificationTypeLabelsVisitReminder => 'تذكير بزيارة';
 
   @override
@@ -2534,7 +2612,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationActionLabelsPayslips => 'عرض قسائم الراتب';
 
   @override
-  String get notificationActionLabelsMyData => 'عرض الرد';
+  String get notificationActionLabelsMyData => 'فتح «بياناتي»';
 
   @override
   String get notificationActionLabelsMyFamily => 'فتح عائلتي';

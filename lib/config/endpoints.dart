@@ -11,6 +11,8 @@ class Endpoints {
   static const myDepartments = '/auth/me/departments';
   static const signUp = '/auth/sign-up';
   static const linkInvitation = '/auth/link-invitation';
+  static const linkCode = '/auth/link-code';
+  static const myName = '/auth/me/name';
 
   // Public catalog (no sign-in needed)
   static const publicCountries = '/public/countries';

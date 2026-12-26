@@ -3,11 +3,13 @@ import 'package:care_track_client_mobile/controllers/auth/auth_controller.dart';
 import 'package:care_track_client_mobile/controllers/core/service_providers.dart';
 import 'package:care_track_client_mobile/controllers/identity/care_mode_controller.dart';
 import 'package:care_track_client_mobile/enums/identity/user_type.dart';
+import 'package:care_track_client_mobile/models/identity/own_identity.dart';
+import 'package:care_track_client_mobile/models/identity/person_names.dart';
 import 'package:care_track_client_mobile/models/identity/session_user.dart';
 import 'package:care_track_client_mobile/screens/identity/profile_screen.dart';
 import 'package:care_track_client_mobile/widgets/common/pickers/picker_style_sheet.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -33,6 +35,45 @@ void main() {
     expect(find.text('Patient Hospital'), findsOneWidget);
     expect(find.text('Work'), findsNothing);
     expect(find.textContaining('Account type'), findsNothing);
+  });
+
+  SessionUser mona({required bool isChecked}) => SessionUser(
+    userId: 'u1',
+    name: 'Mona Ali',
+    userType: UserType.patient,
+    identity: OwnIdentity(
+      names: const PersonNames(first: 'Mona', family: 'Ali'),
+      canChangeName: !isChecked,
+      isCardChecked: isChecked,
+      cprEnd: isChecked ? '345' : null,
+    ),
+  );
+
+  testWidgets('a patient corrects their names until the card was checked', (tester) async {
+    final server = await pumpScreen(
+      tester,
+      const ProfileScreen(),
+      (r) =>
+          r.path == '/auth/me/name' ? {'userId': 'u1', 'name': 'Mona Hasan Ali', 'userType': 'PATIENT'} : hospitals(),
+      overrides: [authControllerProvider.overrideWith(() => FixedAuth(mona(isChecked: false)))],
+    );
+    await tester.enterText(find.widgetWithText(TextFormField, 'Middle name'), 'Hasan');
+    await tester.tap(find.text('Save name'));
+    await tester.pumpAndSettle();
+    expect(server.lastTo('/auth/me/name').data, {'firstName': 'Mona', 'middleName': 'Hasan', 'familyName': 'Ali'});
+    expect(find.text('Mona Hasan Ali'), findsOneWidget);
+  });
+
+  testWidgets('a checked name is only shown', (tester) async {
+    await pumpScreen(
+      tester,
+      const ProfileScreen(),
+      (_) => hospitals(),
+      overrides: [authControllerProvider.overrideWith(() => FixedAuth(mona(isChecked: true)))],
+    );
+    expect(find.text('ID card checked'), findsOneWidget);
+    expect(find.textContaining('345'), findsOneWidget);
+    expect(find.text('Save name'), findsNothing);
   });
 
   testWidgets('staff switch to My care and then see their patient hospitals', (tester) async {

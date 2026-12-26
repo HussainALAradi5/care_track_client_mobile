@@ -47,7 +47,8 @@ const _ownCare = {
 };
 
 /// Sent only to patients, also where staff get news of the same kind of link for their work.
-const _ownCareTypes = {'VISIT_REMINDER'};
+const _hospitalJoined = 'HOSPITAL_JOINED';
+const _ownCareTypes = {'VISIT_REMINDER', _hospitalJoined};
 
 /// Always work, also for staff who look at their own care.
 const _work = {NotificationLinkType.testOrder, NotificationLinkType.visit};
@@ -67,6 +68,11 @@ class NotificationOpener {
     final path = notificationRoute(notification.linkType, staff: staffSide, linkId: notification.linkId);
     if (!staffSide && _asPatient.contains(notification.linkType) && !await _selectPerson(notification.aboutPatientId)) {
       return RoutePaths.family;
+    }
+    if (notification.type == _hospitalJoined) {
+      // The list from before does not have it yet.
+      _ref.invalidate(patientContextProvider);
+      await _ref.read(patientContextProvider.future).then((_) {}, onError: (Object _) {});
     }
     _selectHospital(notification.hospitalId, staffSide);
     _forget(notification.linkType);

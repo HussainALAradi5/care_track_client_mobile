@@ -1,10 +1,12 @@
 import '../../enums/identity/gender.dart';
 import '../../enums/identity/marital_status.dart';
 import '../ui/search_option.dart';
+import 'person_names.dart';
 
 /// The Finish signing up form while it is filled in. [tried] turns on the "required" hints.
 class SignUpDraft {
   const SignUpDraft({
+    this.names = const PersonNames(),
     this.gender,
     this.maritalStatus,
     this.dateOfBirth,
@@ -16,8 +18,10 @@ class SignUpDraft {
     this.hospital,
     this.tried = false,
     this.isUnderAge = false,
+    this.hasCode = false,
   });
 
+  final PersonNames names;
   final Gender? gender;
   final MaritalStatus? maritalStatus;
   final DateTime? dateOfBirth;
@@ -30,7 +34,11 @@ class SignUpDraft {
   final bool tried;
   final bool isUnderAge;
 
+  /// The person has a paper from the hospital, so nothing else is asked.
+  final bool hasCode;
+
   bool get isComplete =>
+      names.isComplete &&
       gender != null &&
       maritalStatus != null &&
       dateOfBirth != null &&
@@ -41,6 +49,7 @@ class SignUpDraft {
       address.trim().isNotEmpty;
 
   SignUpDraft copyWith({
+    PersonNames? names,
     Gender? gender,
     MaritalStatus? maritalStatus,
     DateTime? dateOfBirth,
@@ -51,7 +60,9 @@ class SignUpDraft {
     SearchOption? hospital,
     bool? tried,
     bool? isUnderAge,
+    bool? hasCode,
   }) => SignUpDraft(
+    names: names ?? this.names,
     gender: gender ?? this.gender,
     maritalStatus: maritalStatus ?? this.maritalStatus,
     dateOfBirth: dateOfBirth ?? this.dateOfBirth,
@@ -63,10 +74,12 @@ class SignUpDraft {
     hospital: hospital ?? this.hospital,
     tried: tried ?? this.tried,
     isUnderAge: isUnderAge ?? this.isUnderAge,
+    hasCode: hasCode ?? this.hasCode,
   );
 
   /// A new country clears the city and the hospital, which belonged to the old one.
   SignUpDraft withCountry(SearchOption value) => SignUpDraft(
+    names: names,
     gender: gender,
     maritalStatus: maritalStatus,
     dateOfBirth: dateOfBirth,

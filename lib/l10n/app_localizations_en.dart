@@ -10,6 +10,85 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get identityFirstName => 'First name';
+
+  @override
+  String get identityMiddleName => 'Middle name';
+
+  @override
+  String get identityFamilyName => 'Family name';
+
+  @override
+  String get identityNameHint => 'Enter your names as on your ID card.';
+
+  @override
+  String get identityAskQuestion => 'Did a hospital give you a code?';
+
+  @override
+  String get identityAskHint =>
+      'It is on the paper that Reception printed for you. It opens the record that the hospital already has.';
+
+  @override
+  String get identityHaveCode => 'I have a code';
+
+  @override
+  String get identityNoCode => 'I have no code';
+
+  @override
+  String get identityCode => 'Code';
+
+  @override
+  String get identityCodeHint => 'Ten letters and digits';
+
+  @override
+  String get identityBirthDate => 'Birth date';
+
+  @override
+  String get identityOpen => 'Open my record';
+
+  @override
+  String get identityOpened => 'Welcome to CareTrack. Your record is open.';
+
+  @override
+  String get identityWantsBoth => 'Enter the code and your birth date.';
+
+  @override
+  String get identityNameTitle => 'Your name';
+
+  @override
+  String get identityNameSave => 'Save name';
+
+  @override
+  String get identityNameSaved => 'Name saved.';
+
+  @override
+  String get identityNameLocked => 'Checked with your ID card. Ask Reception to change it.';
+
+  @override
+  String get identityBringCard => 'Bring your ID card to your next visit.';
+
+  @override
+  String get identityCardChecked => 'ID card checked';
+
+  @override
+  String identityCprEnd(String digits) {
+    return 'CPR ends in $digits';
+  }
+
+  @override
+  String get notificationTypeLabelsHospitalJoined => 'Registered at a hospital';
+
+  @override
+  String get notificationSentencesHospitalJoined => 'You are now registered at a hospital';
+
+  @override
+  String get serverErrorNameChecked => 'Ask the hospital to change this name.';
+
+  @override
+  String get serverErrorSignInCodeInvalid =>
+      'This code doesn\'t work. Check it and your birth date, or ask Reception for a new one.';
+
+  @override
   String get notificationTypeLabelsVisitReminder => 'Visit reminder';
 
   @override
@@ -2502,7 +2581,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationActionLabelsPayslips => 'View payslips';
 
   @override
-  String get notificationActionLabelsMyData => 'View answer';
+  String get notificationActionLabelsMyData => 'Open My data';
 
   @override
   String get notificationActionLabelsMyFamily => 'Open My family';

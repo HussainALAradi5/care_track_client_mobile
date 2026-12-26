@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../constants/error_codes.dart';
 import '../../enums/ui/picker_style.dart';
+import '../../models/identity/person_names.dart';
 import '../../models/identity/session_user.dart';
 import '../../utilities/http/error_message.dart';
 import '../core/service_providers.dart';
@@ -53,6 +54,11 @@ class AuthController extends AsyncNotifier<SessionUser?> {
   void completeSignUp(SessionUser user) {
     ref.read(pendingSignUpProvider.notifier).set(false);
     state = AsyncData(user);
+  }
+
+  /// Only until a hospital compared the ID card.
+  Future<void> saveName(PersonNames names) async {
+    state = AsyncData(await ref.read(signUpServiceProvider).saveName(names));
   }
 
   /// Saves the person's own picker look and shows it at once; a failed save throws and changes nothing.

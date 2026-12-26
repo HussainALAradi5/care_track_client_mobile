@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/inputs/birth_date_field.dart';
 import '../../../constants/identity_styles.dart';
 import '../../../constants/app_spacing.dart';
+import '../../../constants/texts/identity_texts.dart';
 import '../../../constants/texts/sign_up_texts.dart';
 import '../../../controllers/identity/sign_up_form_controller.dart';
 import '../../../enums/identity/gender.dart';
@@ -13,8 +14,9 @@ import '../../../validations/identity/phone.dart';
 import '../../common/display/section_card.dart';
 import '../../common/inputs/filter_chips.dart';
 import '../../../utilities/text/digits.dart';
+import '../name_fields.dart';
 
-/// Gender, marital status, birth date, and the optional mobile number.
+/// Names, gender, marital status, birth date, and the optional mobile number.
 class AboutYouSection extends ConsumerWidget {
   const AboutYouSection({super.key});
 
@@ -25,7 +27,10 @@ class AboutYouSection extends ConsumerWidget {
     return SectionCard(
       title: SignUpTexts.aboutTitle,
       icon: Icons.person_rounded,
+      hint: IdentityTexts.nameHint,
       children: [
+        NameFields(names: draft.names, onChanged: form.setNames, tried: draft.tried),
+        const SizedBox(height: AppSpacing.medium),
         FilterChips<Gender>(
           label: SignUpTexts.gender,
           options: IdentityStyles.genders,
