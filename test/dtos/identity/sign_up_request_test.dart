@@ -1,12 +1,14 @@
 import 'package:care_track_client_mobile/dtos/identity/sign_up_request.dart';
 import 'package:care_track_client_mobile/enums/identity/gender.dart';
 import 'package:care_track_client_mobile/enums/identity/marital_status.dart';
+import 'package:care_track_client_mobile/models/identity/person_names.dart';
 import 'package:care_track_client_mobile/utilities/auth/jwt_claims.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('sends the SignUpRequest field names and a plain date, and no user type', () {
     final json = SignUpRequest(
+      names: const PersonNames(first: ' Mona ', family: 'Ali'),
       gender: Gender.female,
       maritalStatus: MaritalStatus.married,
       nationalityCountryId: 'n1',
@@ -18,6 +20,9 @@ void main() {
       dateOfBirth: DateTime(1990, 3, 7),
     ).toJson();
     expect(json, {
+      'firstName': 'Mona',
+      'middleName': null,
+      'familyName': 'Ali',
       'phoneNumber': '+97333123456',
       'dateOfBirth': '1990-03-07',
       'gender': 'FEMALE',

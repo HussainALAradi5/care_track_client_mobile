@@ -17,6 +17,7 @@ import '../../enums/ui/button_variant.dart';
 import '../../widgets/common/buttons/app_button.dart';
 import '../../widgets/common/feedback/app_snack.dart';
 import '../../widgets/identity/sign_up/about_you_section.dart';
+import '../../widgets/identity/sign_up/hospital_code_section.dart';
 import '../../widgets/identity/sign_up/where_you_live_section.dart';
 import '../../widgets/identity/sign_up/your_hospital_section.dart';
 
@@ -44,6 +45,7 @@ class SignUpScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final email = ref.read(authServiceProvider).email;
+    final hasCode = ref.watch(signUpFormProvider.select((draft) => draft.hasCode));
     if (ref.watch(signUpFormProvider.select((draft) => draft.isUnderAge))) {
       return Scaffold(
         appBar: AppBar(title: Text(SignUpTexts.title)),
@@ -78,21 +80,25 @@ class SignUpScreen extends ConsumerWidget {
               Text('${SignUpTexts.signedInAs} $email', style: muted),
             ],
             const SizedBox(height: AppSpacing.large),
-            const AboutYouSection(),
+            const HospitalCodeSection(),
             const SizedBox(height: AppSpacing.medium),
-            const WhereYouLiveSection(),
-            const SizedBox(height: AppSpacing.medium),
-            const YourHospitalSection(),
-            const SizedBox(height: AppSpacing.medium),
-            Text(SignUpTexts.patientNote, style: theme.textTheme.bodySmall),
-            const SizedBox(height: AppSpacing.large),
-            AppButton(
-              label: SignUpTexts.submit,
-              icon: Icons.check_rounded,
-              expand: true,
-              onPressed: () => _submit(context, ref),
-            ),
-            const SizedBox(height: AppSpacing.small),
+            if (!hasCode) ...[
+              const AboutYouSection(),
+              const SizedBox(height: AppSpacing.medium),
+              const WhereYouLiveSection(),
+              const SizedBox(height: AppSpacing.medium),
+              const YourHospitalSection(),
+              const SizedBox(height: AppSpacing.medium),
+              Text(SignUpTexts.patientNote, style: theme.textTheme.bodySmall),
+              const SizedBox(height: AppSpacing.large),
+              AppButton(
+                label: SignUpTexts.submit,
+                icon: Icons.check_rounded,
+                expand: true,
+                onPressed: () => _submit(context, ref),
+              ),
+              const SizedBox(height: AppSpacing.small),
+            ],
             AppButton(
               label: SignUpTexts.useAnother,
               icon: Icons.switch_account_rounded,

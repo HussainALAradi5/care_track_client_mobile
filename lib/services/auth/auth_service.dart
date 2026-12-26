@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_appauth/flutter_appauth.dart';
 
+import '../../models/identity/person_names.dart';
 import '../../config/app_config.dart';
 import '../../config/auth_config.dart';
 import '../../constants/texts/privacy_texts.dart';
@@ -38,6 +39,13 @@ class AuthService implements TokenSource {
   String? get email {
     final idToken = _tokens?.idToken;
     return idToken == null ? null : jwtClaimsOf(idToken)['email'] as String?;
+  }
+
+  /// The names the person gave when creating the sign-in; empty when the provider sends none.
+  PersonNames get names {
+    final idToken = _tokens?.idToken;
+    final claims = idToken == null ? const <String, dynamic>{} : jwtClaimsOf(idToken);
+    return PersonNames(first: claims['given_name'] as String? ?? '', family: claims['family_name'] as String? ?? '');
   }
 
   /// False when the person closed the browser without signing in (not an error). [register] opens the provider's

@@ -92,6 +92,156 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('en')];
 
+  /// No description provided for @identityFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get identityFirstName;
+
+  /// No description provided for @identityMiddleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name'**
+  String get identityMiddleName;
+
+  /// No description provided for @identityFamilyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Family name'**
+  String get identityFamilyName;
+
+  /// No description provided for @identityNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your names as on your ID card.'**
+  String get identityNameHint;
+
+  /// No description provided for @identityAskQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Did a hospital give you a code?'**
+  String get identityAskQuestion;
+
+  /// No description provided for @identityAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It is on the paper that Reception printed for you. It opens the record that the hospital already has.'**
+  String get identityAskHint;
+
+  /// No description provided for @identityHaveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a code'**
+  String get identityHaveCode;
+
+  /// No description provided for @identityNoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I have no code'**
+  String get identityNoCode;
+
+  /// No description provided for @identityCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get identityCode;
+
+  /// No description provided for @identityCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten letters and digits'**
+  String get identityCodeHint;
+
+  /// No description provided for @identityBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date'**
+  String get identityBirthDate;
+
+  /// No description provided for @identityOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my record'**
+  String get identityOpen;
+
+  /// No description provided for @identityOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to CareTrack. Your record is open.'**
+  String get identityOpened;
+
+  /// No description provided for @identityWantsBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code and your birth date.'**
+  String get identityWantsBoth;
+
+  /// No description provided for @identityNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get identityNameTitle;
+
+  /// No description provided for @identityNameSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get identityNameSave;
+
+  /// No description provided for @identityNameSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Name saved.'**
+  String get identityNameSaved;
+
+  /// No description provided for @identityNameLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked with your ID card. Ask Reception to change it.'**
+  String get identityNameLocked;
+
+  /// No description provided for @identityBringCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your ID card to your next visit.'**
+  String get identityBringCard;
+
+  /// No description provided for @identityCardChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'ID card checked'**
+  String get identityCardChecked;
+
+  /// No description provided for @identityCprEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'CPR ends in {digits}'**
+  String identityCprEnd(String digits);
+
+  /// No description provided for @notificationTypeLabelsHospitalJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered at a hospital'**
+  String get notificationTypeLabelsHospitalJoined;
+
+  /// No description provided for @notificationSentencesHospitalJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You are now registered at a hospital'**
+  String get notificationSentencesHospitalJoined;
+
+  /// No description provided for @serverErrorNameChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the hospital to change this name.'**
+  String get serverErrorNameChecked;
+
+  /// No description provided for @serverErrorSignInCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t work. Check it and your birth date, or ask Reception for a new one.'**
+  String get serverErrorSignInCodeInvalid;
+
   /// No description provided for @notificationTypeLabelsVisitReminder.
   ///
   /// In en, this message translates to:
@@ -4625,7 +4775,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationActionLabelsMyData.
   ///
   /// In en, this message translates to:
-  /// **'View answer'**
+  /// **'Open My data'**
   String get notificationActionLabelsMyData;
 
   /// No description provided for @notificationActionLabelsMyFamily.

@@ -1,10 +1,12 @@
 import '../../enums/identity/gender.dart';
 import '../../enums/identity/marital_status.dart';
+import '../../models/identity/person_names.dart';
 import '../../utilities/time/dates.dart';
 
 /// POST /api/auth/sign-up body (SignUpRequest). There is deliberately no user type: new accounts are patients.
 class SignUpRequest {
   const SignUpRequest({
+    required this.names,
     required this.gender,
     required this.maritalStatus,
     required this.nationalityCountryId,
@@ -16,6 +18,7 @@ class SignUpRequest {
     this.phoneNumber,
   });
 
+  final PersonNames names;
   final Gender gender;
   final MaritalStatus maritalStatus;
   final String nationalityCountryId;
@@ -27,6 +30,7 @@ class SignUpRequest {
   final DateTime dateOfBirth;
 
   Map<String, dynamic> toJson() => {
+    ...names.toJson(),
     'phoneNumber': phoneNumber,
     'dateOfBirth': isoDay(dateOfBirth),
     'gender': gender.wire,

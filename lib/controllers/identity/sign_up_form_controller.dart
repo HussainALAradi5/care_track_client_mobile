@@ -10,6 +10,7 @@ import '../../enums/identity/marital_status.dart';
 import '../../interfaces/ui/search_loader.dart';
 import '../../models/common/page_result.dart';
 import '../../models/common/user_facing_error.dart';
+import '../../models/identity/person_names.dart';
 import '../../models/identity/session_user.dart';
 import '../../models/identity/sign_up_draft.dart';
 import '../../models/ui/search_option.dart';
@@ -17,11 +18,13 @@ import '../../utilities/facilities/search_options.dart';
 import '../../validations/identity/phone.dart';
 import '../core/service_providers.dart';
 
-/// The Finish signing up form; it starts empty each time the screen opens.
+/// The Finish signing up form; it starts with only the names of the sign-in each time the screen opens.
 class SignUpFormController extends Notifier<SignUpDraft> {
   @override
-  SignUpDraft build() => const SignUpDraft();
+  SignUpDraft build() => SignUpDraft(names: ref.read(authServiceProvider).names);
 
+  void setNames(PersonNames value) => state = state.copyWith(names: value);
+  void setHasCode(bool value) => state = state.copyWith(hasCode: value);
   void setGender(Gender? value) => state = state.copyWith(gender: value);
   void setMaritalStatus(MaritalStatus? value) => state = state.copyWith(maritalStatus: value);
   void setDateOfBirth(DateTime value) => state = state.copyWith(dateOfBirth: value);
@@ -74,6 +77,7 @@ class SignUpFormController extends Notifier<SignUpDraft> {
         .read(signUpServiceProvider)
         .signUp(
           SignUpRequest(
+            names: draft.names,
             gender: draft.gender!,
             maritalStatus: draft.maritalStatus!,
             nationalityCountryId: draft.nationality!.id,
