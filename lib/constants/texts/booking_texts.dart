@@ -21,14 +21,15 @@ class BookingTexts {
   static String get noDoctorMatch => texts.bookingNoDoctorMatch;
   static String get noDoctorMatchHint => texts.bookingNoDoctorMatchHint;
   static String get closedDay => texts.bookingClosedDay;
-  static String get noOpenTimes => texts.bookingNoOpenTimes;
+  static String get yourChoice => texts.bookingYourChoice;
+  static String get taken => texts.bookingTaken;
+  static String get offShift => texts.bookingOffShift;
   static String get price => texts.bookingPrice;
   static String closed(String reason) => texts.bookingClosed(isolate(reason));
   static String goInstead(String hospital) => texts.bookingGoInstead(isolate(hospital));
   static String zoneNote(String zone) => texts.bookingZoneNote(isolate(zone));
   static String get duration => texts.bookingDuration;
   static String minutes(int m) => texts.bookingMinutes(m);
-  static String get noSlots => texts.bookingNoSlots;
   static String get reviewNote => texts.bookingReviewNote;
   static String get submit => texts.bookingSubmit;
   static String get submitted => texts.bookingSubmitted;

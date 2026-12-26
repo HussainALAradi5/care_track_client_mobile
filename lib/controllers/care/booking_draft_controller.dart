@@ -4,22 +4,25 @@ import '../guardians/acting_controller.dart';
 import '../../constants/error_codes.dart';
 import '../../constants/texts/common_texts.dart';
 import '../../dtos/care/create_booking_request.dart';
+import '../../enums/care/slot_filter.dart';
 import '../../models/care/bookable_doctor.dart';
 import '../../models/care/booking_draft.dart';
 import '../../models/care/time_slot.dart';
 import '../../models/common/user_facing_error.dart';
+import '../../utilities/care/booking_refusal.dart';
 import '../../utilities/http/error_message.dart';
 import '../../validations/care/booking_interval.dart';
 import '../core/service_providers.dart';
 import 'booking_options_controller.dart';
 import 'bookings_controller.dart';
+import 'free_times_controller.dart';
 import 'patient_context_controller.dart';
 
 const _hospitalStep = 0;
 const _timeStep = 2;
 const _lastStep = 3;
 
-/// The booking wizard: hospital with its price → one of its doctors → an open time → review and send.
+/// The booking wizard: hospital with its price → one of its doctors → a free time → review and send.
 class BookingDraftController extends Notifier<BookingDraft> {
   @override
   BookingDraft build() {
@@ -51,10 +54,20 @@ class BookingDraftController extends Notifier<BookingDraft> {
     await ref.read(patientContextProvider.notifier).select(hospitalId);
   }
 
-  void chooseDoctor(BookableDoctor doctor) => state = state.copyWith(doctor: doctor);
-  void chooseDay(String day) => state = state.copyWith(day: day, slot: () => null);
+  /// Another doctor has other times.
+  void chooseDoctor(BookableDoctor doctor) {
+    if (doctor.id == state.doctor?.id) return;
+    state = state.copyWith(doctor: doctor, day: () => null, slot: () => null);
+  }
+
+  void chooseDay(String day) => state = state.copyWith(day: () => day, slot: () => null);
   void chooseDuration(int minutes) => state = state.copyWith(durationMinutes: minutes, slot: () => null);
+  void chooseFilter(SlotFilter filter) => state = state.copyWith(filter: filter);
   void chooseSlot(TimeSlot slot) => state = state.copyWith(slot: () => slot);
+
+  /// The earliest free time, on its day.
+  void chooseNext(String day, TimeSlot slot) =>
+      state = state.copyWith(filter: SlotFilter.free, day: () => day, slot: () => slot);
 
   /// Sends the request; throws a readable message when the chosen time is no longer valid.
   Future<void> submit() async {
@@ -79,7 +92,7 @@ class BookingDraftController extends Notifier<BookingDraft> {
       await ref.read(bookingServiceProvider).create(hospital.id, request);
     } catch (error) {
       await _showWhatChanged(apiErrorCodeOf(error));
-      rethrow;
+      throw bookingRefusal(error);
     }
     ref.invalidate(bookingsProvider);
   }
@@ -89,19 +102,19 @@ class BookingDraftController extends Notifier<BookingDraft> {
 
   /// What changed at the hospital meanwhile is loaded again, and the person looks at it before sending.
   Future<void> _showWhatChanged(String? code) async {
-    const changes = {ErrorCodes.priceChanged, ErrorCodes.priceNotConfigured, ErrorCodes.hospitalClosedThen};
-    if (!changes.contains(code)) return;
+    if (ErrorCodes.timeRefused.contains(code)) {
+      ref.invalidate(freeTimesProvider);
+      state = state.copyWith(step: _timeStep, slot: () => null);
+      return;
+    }
+    if (code != ErrorCodes.priceChanged && code != ErrorCodes.priceNotConfigured) return;
     ref.invalidate(bookingOptionsProvider);
     try {
       await ref.read(bookingOptionsProvider.future);
     } catch (_) {
       // The screen shows that it could not be loaded, with a way to try again.
     }
-    state = switch (code) {
-      ErrorCodes.priceChanged => state.copyWith(priceChanged: true),
-      ErrorCodes.hospitalClosedThen => state.copyWith(step: _timeStep, slot: () => null),
-      _ => state.copyWith(step: _hospitalStep),
-    };
+    state = code == ErrorCodes.priceChanged ? state.copyWith(priceChanged: true) : state.copyWith(step: _hospitalStep);
   }
 }
 

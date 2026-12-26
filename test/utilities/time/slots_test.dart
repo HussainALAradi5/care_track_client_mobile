@@ -1,19 +1,41 @@
+import 'package:care_track_client_mobile/enums/care/own_time_kind.dart';
+import 'package:care_track_client_mobile/enums/care/slot_state.dart';
 import 'package:care_track_client_mobile/models/care/booking_day.dart';
 import 'package:care_track_client_mobile/models/care/booking_options.dart';
+import 'package:care_track_client_mobile/models/care/free_times.dart';
 import 'package:care_track_client_mobile/models/care/open_time.dart';
+import 'package:care_track_client_mobile/models/care/own_time.dart';
 import 'package:care_track_client_mobile/utilities/time/dates.dart';
 import 'package:care_track_client_mobile/utilities/time/slots.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-BookingOptions options(List<(String, String)> open, {bool is24Hours = false}) => BookingOptions(
-  price: 0,
-  timeZone: 'Asia/Bahrain',
-  is24Hours: is24Hours,
-  days: const [],
-  openTimes: [for (final (from, to) in open) OpenTime(startsAt: DateTime.parse(from), endsAt: DateTime.parse(to))],
-);
+OpenTime span(String from, String to) => OpenTime(startsAt: DateTime.parse(from), endsAt: DateTime.parse(to));
 
-List<String> labels(BookingOptions options, String day, int minutes, {int offset = 180}) => [
+OwnTime own(String from, String to, OwnTimeKind kind) =>
+    OwnTime(startsAt: DateTime.parse(from), endsAt: DateTime.parse(to), kind: kind);
+
+/// Without other [free] times the doctor is free whenever the hospital is open.
+FreeTimes options(
+  List<(String, String)> open, {
+  bool is24Hours = false,
+  List<OpenTime>? free,
+  List<OwnTime> own = const [],
+}) {
+  final openTimes = [for (final (from, to) in open) span(from, to)];
+  return FreeTimes(
+    options: BookingOptions(
+      price: 0,
+      timeZone: 'Asia/Bahrain',
+      is24Hours: is24Hours,
+      days: const [],
+      openTimes: openTimes,
+    ),
+    free: free ?? openTimes,
+    own: own,
+  );
+}
+
+List<String> labels(FreeTimes options, String day, int minutes, {int offset = 180}) => [
   for (final slot in daySlots(
     options,
     BookingDay(date: day, utcOffsetMinutes: offset),
@@ -42,8 +64,18 @@ void main() {
   });
 
   test('offers the usual hours at a hospital that never closes', () {
-    final all = labels(options([('2026-12-15T21:00:00Z', '2026-12-29T21:00:00Z')], is24Hours: true), '2026-12-16', 30);
-    expect((all.first, all.last), ('08:00', '19:30'));
+    final all = labels(
+      options([('2026-12-15T21:00:00Z', '2026-12-29T21:00:00Z')], is24Hours: true, free: const []),
+      '2026-12-16',
+      30,
+    );
+    expect((all.first, all.last), ('08:00', '19:45'));
+    final night = options(
+      [('2026-12-15T21:00:00Z', '2026-12-29T21:00:00Z')],
+      is24Hours: true,
+      free: [span('2026-12-16T18:00:00Z', '2026-12-16T18:30:00Z')],
+    );
+    expect(labels(night, '2026-12-16', 30).sublist(47), ['19:45', '21:00']);
   });
 
   test("uses the hospital's clock, not the device's", () {
@@ -52,14 +84,44 @@ void main() {
     expect(labels(open, '2026-12-16', 60), ['07:00']);
   });
 
-  test('flags starts that are not after now as past', () {
+  test('leaves out starts that are not after now', () {
     final slots = daySlots(
       options([('2026-12-16T05:00:00Z', '2026-12-16T06:00:00Z')]),
       const BookingDay(date: '2026-12-16', utcOffsetMinutes: 180),
       15,
       DateTime.utc(2026, 12, 16, 5, 15),
     );
-    expect(slots.map((s) => s.past), [true, true, false, false]);
+    expect(slots.map((s) => timeOfDayLabel(s.clock)), ['08:30', '08:45']);
+  });
+
+  test("says what is the patient's own, and nothing about the rest", () {
+    // Open 08:00-10:00; the doctor is free 08:00-08:30 and 09:30-10:00.
+    final times = options(
+      [('2026-12-16T05:00:00Z', '2026-12-16T07:00:00Z')],
+      free: [
+        span('2026-12-16T05:00:00Z', '2026-12-16T05:30:00Z'),
+        span('2026-12-16T06:30:00Z', '2026-12-16T07:00:00Z'),
+      ],
+      own: [
+        own('2026-12-16T05:30:00Z', '2026-12-16T06:00:00Z', OwnTimeKind.visit),
+        own('2026-12-16T06:00:00Z', '2026-12-16T06:15:00Z', OwnTimeKind.request),
+      ],
+    );
+    const day = BookingDay(date: '2026-12-16', utcOffsetMinutes: 180);
+    List<SlotState> states({DateTime? moved}) => [
+      for (final slot in daySlots(times, day, 30, DateTime.utc(2026, 12), currentStart: moved)) slot.state,
+    ];
+    expect(states(), [
+      SlotState.free,
+      SlotState.unavailable,
+      SlotState.myVisit,
+      SlotState.myVisit,
+      SlotState.myRequest,
+      SlotState.unavailable,
+      SlotState.free,
+    ]);
+    expect(states(moved: DateTime.utc(2026, 12, 16, 5)).first, SlotState.current);
+    expect(ownSlots(times, day, DateTime.utc(2026, 12, 16, 6)).map((s) => timeOfDayLabel(s.clock)), ['09:00']);
   });
 
   test("a visit shows the hospital's time, and names the zone only when the device differs", () {

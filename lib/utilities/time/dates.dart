@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:intl/intl.dart';
 
 import '../../l10n/texts.dart';
+import '../../models/care/time_slot.dart';
 import '../text/isolate.dart';
 
 DateTime startOfDay(DateTime date) => DateTime(date.year, date.month, date.day);
@@ -35,6 +36,14 @@ String visitTime(DateTime startsAt, DateTime? endsAt, {int? utcOffsetMinutes, St
   final zone = timeZone == null ? null : otherZoneName(timeZone, offset, startsAt);
   return isolate(zone == null ? text : '$text ($zone)');
 }
+
+/// A chosen time on the hospital's clock, as [visitTime] writes it.
+String slotTime(TimeSlot slot, String? timeZone) => visitTime(
+  slot.startsAt,
+  slot.endsAt,
+  utcOffsetMinutes: slot.clock.difference(onClock(slot.startsAt, 0)).inMinutes,
+  timeZone: timeZone,
+);
 
 /// "Dubai" from "Asia/Dubai" when the hospital's clock differs from this device's at that moment, else null.
 String? otherZoneName(String timeZone, int utcOffsetMinutes, DateTime at) =>

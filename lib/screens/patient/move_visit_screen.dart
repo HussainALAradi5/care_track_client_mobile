@@ -6,7 +6,7 @@ import '../../constants/app_spacing.dart';
 import '../../constants/route_paths.dart';
 import '../../constants/texts/booking_texts.dart';
 import '../../constants/texts/move_texts.dart';
-import '../../controllers/care/booking_options_controller.dart';
+import '../../controllers/care/free_times_controller.dart';
 import '../../controllers/care/my_appointment_controller.dart';
 import '../../controllers/ui/clock_controller.dart';
 import '../../models/care/appointment.dart';
@@ -18,7 +18,7 @@ import '../../widgets/common/feedback/async_body.dart';
 import '../../widgets/common/feedback/empty_state.dart';
 import '../../widgets/layout/patient_page.dart';
 
-/// The patient asks for another time for a visit: the visit as it is now, then the open times.
+/// The patient asks for another time for a visit: the visit as it is now, then the free times.
 class MoveVisitScreen extends ConsumerWidget {
   const MoveVisitScreen({super.key, required this.appointmentId});
 
@@ -30,7 +30,7 @@ class MoveVisitScreen extends ConsumerWidget {
     return PatientPage(
       title: MoveTexts.title,
       onRefresh: () async {
-        ref.invalidate(bookingOptionsProvider);
+        ref.invalidate(freeTimesProvider);
         ref.invalidate(visit);
       },
       child: AsyncBody(

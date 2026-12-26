@@ -1622,12 +1622,6 @@ abstract class AppLocalizations {
   /// **'Closed'**
   String get bookingClosedDay;
 
-  /// No description provided for @bookingNoOpenTimes.
-  ///
-  /// In en, this message translates to:
-  /// **'No open times in the next two weeks.'**
-  String get bookingNoOpenTimes;
-
   /// No description provided for @bookingPrice.
   ///
   /// In en, this message translates to:
@@ -1718,16 +1712,10 @@ abstract class AppLocalizations {
   /// **'{m} min'**
   String bookingMinutes(Object m);
 
-  /// No description provided for @bookingNoSlots.
-  ///
-  /// In en, this message translates to:
-  /// **'No free times left on this day.'**
-  String get bookingNoSlots;
-
   /// No description provided for @bookingReviewNote.
   ///
   /// In en, this message translates to:
-  /// **'This is a request. The hospital confirms it if the doctor is on shift.'**
+  /// **'This is a request. The hospital still has to confirm it.'**
   String get bookingReviewNote;
 
   /// No description provided for @bookingSubmit.
@@ -1735,6 +1723,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send request'**
   String get bookingSubmit;
+
+  /// No description provided for @bookingYourChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice'**
+  String get bookingYourChoice;
+
+  /// No description provided for @bookingTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This time was just taken. Choose another.'**
+  String get bookingTaken;
+
+  /// No description provided for @bookingOffShift.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor doesn\'t work at this time. Choose another.'**
+  String get bookingOffShift;
+
+  /// No description provided for @slotWeekBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Week before'**
+  String get slotWeekBefore;
+
+  /// No description provided for @slotWeekAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Week after'**
+  String get slotWeekAfter;
+
+  /// No description provided for @slotNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next free time'**
+  String get slotNext;
+
+  /// No description provided for @slotFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} free'**
+  String slotFree(Object count);
+
+  /// No description provided for @slotNoneFree.
+  ///
+  /// In en, this message translates to:
+  /// **'None free'**
+  String get slotNoneFree;
+
+  /// No description provided for @slotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get slotSelected;
+
+  /// No description provided for @slotHasOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a visit or a request on this day'**
+  String get slotHasOwn;
+
+  /// No description provided for @slotNothingFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times on this day.'**
+  String get slotNothingFree;
+
+  /// No description provided for @slotNothingMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no visits or requests on this day.'**
+  String get slotNothingMine;
+
+  /// No description provided for @slotNothingAtAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No times yet. Choose another doctor, or call the hospital.'**
+  String get slotNothingAtAll;
+
+  /// No description provided for @slotFilterFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Available ({count})'**
+  String slotFilterFree(Object count);
+
+  /// No description provided for @slotFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String slotFilterAll(Object count);
+
+  /// No description provided for @slotFilterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My visits ({count})'**
+  String slotFilterMine(Object count);
+
+  /// No description provided for @slotMyVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'My visit'**
+  String get slotMyVisit;
+
+  /// No description provided for @slotMyRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'My request'**
+  String get slotMyRequest;
+
+  /// No description provided for @slotCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Old time'**
+  String get slotCurrent;
+
+  /// No description provided for @slotUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get slotUnavailable;
+
+  /// No description provided for @slotMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get slotMorning;
+
+  /// No description provided for @slotAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get slotAfternoon;
+
+  /// No description provided for @slotEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get slotEvening;
 
   /// No description provided for @bookingSubmitted.
   ///

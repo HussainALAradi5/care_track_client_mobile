@@ -855,9 +855,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingClosedDay => 'Closed';
 
   @override
-  String get bookingNoOpenTimes => 'No open times in the next two weeks.';
-
-  @override
   String get bookingPrice => 'Price';
 
   @override
@@ -921,13 +918,87 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bookingNoSlots => 'No free times left on this day.';
-
-  @override
-  String get bookingReviewNote => 'This is a request. The hospital confirms it if the doctor is on shift.';
+  String get bookingReviewNote => 'This is a request. The hospital still has to confirm it.';
 
   @override
   String get bookingSubmit => 'Send request';
+
+  @override
+  String get bookingYourChoice => 'Your choice';
+
+  @override
+  String get bookingTaken => 'This time was just taken. Choose another.';
+
+  @override
+  String get bookingOffShift => 'The doctor doesn\'t work at this time. Choose another.';
+
+  @override
+  String get slotWeekBefore => 'Week before';
+
+  @override
+  String get slotWeekAfter => 'Week after';
+
+  @override
+  String get slotNext => 'Next free time';
+
+  @override
+  String slotFree(Object count) {
+    return '$count free';
+  }
+
+  @override
+  String get slotNoneFree => 'None free';
+
+  @override
+  String get slotSelected => 'Selected';
+
+  @override
+  String get slotHasOwn => 'You have a visit or a request on this day';
+
+  @override
+  String get slotNothingFree => 'No free times on this day.';
+
+  @override
+  String get slotNothingMine => 'You have no visits or requests on this day.';
+
+  @override
+  String get slotNothingAtAll => 'No times yet. Choose another doctor, or call the hospital.';
+
+  @override
+  String slotFilterFree(Object count) {
+    return 'Available ($count)';
+  }
+
+  @override
+  String slotFilterAll(Object count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String slotFilterMine(Object count) {
+    return 'My visits ($count)';
+  }
+
+  @override
+  String get slotMyVisit => 'My visit';
+
+  @override
+  String get slotMyRequest => 'My request';
+
+  @override
+  String get slotCurrent => 'Old time';
+
+  @override
+  String get slotUnavailable => 'Unavailable';
+
+  @override
+  String get slotMorning => 'Morning';
+
+  @override
+  String get slotAfternoon => 'Afternoon';
+
+  @override
+  String get slotEvening => 'Evening';
 
   @override
   String get bookingSubmitted => 'Request sent. You will see it here once staff decide.';

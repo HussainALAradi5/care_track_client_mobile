@@ -26,18 +26,7 @@ class ReviewStep extends ConsumerWidget {
     final rows = [
       (Icons.local_hospital_rounded, BookingTexts.stepHospital, hospital?.name ?? ''),
       (Icons.person_rounded, BookingTexts.stepClinician, draft.doctor?.name ?? ''),
-      (
-        Icons.schedule_rounded,
-        BookingTexts.stepTime,
-        slot == null
-            ? ''
-            : visitTime(
-                slot.startsAt,
-                slot.endsAt,
-                utcOffsetMinutes: slot.clock.difference(onClock(slot.startsAt, 0)).inMinutes,
-                timeZone: options?.timeZone,
-              ),
-      ),
+      (Icons.schedule_rounded, BookingTexts.stepTime, slot == null ? '' : slotTime(slot, options?.timeZone)),
       (Icons.sell_rounded, BookingTexts.price, price == null ? '' : priceToPay(price)),
     ];
     return Column(
